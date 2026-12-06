@@ -18,10 +18,23 @@ Each chapter has theory with numbered equations, cross-referenced worked example
 ## Building
 
 ```bash
-quarto render        # writes the site to docs/
+quarto render                                       # builds the book into docs/<sha512 of password>/
+cp gate/index.html gate/sha512.js gate/cover.png docs/
 ```
 
 The site is served by GitHub Pages from the `docs/` folder of the `main` branch.
+
+### Password protection
+
+As in *ISS Solved Papers*, the book is built into a folder named after the SHA-512 hash of the password, and `docs/index.html` (source in `gate/`) is a password page that opens that folder. Readers without the password use the **Get the password** button, which links to the Google Form.
+
+To change the password, put the new hash in `project: output-dir` in `_quarto.yml`, delete the old hashed folder in `docs/`, and render again:
+
+```bash
+echo -n 'NEW-PASSWORD' | sha512sum
+```
+
+The password page only hides the website. The chapter sources in this repository stay readable by anyone who can see the repository.
 
 ### Adding a new part
 

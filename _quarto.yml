@@ -1,6 +1,6 @@
 project:
   type: book
-  output-dir: docs
+  output-dir: docs/d919cf2b7e300155bf614671894389fddb779fb7621b17033365949d0b79239d7263de82ed58e6511f01037601abd30cc51930e82fdec4ce2068770c5d95ae09
   resources:
     - assets/
     - "!docs/**"
