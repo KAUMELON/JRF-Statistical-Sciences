@@ -61,7 +61,7 @@ format:
   html:
     include-after-body:
       text: |
-        <script defer src="assets/melon-tracker.js" data-book="jrf-statistical-sciences"></script>
+        <script defer src="https://www.agrinoteskau.com/assets/melon-tracker.js?v=309d9dd0f061" data-book="jrf-statistical-sciences"></script>
     filters:
       - compact-tables.lua
     include-in-header: table-math-config.html

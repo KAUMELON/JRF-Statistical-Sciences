@@ -5,6 +5,8 @@
  const endpoint='https://asia-south1-statoberrydrona.cloudfunctions.net/melonMetrics';
  const parentOrigins=['https://www.agrinoteskau.com','https://agrinoteskau.com'];
  const bookOrigins=['https://kaumelon.github.io','https://statoberrypapaya.github.io'];
+ // A password page is the direct parent of its book and shares the book origin.
+ const contextOrigins=[...parentOrigins,...(bookOrigins.includes(location.origin)?[location.origin]:[])];
  const isParent=parentOrigins.includes(location.origin),embedded=window.parent!==window;
  const uid=()=>crypto.randomUUID();
  const disabled=()=>navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true||localStorage.getItem('melon-analytics-optout')==='1';
@@ -46,9 +48,9 @@
   window.addEventListener('pagehide',()=>{tick();send();});
  }
  if(embedded&&book!=='platform'){
-  const onContext=e=>{if(e.source!==window.parent||!parentOrigins.includes(e.origin)||e.data?.type!=='melon-context')return;window.removeEventListener('message',onContext);if(!e.data.disabled)start(e.data);};
+  const onContext=e=>{if(e.source!==window.parent||!contextOrigins.includes(e.origin)||e.data?.type!=='melon-context')return;window.removeEventListener('message',onContext);if(!e.data.disabled)start(e.data);};
   window.addEventListener('message',onContext);
-  for(const origin of parentOrigins)window.parent.postMessage({type:'melon-context-request'},origin);
+  for(const origin of contextOrigins)window.parent.postMessage({type:'melon-context-request'},origin);
  }else start(context);
 })();
 
