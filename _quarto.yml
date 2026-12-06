@@ -1,0 +1,89 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - assets/
+    - "!docs/**"
+
+book:
+  title: "JRF ENTRANCE IN STATISTICAL SCIENCES"
+  subtitle: "Theory, worked examples and solved MCQs for the JRF examination in Statistical Sciences for Agriculture"
+  favicon: images/cover.png
+  author:
+    - Dr. Pratheesh P. Gopinath
+  date: "2026-12-06"
+  date-format: "D MMMM YYYY"
+  reader-mode: true
+  page-navigation: true
+  back-to-top-navigation: true
+  search: true
+  site-url: https://kaumelon.github.io/JRF-Statistical-Sciences/
+  repo-url: https://github.com/KAUMELON/JRF-Statistical-Sciences
+  image: images/cover.png
+  image-alt: "JRF Entrance in Statistical Sciences"
+  open-graph:
+    image: images/cover.png
+    image-alt: "JRF Entrance in Statistical Sciences"
+  chapters:
+    - index.qmd
+    - preface.qmd
+    - part: "Mathematics"
+      chapters:
+        - maths-numbers.qmd
+        - maths-sets.qmd
+        - maths-vectorspace.qmd
+        - maths-matrices.qmd
+        - maths-series.qmd
+        - maths-geometry.qmd
+        - maths-diffcalc.qmd
+        - maths-partial.qmd
+        - maths-integral.qmd
+        - maths-ode.qmd
+        - maths-numerical.qmd
+        - maths-mocktest.qmd
+  twitter-card:
+    image: images/cover.png
+    image-alt: "JRF Entrance in Statistical Sciences"
+    card-style: summary_large_image
+  sidebar:
+    logo: images/cover.png
+  page-footer:
+    border: true
+    left: |
+        Published by PAPAYA publishing division of <a href="https://www.statoberry.com/papaya">![](/images/statoberry.png){style='width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;'}</a>
+    center: |
+        <a href="https://www.statoberry.com/papaya">![](/images/papayalogo.png){style='width: auto; height: 90px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;'}</a>
+    right: |
+        Licenced under [CC-BY-NC-ND 4.0 Int License](https://creativecommons.org/licenses/by-nc-nd/4.0/) <a href="http://creativecommons.org/licenses/by-nc-nd/4.0/">![](/images/cclogo.png){style='width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;'}</a>
+        Built with <a href="https://quarto.org/">Quarto</a>
+  cover-image: images/cover.png
+
+format:
+  html:
+    include-after-body:
+      text: |
+        <script defer src="assets/melon-tracker.js" data-book="jrf-statistical-sciences"></script>
+    filters:
+      - compact-tables.lua
+    include-in-header: table-math-config.html
+    css: custom.css
+    mainfont: Georgia
+    monofont: Fira Code
+    highlight-style: arrow
+    number-sections: true
+    monobackgroundcolor: "#F7F7F7"
+    math: mathjax
+    theme:
+      light:
+        - theme.css
+        - theme.scss
+        - lumen
+      dark:
+        - darktheme.css
+        - darktheme.scss
+        - slate
+
+crossref:
+  exm-title: "Example"
+
+number-depth: 3

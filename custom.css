@@ -1,0 +1,2 @@
+/* Make the collapsible "Solution" title clearly tappable on mobile */
+.callout.callout-style-default .callout-title { font-weight: 700; }

@@ -1,0 +1,25 @@
+# Welcome {.unnumbered}
+
+Welcome to *JRF Entrance in Statistical Sciences*, a preparation book for students appearing for the JRF examination in **Statistical Sciences for Agriculture**, prepared at the Department of Agricultural Statistics, College of Agriculture, Vellayani, Kerala Agricultural University.
+
+The entrance paper in Statistical Sciences tests a wide range of subjects: mathematics, statistics, computer applications and bioinformatics. Most of its questions are short, objective and fast. They reward a student who knows the standard results thoroughly, can recognise which result a question is testing, and can work it out in a minute or two. This book is written with that goal in mind.
+
+Each chapter develops the theory of one syllabus topic with precise statements and worked examples, then gives a large set of multiple-choice questions in the exam format. Every question has a **Solution** button: click it to see the full working and the correct answer, as in our *ISS Solved Papers* book. Try each question first, then open the solution.
+
+This edition covers **Mathematics** (Unit II of the syllabus). Parts on Statistics, Computer Applications and Bioinformatics will be added in later editions.
+
+### Acknowledgements
+
+This book grew out of the guidance given to students of the College of Agriculture, Vellayani, preparing for postgraduate entrance examinations. Their questions, doubts and feedback shaped the choice of topics and examples. We thank the College of Agriculture, Vellayani, for fostering an environment that encourages learning and the sharing of ideas.
+
+### Note from the Publisher
+
+This book is published by **PAPAYA**, the academic publishing division of [Statoberry LLP](https://www.statoberry.com/). PAPAYA is dedicated to producing rigorous, well-designed educational resources for the agricultural research community, and to keeping foundational knowledge freely accessible wherever possible.
+
+In keeping with this commitment, the online edition of this book is made available free of charge as part of our open-access initiative. For more information about this publication, or to explore other titles from this division, please visit [PAPAYA](https://www.statoberry.com/papaya).
+
+### Copyright Information
+
+© 2026 **Statoberry LLP**. The online edition is licensed under the [Creative Commons Attribution–NonCommercial–NoDerivatives 4.0 International licence](https://creativecommons.org/licenses/by-nc-nd/4.0/), as stated in the footer. Rights not granted by this licence are reserved.
+
+For commercial use or other uses outside this licence, prior written permission from **Statoberry LLP** is required.

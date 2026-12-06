@@ -1,0 +1,1050 @@
+# Differential Calculus: Functions of One Variable {#sec-diffcalc}
+
+Differentiation is how a statistician finds an optimum: maximum likelihood estimates, least-squares estimates and optimum allocation in stratified sampling are all obtained by setting a derivative to zero. Taylor's theorem is the engine behind the delta method for approximate variances. This chapter covers limits, derivatives, the mean-value theorems, Taylor and Maclaurin expansions, indeterminate forms, maxima and minima, curvature, asymptotes and curve tracing.
+
+## Limits and continuity
+
+$\lim_{x\to a}f(x) = L$ means $f(x)$ can be made as close to $L$ as we like by taking $x$ close enough to (but not equal to) $a$. The limit exists if and only if the left-hand and right-hand limits exist and are equal.
+
+### Standard limits
+
+$$
+\lim_{x\to0}\frac{\sin x}{x} = 1,\qquad \lim_{x\to0}\frac{\tan x}{x} = 1,\qquad \lim_{x\to0}\frac{1-\cos x}{x^2} = \frac12,
+$$ {#eq-trigLimits}
+
+$$
+\lim_{x\to a}\frac{x^n-a^n}{x-a} = na^{n-1},\qquad \lim_{x\to0}\frac{a^x-1}{x} = \log a,\qquad \lim_{x\to0}\frac{e^x-1}{x} = 1,
+$$ {#eq-algLimits}
+
+$$
+\lim_{x\to0}(1+x)^{1/x} = e,\qquad \lim_{x\to\infty}\left(1+\frac{k}{x}\right)^{x} = e^k,\qquad \lim_{x\to0}\frac{\log(1+x)}{x} = 1 .
+$$ {#eq-eLimits}
+
+::: {#exm-dif-1}
+Evaluate (i) $\lim_{x\to0}\dfrac{\sin3x}{x}$; (ii) $\lim_{x\to2}\dfrac{x^3-8}{x-2}$; (iii) $\lim_{x\to0}(1+2x)^{1/x}$.
+
+**Solution**
+
+\(i) $3\cdot\dfrac{\sin3x}{3x}\to3$. (ii) By @eq-algLimits with $n = 3$, $a = 2$: $3\cdot2^2 = 12$. (iii) $\left[(1+2x)^{1/(2x)}\right]^2\to e^2$.
+:::
+
+[**Continuity**]{.underline}. $f$ is continuous at $a$ if $\lim_{x\to a}f(x) = f(a)$. [**Differentiability**]{.underline}. $f$ is differentiable at $a$ if
+$$
+f'(a) = \lim_{h\to0}\frac{f(a+h)-f(a)}{h}
+$$ {#eq-derivdef}
+
+exists. Differentiability implies continuity, but not conversely: $f(x) = |x|$ is continuous at 0 but its left and right derivatives there are $-1$ and $+1$.
+
+## Derivatives
+
+: Standard derivatives {#tbl-derivs}
+
+| $f(x)$ | $f'(x)$ | $f(x)$ | $f'(x)$ |
+|:---:|:---:|:---:|:---:|
+| $x^n$ | $nx^{n-1}$ | $\sin x$ | $\cos x$ |
+| $e^x$ | $e^x$ | $\cos x$ | $-\sin x$ |
+| $a^x$ | $a^x\log a$ | $\tan x$ | $\sec^2x$ |
+| $\log x$ | $1/x$ | $\sec x$ | $\sec x\tan x$ |
+| $\sin^{-1}x$ | $1/\sqrt{1-x^2}$ | $\tan^{-1}x$ | $1/(1+x^2)$ |
+
+[**Rules**]{.underline}: $(uv)' = u'v+uv'$; $\left(\dfrac uv\right)' = \dfrac{u'v-uv'}{v^2}$; chain rule $\dfrac{dy}{dx} = \dfrac{dy}{du}\dfrac{du}{dx}$; parametric $\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$.
+
+**Logarithmic differentiation** handles variable powers: for $y = x^x$, $\log y = x\log x$, so $\dfrac{y'}{y} = \log x+1$ and
+$$
+\frac{d}{dx}x^x = x^x(1+\log x) .
+$$ {#eq-xx}
+
+### Higher derivatives and Leibniz's theorem
+
+Useful $n$th derivatives: $D^n e^{ax} = a^ne^{ax}$, $D^n(ax+b)^m = m(m-1)\cdots(m-n+1)a^n(ax+b)^{m-n}$, $D^n\log(ax+b) = \dfrac{(-1)^{n-1}(n-1)!\,a^n}{(ax+b)^n}$, $D^n\sin(ax+b) = a^n\sin\left(ax+b+\frac{n\pi}{2}\right)$.
+
+**Leibniz's theorem** for the $n$th derivative of a product:
+$$
+(uv)_n = \sum_{r=0}^n\binom nr u_{n-r}v_r = u_nv+\binom n1u_{n-1}v_1+\binom n2u_{n-2}v_2+\cdots+uv_n .
+$$ {#eq-leibniz}
+
+::: {#exm-dif-2}
+Find the $n$th derivative of $y = xe^x$.
+
+**Solution**
+
+Take $u = e^x$, $v = x$; only $v$ and $v_1 = 1$ are non-zero. By @eq-leibniz, $y_n = e^x\cdot x+n e^x\cdot1 = (x+n)e^x$.
+:::
+
+## Mean-value theorems
+
+**Rolle's theorem.** If $f$ is continuous on $[a,b]$, differentiable on $(a,b)$ and $f(a) = f(b)$, then $f'(c) = 0$ for some $c\in(a,b)$.
+
+**Lagrange's mean-value theorem (LMVT).** If $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, then for some $c\in(a,b)$
+$$
+f'(c) = \frac{f(b)-f(a)}{b-a} .
+$$ {#eq-lmvt}
+
+Geometrically, some tangent is parallel to the chord joining the end points.
+
+**Cauchy's mean-value theorem.** Under similar conditions on $f$ and $g$ (with $g'\neq0$),
+$\dfrac{f'(c)}{g'(c)} = \dfrac{f(b)-f(a)}{g(b)-g(a)}$.
+
+::: {#exm-dif-3}
+Verify Rolle's theorem for $f(x) = x^2-4x+3$ on $[1,3]$, and find $c$ of LMVT for $f(x) = x^3$ on $[0,3]$.
+
+**Solution**
+
+$f(1) = f(3) = 0$ and $f'(x) = 2x-4 = 0$ at $c = 2\in(1,3)$. For the second, $3c^2 = (27-0)/3 = 9$, so $c = \sqrt3\in(0,3)$.
+:::
+
+## Taylor's and Maclaurin's theorems
+
+**Taylor's theorem.** If $f$ has $n$ continuous derivatives near $a$,
+$$
+f(a+h) = f(a)+hf'(a)+\frac{h^2}{2!}f''(a)+\cdots+\frac{h^{n-1}}{(n-1)!}f^{(n-1)}(a)+R_n,
+$$ {#eq-taylor}
+
+with Lagrange's remainder $R_n = \dfrac{h^n}{n!}f^{(n)}(a+\theta h)$, $0<\theta<1$.
+
+**Maclaurin's theorem** is the case $a = 0$:
+$$
+f(x) = f(0)+xf'(0)+\frac{x^2}{2!}f''(0)+\frac{x^3}{3!}f'''(0)+\cdots
+$$ {#eq-maclaurin}
+
+: Standard Maclaurin expansions {#tbl-maclaurin}
+
+| Function | Expansion | Valid for |
+|:---|:---|:---|
+| $e^x$ | $1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots$ | all $x$ |
+| $\sin x$ | $x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots$ | all $x$ |
+| $\cos x$ | $1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots$ | all $x$ |
+| $\log(1+x)$ | $x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\cdots$ | $-1<x\le1$ |
+| $(1+x)^n$ | $1+nx+\dfrac{n(n-1)}{2!}x^2+\cdots$ | $\lvert x\rvert<1$ |
+| $\tan x$ | $x+\dfrac{x^3}{3}+\dfrac{2x^5}{15}+\cdots$ | $\lvert x\rvert<\pi/2$ |
+
+::: {.callout-important title="Note: link to statistics"}
+The **delta method** uses the first-order Taylor expansion $g(\bar X)\approx g(\mu)+(\bar X-\mu)g'(\mu)$ to give $V[g(\bar X)]\approx[g'(\mu)]^2V(\bar X)$. This is the basis of variance-stabilising transformations such as the square-root and log transformations used before ANOVA.
+:::
+
+## Indeterminate forms
+
+Forms such as $\frac00$, $\frac\infty\infty$, $0\cdot\infty$, $\infty-\infty$, $0^0$, $1^\infty$, $\infty^0$ are **indeterminate**.
+
+**L'Hospital's rule.** If $\lim f(x)/g(x)$ is of the form $\frac00$ or $\frac\infty\infty$, then
+$$
+\lim\frac{f(x)}{g(x)} = \lim\frac{f'(x)}{g'(x)},
+$$ {#eq-lhospital}
+
+provided the right side exists; the rule can be applied repeatedly. Reduce $0\cdot\infty$ and $\infty-\infty$ to a quotient first; for $0^0$, $1^\infty$, $\infty^0$ take logarithms.
+
+::: {#exm-dif-4}
+Evaluate (i) $\lim_{x\to0}\dfrac{1-\cos x}{x^2}$; (ii) $\lim_{x\to0^+}x\log x$; (iii) $\lim_{x\to\infty}x^{1/x}$.
+
+**Solution**
+
+\(i) Apply @eq-lhospital twice: $\dfrac{\sin x}{2x}\to\dfrac{\cos x}{2}\to\dfrac12$.\
+\(ii) Write as $\dfrac{\log x}{1/x}$ ($\infty/\infty$): $\dfrac{1/x}{-1/x^2} = -x\to0$.\
+\(iii) Let $y = x^{1/x}$; $\log y = \dfrac{\log x}{x}\to0$, so $y\to1$.
+:::
+
+## Maxima and minima
+
+At a local extremum of a differentiable function, $f'(c) = 0$ (a **stationary point**).
+
+* **First-derivative test**: if $f'$ changes from $+$ to $-$ at $c$, it is a maximum; from $-$ to $+$, a minimum; no change, neither.
+* **Second-derivative test**: if $f'(c) = 0$ and $f''(c)<0$, a maximum; $f''(c)>0$, a minimum; $f''(c) = 0$, test further.
+* **Higher-order test**: if the first non-vanishing derivative at $c$ is of even order $n$, there is an extremum (max if $f^{(n)}(c)<0$); if $n$ is odd, there is none.
+
+A **point of inflexion** is where the curve changes concavity; there $f''$ changes sign (usually $f''(c) = 0$).
+
+::: {#exm-dif-5}
+Find the extreme values of $f(x) = x^3-6x^2+9x+1$.
+
+**Solution**
+
+$f'(x) = 3x^2-12x+9 = 3(x-1)(x-3)$, so $x = 1, 3$. $f''(x) = 6x-12$: $f''(1) = -6<0$ gives a maximum $f(1) = 5$; $f''(3) = 6>0$ gives a minimum $f(3) = 1$. The point of inflexion is at $x = 2$.
+:::
+
+::: {#exm-dif-6}
+Find the maximum likelihood estimate of $p$ when $x$ successes are observed in $n$ Bernoulli trials.
+
+**Solution**
+
+$L(p) = p^x(1-p)^{n-x}$. Then $\log L = x\log p+(n-x)\log(1-p)$, and $\dfrac{d\log L}{dp} = \dfrac xp-\dfrac{n-x}{1-p} = 0$ gives $\hat p = x/n$. The second derivative $-\dfrac{x}{p^2}-\dfrac{n-x}{(1-p)^2}<0$, so it is a maximum.
+:::
+
+## Curvature
+
+The **curvature** $\kappa$ measures how fast a curve bends; the **radius of curvature** is $\rho = 1/\kappa$. For $y = f(x)$,
+$$
+\rho = \frac{\left(1+y_1^2\right)^{3/2}}{|y_2|},
+$$ {#eq-curvature}
+
+where $y_1 = dy/dx$, $y_2 = d^2y/dx^2$. A straight line has $\kappa = 0$ ($\rho = \infty$); a circle of radius $a$ has $\rho = a$ everywhere.
+
+::: {#exm-dif-7}
+Find the radius of curvature of $y = x^2$ at the origin and of $y = e^x$ at $(0,1)$.
+
+**Solution**
+
+For $y = x^2$: $y_1 = 0$, $y_2 = 2$ at the origin, so $\rho = 1/2$. For $y = e^x$: $y_1 = y_2 = 1$ at $x = 0$, so $\rho = 2^{3/2} = 2\sqrt2$.
+:::
+
+## Asymptotes
+
+An **asymptote** is a straight line that the curve approaches as it moves off to infinity.
+
+* **Vertical**: $x = a$ if $y\to\pm\infty$ as $x\to a$ (for a rational function, where the denominator vanishes).
+* **Horizontal**: $y = b$ if $y\to b$ as $x\to\pm\infty$.
+* **Oblique**: $y = mx+c$ with $m = \lim_{x\to\infty}\dfrac yx$ and $c = \lim_{x\to\infty}(y-mx)$.
+
+::: {#exm-dif-8}
+Find the asymptotes of $y = \dfrac{2x^2+3}{x-1}$ and of $y = \dfrac{3x+1}{x-2}$.
+
+**Solution**
+
+Dividing, $\dfrac{2x^2+3}{x-1} = 2x+2+\dfrac{5}{x-1}$. So $x = 1$ is a vertical asymptote and $y = 2x+2$ an oblique one. For the second, $x = 2$ is vertical and, since $y\to3$, $y = 3$ is horizontal.
+:::
+
+## Tracing of curves
+
+To sketch $f(x,y) = 0$, check in order:
+
+1. **Symmetry**: only even powers of $y$ → symmetric about the $x$-axis; only even powers of $x$ → about the $y$-axis; unchanged under $(x,y)\to(-x,-y)$ → about the origin.
+2. **Origin**: does the curve pass through it? The lowest-degree terms give the tangents there.
+3. **Intercepts** with the axes.
+4. **Asymptotes**.
+5. **Region**: where $y$ is real (e.g. where $y^2\ge0$).
+6. **Stationary points**, increase/decrease and concavity.
+
+::: {#exm-dif-9}
+Trace the cissoid $y^2(a-x) = x^3$, $a>0$.
+
+**Solution**
+
+Only $y^2$ appears, so the curve is symmetric about the $x$-axis. It passes through the origin, where the lowest-degree terms $ay^2 = 0$ give the tangent $y = 0$ counted twice: a **cusp**. Since $y^2 = x^3/(a-x)\ge0$, the curve lies in $0\le x<a$. As $x\to a^-$, $y\to\pm\infty$, so $x = a$ is a vertical asymptote. The two branches rise from the cusp at the origin and approach the line $x = a$, one above and one below the axis.
+:::
+
+::: {.callout-tip title="JRF Tip"}
+For limit MCQs, try the standard limits and series expansions before L'Hospital. For instance, $\dfrac{x-\sin x}{x^3}$: since $\sin x = x-\tfrac{x^3}{6}+\cdots$, the limit is $\tfrac16$ in one line.
+:::
+
+## Chapter Summary
+
+### Important formulae {.unnumbered}
+
+Standard limits:
+$$\frac{\sin x}{x}\to1,\quad \frac{e^x-1}{x}\to1,\quad (1+x)^{1/x}\to e,\quad \frac{x^n-a^n}{x-a}\to na^{n-1}$$
+
+Lagrange's mean-value theorem:
+$$f'(c) = \frac{f(b)-f(a)}{b-a}$$
+
+Maclaurin series:
+$$f(x) = \sum_{n\ge0}\frac{f^{(n)}(0)}{n!}x^n$$
+
+Leibniz's theorem:
+$$(uv)_n = \sum_{r=0}^n\binom nr u_{n-r}v_r$$
+
+Radius of curvature:
+$$\rho = \frac{(1+y_1^2)^{3/2}}{|y_2|}$$
+
+Oblique asymptote:
+$$m = \lim\frac yx,\quad c = \lim(y-mx)$$
+
+### Quick revision {.unnumbered}
+
+* Differentiable → continuous; $|x|$ at 0 → continuous but not differentiable.
+* $f(a) = f(b)$ → Rolle gives a horizontal tangent inside.
+* $\frac00$ or $\frac\infty\infty$ → L'Hospital; $1^\infty$, $0^0$ → take logs first.
+* $f' = 0$ and $f''<0$ → maximum; $f''>0$ → minimum.
+* $f''$ changes sign → point of inflexion.
+* Circle → constant radius of curvature; line → infinite.
+* Denominator zero → vertical asymptote; degree of numerator one more than denominator → oblique asymptote.
+
+## Practice MCQs
+
+Attempt each question before opening its **Solution**. Questions 1 to 25 cover the core results of this chapter; the rest are additional practice in the style of standard textbook exercises and earlier entrance papers.
+
+**1.** $\displaystyle\lim_{x\to0}\frac{\sin3x}{x}$ equals
+
+a. $1$
+b. $1/3$
+c. $3$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$3\cdot\frac{\sin3x}{3x}\to3$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**2.** $\displaystyle\lim_{x\to2}\frac{x^3-8}{x-2}$ equals
+
+a. $12$
+b. $8$
+c. $4$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$na^{n-1} = 3\cdot4 = 12$ (@eq-algLimits).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**3.** $\displaystyle\lim_{x\to0}\frac{e^x-1}{x}$ equals
+
+a. $0$
+b. $e$
+c. $\infty$
+d. $1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Standard limit; also by L'Hospital, $e^x\to1$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**4.** $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$ equals
+
+a. $0$
+b. $1/2$
+c. $1$
+d. $2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$1-\cos x = 2\sin^2(x/2)$, so the ratio is $\frac12\left(\frac{\sin(x/2)}{x/2}\right)^2\to\frac12$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**5.** The derivative of $x^x$ is
+
+a. $x\cdot x^{x-1}$
+b. $x^x\log x$
+c. $x^x(1+\log x)$
+d. $x^x/\log x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Logarithmic differentiation, @eq-xx.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**6.** $\dfrac{d}{dx}\log(\sin x)$ equals
+
+a. $\cot x$
+b. $\tan x$
+c. $1/\sin x$
+d. $-\cot x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Chain rule: $\frac{1}{\sin x}\cdot\cos x = \cot x$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**7.** The $n$th derivative of $e^{ax}$ is
+
+a. $e^{ax}$
+b. $na\,e^{ax}$
+c. $a^ne^{nax}$
+d. $a^ne^{ax}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Each differentiation brings down one factor $a$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**8.** The value of $c$ in Rolle's theorem for $f(x) = x^2-4x+3$ on $[1,3]$ is
+
+a. $1.5$
+b. $2$
+c. $2.5$
+d. $3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f'(c) = 2c-4 = 0$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**9.** The value of $c$ in Lagrange's mean-value theorem for $f(x) = x^3$ on $[0,3]$ is
+
+a. $\sqrt3$
+b. $3/2$
+c. $1$
+d. $\sqrt2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$3c^2 = 27/3 = 9\Rightarrow c = \sqrt3$ (@eq-lmvt).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**10.** The coefficient of $x^3$ in the Maclaurin expansion of $\sin x$ is
+
+a. $1/6$
+b. $1/3$
+c. $-1/6$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sin x = x-\frac{x^3}{3!}+\cdots$, so the coefficient is $-1/6$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**11.** The Maclaurin expansion of $\log(1+x)$ is
+
+a. $x+\frac{x^2}{2}+\frac{x^3}{3}+\cdots$
+b. $x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots$
+c. $1+x+\frac{x^2}{2!}+\cdots$
+d. $x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @tbl-maclaurin. (a) is $-\log(1-x)$, (c) is $e^x$, (d) is $\sin x$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**12.** The function $f(x) = |x|$ at $x = 0$ is
+
+a. differentiable but not continuous
+b. neither continuous nor differentiable
+c. continuous and differentiable
+d. continuous but not differentiable
+
+:::: {.callout-note collapse="true" title="Solution"}
+Left derivative $-1$, right derivative $+1$; the limit $|x|\to0$ exists and equals $f(0)$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**13.** The local maximum value of $f(x) = x^3-6x^2+9x+1$ is
+
+a. $1$
+b. $3$
+c. $5$
+d. $9$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Maximum at $x = 1$: $f(1) = 1-6+9+1 = 5$ (@exm-dif-5).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**14.** The minimum value of $x+\dfrac1x$ for $x>0$ is
+
+a. $2$
+b. $1$
+c. $0$
+d. $1/2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f' = 1-1/x^2 = 0$ at $x = 1$; $f'' = 2/x^3>0$; minimum $1+1 = 2$. (Also by AM ≥ GM.)
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**15.** The radius of curvature of $y = x^2$ at the origin is
+
+a. $2$
+b. $1$
+c. $1/2$
+d. $\infty$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\rho = (1+0)^{3/2}/2 = 1/2$ (@eq-curvature).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**16.** The radius of curvature at any point of a circle of radius $a$ is
+
+a. $1/a$
+b. $a^2$
+c. $2a$
+d. $a$
+
+:::: {.callout-note collapse="true" title="Solution"}
+A circle bends uniformly; its radius of curvature is its radius.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**17.** The oblique asymptote of $y = \dfrac{2x^2+3}{x-1}$ is
+
+a. $y = 2x+2$
+b. $y = 2x$
+c. $y = 2x-2$
+d. $y = x+1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$m = \lim y/x = 2$; $c = \lim(y-2x) = \lim\frac{2x+3}{x-1} = 2$ (@exm-dif-8).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**18.** $\displaystyle\lim_{x\to0^+}x\log x$ equals
+
+a. $1$
+b. $-\infty$
+c. $-1$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @exm-dif-4(ii).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**19.** $\displaystyle\lim_{x\to0}(1+2x)^{1/x}$ equals
+
+a. $e$
+b. $e^2$
+c. $2e$
+d. $1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$[(1+2x)^{1/(2x)}]^2\to e^2$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**20.** The point of inflexion of $y = x^3-3x^2+5$ is at
+
+a. $x = 0$
+b. $x = 2$
+c. $x = 1$
+d. $x = 3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$y'' = 6x-6 = 0$ at $x = 1$, and $y''$ changes sign there.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**21.** The maximum likelihood estimate of $p$ from $x$ successes in $n$ Bernoulli trials, obtained by maximising $p^x(1-p)^{n-x}$, is
+
+a. $x/n$
+b. $n/x$
+c. $(n-x)/n$
+d. $x/(n-x)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @exm-dif-6.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**22.** For $f(x) = x^3$, the point $x = 0$ is
+
+a. a local maximum
+b. a local minimum
+c. a point of inflexion
+d. a point of discontinuity
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f'(0) = f''(0) = 0$ and the first non-zero derivative $f'''(0) = 6$ is of odd order, so no extremum; $f''$ changes sign at 0.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**23.** $\dfrac{d}{dx}\tan^{-1}x$ equals
+
+a. $\dfrac{1}{\sqrt{1-x^2}}$
+b. $\sec^2x$
+c. $\dfrac{-1}{1+x^2}$
+d. $\dfrac{1}{1+x^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Standard derivative (@tbl-derivs).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**24.** The horizontal asymptote of $y = \dfrac{3x+1}{x-2}$ is
+
+a. $y = 1$
+b. $y = 3$
+c. $x = 2$
+d. $y = -1/2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$y = \frac{3+1/x}{1-2/x}\to3$ as $x\to\infty$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**25.** The $n$th derivative of $xe^x$ is
+
+a. $(x+n)e^x$
+b. $nxe^x$
+c. $x^ne^x$
+d. $(x+1)^ne^x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Leibniz's theorem, @exm-dif-2.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**26.** $\displaystyle\lim_{x\to0}\frac{\tan2x}{x}$ equals
+
+a. $1$
+b. $\tfrac12$
+c. $0$
+d. $2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$2\cdot\frac{\tan2x}{2x}\to2$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**27.** $\displaystyle\lim_{x\to\infty}\left(1+\frac3x\right)^{2x}$ equals
+
+a. $e^6$
+b. $e^3$
+c. $e^{3/2}$
+d. $e^5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\left[\left(1+\frac3x\right)^x\right]^2\to(e^3)^2$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**28.** $\displaystyle\lim_{x\to0}\frac{a^x-b^x}{x}$ equals
+
+a. $\log(ab)$
+b. $\log a\cdot\log b$
+c. $\log\dfrac ab$
+d. $a-b$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\frac{a^x-1}{x}-\frac{b^x-1}{x}\to\log a-\log b$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**29.** $\displaystyle\lim_{x\to1}\frac{x^5-1}{x-1}$ equals
+
+a. $1$
+b. $5$
+c. $4$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$na^{n-1}$ with $n = 5$, $a = 1$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**30.** $\dfrac{d}{dx}(\sin x\cos x)$ equals
+
+a. $\cos2x$
+b. $-\sin2x$
+c. $\cos^2x$
+d. $2\sin x\cos x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sin x\cos x = \tfrac12\sin2x$, whose derivative is $\cos2x$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**31.** $\dfrac{d}{dx}\log\left(x+\sqrt{x^2+1}\right)$ equals
+
+a. $\dfrac{1}{x+\sqrt{x^2+1}}$
+b. $\dfrac{x}{\sqrt{x^2+1}}$
+c. $\sqrt{x^2+1}$
+d. $\dfrac{1}{\sqrt{x^2+1}}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\dfrac{1+\frac{x}{\sqrt{x^2+1}}}{x+\sqrt{x^2+1}} = \dfrac{1}{\sqrt{x^2+1}}$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**32.** If $y = x^n$ ($n$ a positive integer), then $\dfrac{d^ny}{dx^n}$ is
+
+a. $nx$
+b. $n!$
+c. $0$
+d. $n!\,x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Each differentiation lowers the power by one and multiplies by it: $n(n-1)\cdots1$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**33.** If $x = at^2$ and $y = 2at$, then $dy/dx$ is
+
+a. $t$
+b. $2t$
+c. $\dfrac1t$
+d. $\dfrac{1}{2t}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\frac{dy/dt}{dx/dt} = \frac{2a}{2at}$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**34.** $\dfrac{d}{dx}e^{\sin x}$ equals
+
+a. $e^{\sin x}$
+b. $e^{\cos x}$
+c. $\sin x\,e^{\sin x}$
+d. $\cos x\,e^{\sin x}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Chain rule.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**35.** The function $f(x) = x^3-3x$ is increasing for
+
+a. $|x|>1$
+b. $|x|<1$
+c. all $x$
+d. $x>0$ only
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f'(x) = 3(x^2-1)>0$ when $|x|>1$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**36.** Rolle's theorem cannot be applied to $f(x) = |x|$ on $[-1,1]$ because
+
+a. $f(-1)\neq f(1)$
+b. $f$ is not continuous on $[-1,1]$
+c. $f$ is not differentiable at $x = 0$
+d. $f$ is unbounded
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f(-1) = f(1)$ and $f$ is continuous, but $f'(0)$ does not exist; indeed $f'\neq0$ everywhere it exists.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**37.** The coefficient of $x^4$ in the Maclaurin expansion of $\cos x$ is
+
+a. $\tfrac{1}{24}$
+b. $-\tfrac{1}{24}$
+c. $\tfrac{1}{12}$
+d. $\tfrac14$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\cos x = 1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots$
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**38.** The Taylor expansion of $e^x$ about $x = 1$ is
+
+a. $1+(x-1)+\frac{(x-1)^2}{2!}+\cdots$
+b. $e\left[1+(x-1)+\frac{(x-1)^2}{2!}+\cdots\right]$
+c. $e\left[x+\frac{x^2}{2!}+\cdots\right]$
+d. $1+x+\frac{x^2}{2!}+\cdots$
+
+:::: {.callout-note collapse="true" title="Solution"}
+All derivatives of $e^x$ at 1 equal $e$; or $e^x = e\cdot e^{x-1}$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**39.** $\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}$ equals
+
+a. $1$
+b. $0$
+c. $\tfrac12$
+d. $2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$e^x-1-x = \frac{x^2}{2}+\frac{x^3}{6}+\cdots$
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**40.** $\displaystyle\lim_{x\to0}\frac{\sin x-x}{x^3}$ equals
+
+a. $\tfrac16$
+b. $-\tfrac16$
+c. $0$
+d. $-\tfrac13$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sin x-x = -\frac{x^3}{6}+\cdots$
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**41.** The maximum value of $\sin x+\cos x$ is
+
+a. $1$
+b. $2$
+c. $\sqrt2$
+d. $\tfrac{1}{\sqrt2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sin x+\cos x = \sqrt2\sin(x+\pi/4)$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**42.** The largest area of a rectangle with perimeter 20 m is
+
+a. $25\ \text{m}^2$
+b. $20\ \text{m}^2$
+c. $24\ \text{m}^2$
+d. $100\ \text{m}^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Area $x(10-x)$ is maximum at $x = 5$: a square of side 5.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**43.** The radius of curvature of $y = x^3$ at $(1,1)$ is
+
+a. $\dfrac{10\sqrt{10}}{3}$
+b. $\dfrac{5\sqrt{10}}{3}$
+c. $\dfrac{\sqrt{10}}{6}$
+d. $6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$y_1 = 3$, $y_2 = 6$: $\rho = (1+9)^{3/2}/6 = 10\sqrt{10}/6$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**44.** The vertical asymptotes of $y = \dfrac{1}{x^2-4}$ are
+
+a. $x = \pm4$
+b. $x = 0$
+c. $y = 0$
+d. $x = \pm2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The denominator vanishes at $x = \pm2$. ($y = 0$ is a horizontal asymptote.)
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**45.** At $x = 0$ the curve $y = x^4$ has
+
+a. a minimum
+b. a maximum
+c. a point of inflexion
+d. a cusp
+
+:::: {.callout-note collapse="true" title="Solution"}
+$y' = y'' = y''' = 0$ at 0 and the first non-zero derivative $y^{(4)} = 24>0$ is of even order, so there is a minimum.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**46.** $\displaystyle\lim_{x\to\infty}xe^{-x}$ equals
+
+a. $1$
+b. $\infty$
+c. $0$
+d. $e$
+
+:::: {.callout-note collapse="true" title="Solution"}
+L'Hospital on $x/e^x$: $1/e^x\to0$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+## Answer key
+
+::: {.answer-key}
+`1.` (c) `2.` (a) `3.` (d) `4.` (b) `5.` (c) `6.` (a) `7.` (d) `8.` (b) `9.` (a) `10.` (c) `11.` (b) `12.` (d) `13.` (c) `14.` (a) `15.` (c) `16.` (d) `17.` (a) `18.` (d) `19.` (b) `20.` (c) `21.` (a) `22.` (c) `23.` (d) `24.` (b) `25.` (a) `26.` (d) `27.` (a) `28.` (c) `29.` (b) `30.` (a) `31.` (d) `32.` (b) `33.` (c) `34.` (d) `35.` (a) `36.` (c) `37.` (a) `38.` (b) `39.` (c) `40.` (b) `41.` (c) `42.` (a) `43.` (b) `44.` (d) `45.` (a) `46.` (c)
+:::

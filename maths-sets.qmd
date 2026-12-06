@@ -1,0 +1,821 @@
+# Elements of Set Theory {#sec-sets}
+
+Probability theory is written in the language of sets: a sample space is a set, an event is a subset, "A or B" is a union and "not A" is a complement. A firm grip on set operations, and on De Morgan's laws in particular, makes the probability unit of the syllabus much easier.
+
+## Sets and their description
+
+A **set** is a well-defined collection of distinct objects, called its **elements**. We write $a\in A$ if $a$ is an element of $A$ and $a\notin A$ otherwise. Sets are described in two ways:
+
+* **Roster form**: listing the elements, $A = \{2,4,6,8\}$;
+* **Set-builder form**: stating a property, $A = \{x : x \text{ is an even natural number}, x\le 8\}$.
+
+### Types of sets
+
+: Common types of sets {#tbl-settypes}
+
+| Type | Meaning | Example |
+|:---|:---|:---|
+| Empty (null) set $\varnothing$ | no elements | $\{x\in\mathbb{R}: x^2+1=0\}$ |
+| Singleton | exactly one element | $\{0\}$ |
+| Finite | a definite number of elements | $\{a,e,i,o,u\}$ |
+| Infinite | not finite | $\mathbb{N}$ |
+| Equal sets | same elements | $\{1,2\}=\{2,1\}$ |
+| Equivalent sets | same number of elements | $\{1,2\}$ and $\{a,b\}$ |
+| Universal set $U$ | contains all sets under discussion | sample space $\Omega$ |
+
+[**Countable and uncountable sets**]{.underline}. An infinite set is *countable* (denumerable) if its elements can be put in one-to-one correspondence with $\mathbb{N}$. $\mathbb{N}$, $\mathbb{Z}$ and $\mathbb{Q}$ are countable; $\mathbb{R}$, any interval $[a,b]$ with $a<b$, and the set of irrationals are uncountable. This is why a discrete random variable takes countably many values while a continuous one takes values in an interval.
+
+### Subsets and the power set
+
+$A$ is a **subset** of $B$ ($A\subseteq B$) if every element of $A$ is in $B$. $A$ is a **proper subset** ($A\subset B$) if in addition $A\neq B$. For every set $A$: $\varnothing\subseteq A$ and $A\subseteq A$.
+
+The **power set** $P(A)$ is the set of all subsets of $A$. If $n(A) = n$, then
+$$
+n\big(P(A)\big) = 2^n,\qquad \text{number of proper subsets} = 2^n-1 .
+$$ {#eq-powerset}
+
+::: {#exm-set-1}
+List $P(A)$ for $A = \{a,b,c\}$.
+
+**Solution**
+
+$P(A) = \{\varnothing, \{a\},\{b\},\{c\},\{a,b\},\{a,c\},\{b,c\},\{a,b,c\}\}$, which has $2^3 = 8$ elements, 7 of them proper subsets of $A$.
+:::
+
+## Operations on sets
+
+: Set operations {#tbl-setops}
+
+| Operation | Notation | Definition | Probability language |
+|:---|:---:|:---|:---|
+| Union | $A\cup B$ | $\{x: x\in A \text{ or } x\in B\}$ | A or B occurs |
+| Intersection | $A\cap B$ | $\{x: x\in A \text{ and } x\in B\}$ | both occur |
+| Complement | $A'$ or $A^c$ | $\{x\in U: x\notin A\}$ | A does not occur |
+| Difference | $A-B$ | $\{x: x\in A,\ x\notin B\} = A\cap B'$ | A but not B |
+| Symmetric difference | $A\,\Delta\, B$ | $(A-B)\cup(B-A)$ | exactly one occurs |
+
+Sets with $A\cap B = \varnothing$ are **disjoint** (mutually exclusive events).
+
+### Laws of set algebra
+
+For subsets $A, B, C$ of a universal set $U$:
+
+* **Idempotent**: $A\cup A = A$, $A\cap A = A$
+* **Identity**: $A\cup\varnothing = A$, $A\cap U = A$
+* **Commutative**: $A\cup B = B\cup A$, $A\cap B = B\cap A$
+* **Associative**: $(A\cup B)\cup C = A\cup(B\cup C)$, and likewise for $\cap$
+* **Distributive**: $A\cap(B\cup C) = (A\cap B)\cup(A\cap C)$ and $A\cup(B\cap C) = (A\cup B)\cap(A\cup C)$
+* **Complement**: $A\cup A' = U$, $A\cap A' = \varnothing$, $(A')' = A$
+* **Absorption**: $A\cup(A\cap B) = A$, $A\cap(A\cup B) = A$
+
+### De Morgan's laws
+
+$$
+(A\cup B)' = A'\cap B',\qquad (A\cap B)' = A'\cup B' .
+$$ {#eq-demorgan}
+
+In words: *the complement of a union is the intersection of the complements, and the complement of an intersection is the union of the complements.* The laws extend to any number of sets:
+$$
+\Big(\bigcup_{i} A_i\Big)' = \bigcap_i A_i',\qquad \Big(\bigcap_i A_i\Big)' = \bigcup_i A_i' .
+$$ {#eq-demorgan-gen}
+
+[**Proof of the first law**]{.underline}. $x\in(A\cup B)' \iff x\notin A\cup B \iff x\notin A \text{ and } x\notin B \iff x\in A' \text{ and } x\in B' \iff x\in A'\cap B'$.
+
+De Morgan's laws also hold *relative to a set*: $A-(B\cup C) = (A-B)\cap(A-C)$ and $A-(B\cap C) = (A-B)\cup(A-C)$.
+
+::: {#exm-set-2}
+Let $U = \{1,2,\dots,8\}$, $A=\{1,2,3,4\}$, $B=\{3,4,5,6\}$. Verify $(A\cup B)' = A'\cap B'$.
+
+**Solution**
+
+$A\cup B = \{1,\dots,6\}$, so $(A\cup B)' = \{7,8\}$. $A' = \{5,6,7,8\}$ and $B' = \{1,2,7,8\}$, so $A'\cap B' = \{7,8\}$. ✓
+:::
+
+::: {#exm-set-3}
+If $P(A) = 0.5$, $P(B) = 0.4$ and $P(A\cap B)=0.2$, find the probability that neither event occurs.
+
+**Solution**
+
+By De Morgan, "neither" is $A'\cap B' = (A\cup B)'$. $P(A\cup B) = 0.5+0.4-0.2 = 0.7$, so $P(A'\cap B') = 0.3$.
+:::
+
+## Counting elements
+
+For finite sets,
+$$
+n(A\cup B) = n(A)+n(B)-n(A\cap B),
+$$ {#eq-incexc2}
+
+$$
+n(A\cup B\cup C) = \sum n(A) - \sum n(A\cap B) + n(A\cap B\cap C) .
+$$ {#eq-incexc3}
+
+Also $n(A-B) = n(A)-n(A\cap B)$ and $n(A') = n(U)-n(A)$. These are the inclusion–exclusion formulas; replacing $n$ by $P$ gives the addition theorem of probability.
+
+::: {#exm-set-4}
+In a class of 60 students, 35 like tea, 30 like coffee and 10 like neither. How many like both?
+
+**Solution**
+
+$n(T\cup C) = 60-10 = 50$. From @eq-incexc2, $n(T\cap C) = 35+30-50 = 15$.
+:::
+
+::: {#exm-set-5}
+In a survey of farmers, 21 grow paddy, 26 grow banana and 29 grow coconut; 14 grow paddy and banana, 12 paddy and coconut, 14 banana and coconut, and 8 grow all three. How many grow at least one of the three crops? How many grow coconut only?
+
+**Solution**
+
+By @eq-incexc3, $n = 21+26+29-14-12-14+8 = 44$. Coconut only $= 29-12-14+8 = 11$.
+:::
+
+## Cartesian product, relations and functions
+
+The **Cartesian product** $A\times B = \{(a,b): a\in A, b\in B\}$ has $n(A)\,n(B)$ elements. A **relation** from $A$ to $B$ is any subset of $A\times B$; hence there are $2^{n(A)n(B)}$ relations. A **function** $f:A\to B$ is a relation in which each element of $A$ is paired with exactly one element of $B$; there are $n(B)^{n(A)}$ functions from $A$ to $B$.
+
+A relation $R$ on $A$ is an **equivalence relation** if it is reflexive ($aRa$), symmetric ($aRb\Rightarrow bRa$) and transitive ($aRb, bRc\Rightarrow aRc$).
+
+::: {.callout-tip title="JRF Tip"}
+For identities such as $A\cup(A\cap B)=A$ or $(A-B)\cup(A\cap B) = A$, a two-circle Venn diagram settles the question in seconds. Shade both sides and compare.
+:::
+
+## Chapter Summary
+
+### Important formulae {.unnumbered}
+
+Power set:
+$$n(P(A)) = 2^{n(A)}$$
+
+De Morgan's laws:
+$$(A\cup B)' = A'\cap B',\qquad (A\cap B)' = A'\cup B'$$
+
+Inclusion–exclusion:
+$$n(A\cup B) = n(A)+n(B)-n(A\cap B)$$
+$$n(A\cup B\cup C) = \textstyle\sum n(A)-\sum n(A\cap B)+n(A\cap B\cap C)$$
+
+Products:
+$$n(A\times B) = n(A)\,n(B),\quad \#\text{relations} = 2^{n(A)n(B)}$$
+
+### Quick revision {.unnumbered}
+
+* $\varnothing$ is a subset of every set → $P(\varnothing) = \{\varnothing\}$ has one element.
+* $A - B = A\cap B'$ → "A but not B".
+* Complement of union → intersection of complements (and vice versa).
+* "Neither A nor B" → $(A\cup B)'$ → $1-P(A\cup B)$.
+* $\mathbb{N},\mathbb{Z},\mathbb{Q}$ countable → $\mathbb{R}$ and intervals uncountable.
+* $A\subseteq B$ → $A\cap B = A$ and $A\cup B = B$.
+
+## Practice MCQs
+
+Attempt each question before opening its **Solution**. Questions 1 to 20 cover the core results of this chapter; the rest are additional practice in the style of standard textbook exercises and earlier entrance papers.
+
+**1.** The number of subsets of a set containing 5 elements is
+
+a. $25$
+b. $32$
+c. $10$
+d. $31$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$2^5 = 32$ by @eq-powerset.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**2.** The number of proper subsets of $\{1,2,3\}$ is
+
+a. $8$
+b. $6$
+c. $7$
+d. $3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$2^3-1 = 7$; the set itself is excluded.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**3.** By De Morgan's law, $(A\cup B)'$ equals
+
+a. $A'\cup B'$
+b. $A\cap B$
+c. $A'\cap B'$
+d. $A'\cup B$
+
+:::: {.callout-note collapse="true" title="Solution"}
+De Morgan's first law, @eq-demorgan.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**4.** $A-B$ is equal to
+
+a. $A\cap B'$
+b. $A'\cap B$
+c. $A\cup B'$
+d. $(A\cap B)'$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Elements in $A$ and not in $B$, i.e. in $A$ and in $B'$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**5.** If $n(A)=40$, $n(B)=30$ and $n(A\cap B)=10$, then $n(A\cup B)$ is
+
+a. $70$
+b. $50$
+c. $80$
+d. $60$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$40+30-10 = 60$ (@eq-incexc2).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**6.** In a group of 60 people, 35 like tea, 30 like coffee and 10 like neither. The number who like both is
+
+a. $15$
+b. $5$
+c. $25$
+d. $20$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$n(T\cup C) = 50$; both $= 35+30-50 = 15$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**7.** $A\cap(B\cup C)$ equals
+
+a. $(A\cap B)\cap(A\cap C)$
+b. $(A\cup B)\cap(A\cup C)$
+c. $A\cup(B\cap C)$
+d. $(A\cap B)\cup(A\cap C)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Distributive law of intersection over union.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**8.** If $A\subseteq B$, then $A\cap B$ is
+
+a. $B$
+b. $A$
+c. $\varnothing$
+d. $A\cup B$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Every element of $A$ is already in $B$, so the common part is $A$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**9.** If $n(A) = 3$ and $n(B) = 4$, the number of relations from $A$ to $B$ is
+
+a. $12$
+b. $2^{7}$
+c. $4^3$
+d. $2^{12}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$n(A\times B) = 12$ and every subset of $A\times B$ is a relation: $2^{12}$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**10.** The number of elements in the power set of the empty set is
+
+a. $0$
+b. $1$
+c. $2$
+d. infinite
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(\varnothing) = \{\varnothing\}$, which has one element ($2^0=1$).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**11.** The symmetric difference $A\,\Delta\,B$ equals
+
+a. $(A\cup B)-(A\cap B)$
+b. $(A\cap B)-(A\cup B)$
+c. $A'\cup B'$
+d. $A\cap B'$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(A-B)\cup(B-A)$ is the part of $A\cup B$ outside $A\cap B$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**12.** $(A\cap B)'$ is equal to
+
+a. $A'\cap B'$
+b. $A\cup B$
+c. $A'\cup B'$
+d. $A\cap B'$
+
+:::: {.callout-note collapse="true" title="Solution"}
+De Morgan's second law.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**13.** Which of the following is an empty set?
+
+a. $\{0\}$
+b. $\{x\in\mathbb{R}: x^2 = 1\}$
+c. $\{\varnothing\}$
+d. $\{x\in\mathbb{R}: x^2+1 = 0\}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$x^2 = -1$ has no real solution. Note that $\{\varnothing\}$ is *not* empty; it contains one element.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**14.** Given $n(A)=21$, $n(B)=26$, $n(C)=29$, $n(A\cap B)=14$, $n(A\cap C)=12$, $n(B\cap C)=14$ and $n(A\cap B\cap C)=8$, the value of $n(A\cup B\cup C)$ is
+
+a. $76$
+b. $44$
+c. $36$
+d. $52$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$21+26+29-14-12-14+8 = 44$ (@eq-incexc3).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**15.** Which of the following sets is countable?
+
+a. $\mathbb{Q}$
+b. $\mathbb{R}$
+c. $[0,1]$
+d. the set of irrational numbers
+
+:::: {.callout-note collapse="true" title="Solution"}
+The rationals can be listed as a sequence (Cantor's diagonal listing of $p/q$); the others are uncountable.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**16.** $(A\cup B\cup C)'$ equals
+
+a. $A'\cup B'\cup C'$
+b. $A'\cap B'\cap C'$
+c. $A\cap B\cap C$
+d. $(A\cap B\cap C)'$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Generalised De Morgan law, @eq-demorgan-gen.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**17.** If $A = \{1,2,3\}$ and $B = \{3,4\}$, then $A-B$ is
+
+a. $\{3\}$
+b. $\{4\}$
+c. $\{1,2\}$
+d. $\{1,2,4\}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Remove the common element 3 from $A$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**18.** The number of elements in $P(P(\{a\}))$ is
+
+a. $2$
+b. $3$
+c. $8$
+d. $4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(\{a\}) = \{\varnothing,\{a\}\}$ has 2 elements, so its power set has $2^2 = 4$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**19.** $A\cup(A\cap B)$ simplifies to
+
+a. $A$
+b. $B$
+c. $A\cap B$
+d. $A\cup B$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Absorption law: $A\cap B\subseteq A$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**20.** If $P(A)=0.5$, $P(B)=0.4$ and $P(A\cap B)=0.2$, then $P(A'\cap B')$ is
+
+a. $0.7$
+b. $0.1$
+c. $0.3$
+d. $0.8$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(A\cup B) = 0.7$; $P(A'\cap B') = 1-0.7 = 0.3$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**21.** The set $A = \{x: x\in\mathbb{N},\ x<5\}$ in roster form is
+
+a. $\{0,1,2,3,4\}$
+b. $\{1,2,3,4\}$
+c. $\{1,2,3,4,5\}$
+d. $\{0,1,2,3,4,5\}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathbb{N}$ starts at 1 and $x<5$ excludes 5.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**22.** For any set $A$, $A\cap A'$ is
+
+a. $A$
+b. $U$
+c. $\varnothing$
+d. $A'$
+
+:::: {.callout-note collapse="true" title="Solution"}
+No element can be in $A$ and outside $A$ at the same time.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**23.** For any subset $A$ of the universal set $U$, $A\cup U$ equals
+
+a. $A$
+b. $\varnothing$
+c. $A'$
+d. $U$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$A\subseteq U$, so the union is $U$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**24.** If $A\subseteq B$, then $A\cup B$ equals
+
+a. $B$
+b. $A$
+c. $A\cap B$
+d. $\varnothing$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Every element of $A$ is already in $B$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**25.** If $n(A) = 10$ and $n(B) = 15$, the greatest possible value of $n(A\cap B)$ is
+
+a. $25$
+b. $15$
+c. $5$
+d. $10$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$A\cap B\subseteq A$, so $n(A\cap B)\le10$, with equality when $A\subseteq B$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**26.** If $n(A) = 5$ and $n(B) = 7$, the greatest possible value of $n(A\cup B)$ is
+
+a. $7$
+b. $12$
+c. $35$
+d. $2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$n(A\cup B) = 12-n(A\cap B)$ is largest when $A$ and $B$ are disjoint.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**27.** The number of functions from a set with 3 elements to a set with 2 elements is
+
+a. $8$
+b. $6$
+c. $9$
+d. $5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Each of the 3 elements has 2 choices of image: $2^3 = 8$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**28.** The number of one-one functions from $\{1,2,3\}$ to $\{a,b,c,d\}$ is
+
+a. $64$
+b. $12$
+c. $24$
+d. $81$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Images must be distinct: $4\times3\times2 = 24$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**29.** For any set $A$, $A\times\varnothing$ is
+
+a. $A$
+b. $\varnothing$
+c. $\{\varnothing\}$
+d. undefined
+
+:::: {.callout-note collapse="true" title="Solution"}
+There is no second component to pair with, so no ordered pairs exist.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**30.** If $A = \{1,2\}$ and $B = \{a,b\}$, the number of subsets of $A\times B$ is
+
+a. $4$
+b. $8$
+c. $32$
+d. $16$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$n(A\times B) = 4$, so it has $2^4 = 16$ subsets.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**31.** On $\{1,2,3\}$, the relation $R = \{(1,1),(2,2),(3,3),(1,2)\}$ is
+
+a. reflexive and transitive but not symmetric
+b. an equivalence relation
+c. symmetric but not transitive
+d. reflexive only
+
+:::: {.callout-note collapse="true" title="Solution"}
+All $(a,a)$ are present, so $R$ is reflexive. $(1,2)\in R$ but $(2,1)\notin R$, so it is not symmetric. The only chains are $(1,1),(1,2)$ and $(1,2),(2,2)$, both giving $(1,2)\in R$, so it is transitive.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**32.** The number of reflexive relations on a set with 3 elements is
+
+a. $2^9$
+b. $2^3$
+c. $2^6$
+d. $3^3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The 3 diagonal pairs must be included; each of the other $9-3 = 6$ pairs may or may not be: $2^6 = 64$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**33.** $A-(A-B)$ equals
+
+a. $B$
+b. $A-B$
+c. $A\cup B$
+d. $A\cap B$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$A-(A\cap B') = A\cap(A\cap B')' = A\cap(A'\cup B) = A\cap B$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**34.** $(A-B)\cup(A\cap B)$ equals
+
+a. $A$
+b. $B$
+c. $A\cup B$
+d. $\varnothing$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The part of $A$ outside $B$ together with the part inside $B$ is all of $A$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**35.** If $P(A) = 0.5$, $P(B) = 0.6$ and $P(A\cup B) = 0.8$, then $P(A\cap B)$ is
+
+a. $0.1$
+b. $0.2$
+c. $0.4$
+d. $0.3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$P(A\cap B) = 0.5+0.6-0.8 = 0.3$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**36.** Of 70 farmers, 37 grow paddy and 52 grow banana, and every farmer grows at least one of the two. The number growing both is
+
+a. $15$
+b. $19$
+c. $33$
+d. $18$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$n(P\cap B) = 37+52-70 = 19$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**37.** The set of all polynomials with rational coefficients is
+
+a. finite
+b. uncountable
+c. countable
+d. empty
+
+:::: {.callout-note collapse="true" title="Solution"}
+For each degree $n$ the polynomials correspond to $\mathbb{Q}^{n+1}$, which is countable; a countable union of countable sets is countable.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**38.** Which of the following is an equivalence relation on the integers?
+
+a. $a\,R\,b$ if $a<b$
+b. $a\,R\,b$ if $a$ divides $b$
+c. $a\,R\,b$ if $|a-b| = 1$
+d. $a\,R\,b$ if $a-b$ is divisible by 5
+
+:::: {.callout-note collapse="true" title="Solution"}
+Congruence modulo 5 is reflexive ($0$ is divisible by 5), symmetric and transitive. "$<$" is not reflexive; divisibility is not symmetric; $|a-b| = 1$ is not reflexive.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+## Answer key
+
+::: {.answer-key}
+`1.` (b) `2.` (c) `3.` (c) `4.` (a) `5.` (d) `6.` (a) `7.` (d) `8.` (b) `9.` (d) `10.` (b) `11.` (a) `12.` (c) `13.` (d) `14.` (b) `15.` (a) `16.` (b) `17.` (c) `18.` (d) `19.` (a) `20.` (c) `21.` (b) `22.` (c) `23.` (d) `24.` (a) `25.` (d) `26.` (b) `27.` (a) `28.` (c) `29.` (b) `30.` (d) `31.` (a) `32.` (c) `33.` (d) `34.` (a) `35.` (d) `36.` (b) `37.` (c) `38.` (d)
+:::

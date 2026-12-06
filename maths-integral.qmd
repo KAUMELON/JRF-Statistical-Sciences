@@ -1,0 +1,1029 @@
+# Integral Calculus {#sec-integral}
+
+Every probability of a continuous random variable is an integral, every expectation is an integral, and the gamma, beta, chi-square, $t$ and $F$ distributions are all built from the Gamma and Beta functions. Double integrals give joint probabilities and marginal densities. This chapter covers standard integrals and methods, definite integrals and their properties, Gamma and Beta functions, double integrals, change of order of integration and areas.
+
+## Indefinite integrals
+
+If $F'(x) = f(x)$, then $\int f(x)\,dx = F(x)+C$.
+
+: Standard integrals (constant of integration omitted) {#tbl-integrals}
+
+| $f(x)$ | $\int f(x)\,dx$ | $f(x)$ | $\int f(x)\,dx$ |
+|:---:|:---:|:---:|:---:|
+| $x^n$ ($n\ne-1$) | $\dfrac{x^{n+1}}{n+1}$ | $\dfrac1x$ | $\log\lvert x\rvert$ |
+| $e^{ax}$ | $\dfrac{e^{ax}}{a}$ | $a^x$ | $\dfrac{a^x}{\log a}$ |
+| $\sin x$ | $-\cos x$ | $\cos x$ | $\sin x$ |
+| $\sec^2x$ | $\tan x$ | $\tan x$ | $\log\lvert\sec x\rvert$ |
+| $\dfrac{1}{x^2+a^2}$ | $\dfrac1a\tan^{-1}\dfrac xa$ | $\dfrac{1}{\sqrt{a^2-x^2}}$ | $\sin^{-1}\dfrac xa$ |
+| $\dfrac{1}{x^2-a^2}$ | $\dfrac{1}{2a}\log\left\lvert\dfrac{x-a}{x+a}\right\rvert$ | $\dfrac{1}{\sqrt{x^2\pm a^2}}$ | $\log\left\lvert x+\sqrt{x^2\pm a^2}\right\rvert$ |
+| $\log x$ | $x\log x-x$ | $\dfrac{f'(x)}{f(x)}$ | $\log\lvert f(x)\rvert$ |
+
+## Methods of integration
+
+### Substitution
+
+If $u = g(x)$, then $\int f(g(x))g'(x)\,dx = \int f(u)\,du$. Whenever the derivative of an inner function is present as a factor, substitute.
+
+::: {#exm-int-1}
+Evaluate (i) $\int\dfrac{2x}{1+x^2}dx$; (ii) $\int\dfrac{dx}{x\log x}$.
+
+**Solution**
+
+\(i) With $u = 1+x^2$: $\log(1+x^2)+C$. (ii) With $u = \log x$, $du = dx/x$: $\int du/u = \log(\log x)+C$.
+:::
+
+### Integration by parts
+
+$$
+\int u\,v\,dx = u\int v\,dx-\int\left(u'\int v\,dx\right)dx .
+$$ {#eq-byparts}
+
+Choose $u$ as the function that comes first in **ILATE**: Inverse trigonometric, Logarithmic, Algebraic, Trigonometric, Exponential. A useful special result is
+$$
+\int e^x\left[f(x)+f'(x)\right]dx = e^xf(x)+C .
+$$ {#eq-exfx}
+
+::: {#exm-int-2}
+Evaluate (i) $\int xe^x\,dx$; (ii) $\int x\log x\,dx$; (iii) $\int e^x(\sin x+\cos x)\,dx$.
+
+**Solution**
+
+\(i) $u = x$: $xe^x-\int e^x dx = (x-1)e^x+C$.\
+\(ii) $u = \log x$ (L before A): $\dfrac{x^2}{2}\log x-\int\dfrac{x^2}{2}\cdot\dfrac1x dx = \dfrac{x^2}{2}\log x-\dfrac{x^2}{4}+C$.\
+\(iii) With $f = \sin x$, $f' = \cos x$, @eq-exfx gives $e^x\sin x+C$.
+:::
+
+### Partial fractions
+
+A proper rational function is split into simpler fractions: $\dfrac{1}{(x-a)(x-b)} = \dfrac{1}{a-b}\left(\dfrac{1}{x-a}-\dfrac{1}{x-b}\right)$, and so on.
+
+::: {#exm-int-3}
+Evaluate $\int\dfrac{dx}{(x-1)(x-2)}$.
+
+**Solution**
+
+$\dfrac{1}{(x-1)(x-2)} = \dfrac{1}{x-2}-\dfrac{1}{x-1}$, so the integral is $\log\left|\dfrac{x-2}{x-1}\right|+C$.
+:::
+
+## Definite integrals
+
+**Fundamental theorem of calculus.** If $F' = f$ on $[a,b]$, then $\int_a^bf(x)\,dx = F(b)-F(a)$. Geometrically, for $f\ge0$ this is the area under the curve.
+
+### Properties of definite integrals
+
+1. $\int_a^bf = -\int_b^af$, and $\int_a^bf = \int_a^cf+\int_c^bf$.
+2. $\int_0^af(x)\,dx = \int_0^af(a-x)\,dx$.
+3. $\int_{-a}^af(x)\,dx = 2\int_0^af(x)\,dx$ if $f$ is **even**, and $0$ if $f$ is **odd**.
+4. $\int_0^{2a}f(x)\,dx = 2\int_0^af(x)\,dx$ if $f(2a-x) = f(x)$, and $0$ if $f(2a-x) = -f(x)$.
+
+::: {#exm-int-4}
+Evaluate $I = \displaystyle\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}dx$.
+
+**Solution**
+
+By property 2, $I = \int_0^{\pi/2}\dfrac{\cos x}{\cos x+\sin x}dx$. Adding the two forms, $2I = \int_0^{\pi/2}1\,dx = \pi/2$, so $I = \pi/4$.
+:::
+
+[**Wallis's formula**]{.underline}. For $n\ge2$,
+$$
+\int_0^{\pi/2}\sin^nx\,dx = \int_0^{\pi/2}\cos^nx\,dx = \frac{(n-1)(n-3)\cdots}{n(n-2)\cdots}\times k,
+$$ {#eq-wallis}
+
+where $k = \pi/2$ if $n$ is even and $k = 1$ if $n$ is odd. For example, $\int_0^{\pi/2}\sin^4x\,dx = \frac{3\cdot1}{4\cdot2}\cdot\frac\pi2 = \frac{3\pi}{16}$ and $\int_0^{\pi/2}\sin^5x\,dx = \frac{4\cdot2}{5\cdot3\cdot1} = \frac{8}{15}$.
+
+## Gamma and Beta functions
+
+### Gamma function
+
+For $n>0$,
+$$
+\Gamma(n) = \int_0^\infty e^{-x}x^{n-1}\,dx .
+$$ {#eq-gamma}
+
+Its key properties are
+$$
+\begin{aligned}
+&\Gamma(n+1) = n\,\Gamma(n),\qquad \Gamma(n+1) = n!\ \ (n = 0,1,2,\dots),\\
+&\Gamma(1) = 1,\qquad \Gamma\left(\tfrac12\right) = \sqrt\pi .
+\end{aligned}
+$$ {#eq-gammaprops}
+
+A useful variant, by the substitution $ax = t$:
+$$
+\int_0^\infty e^{-ax}x^{n-1}\,dx = \frac{\Gamma(n)}{a^n} .
+$$ {#eq-gammaa}
+
+::: {#exm-int-5}
+Evaluate (i) $\Gamma(5)$; (ii) $\Gamma(5/2)$; (iii) $\int_0^\infty x^3e^{-2x}dx$; (iv) $\int_0^\infty e^{-x^2}dx$.
+
+**Solution**
+
+\(i) $\Gamma(5) = 4! = 24$. (ii) $\Gamma(5/2) = \tfrac32\cdot\tfrac12\cdot\Gamma(\tfrac12) = \tfrac34\sqrt\pi$. (iii) By @eq-gammaa, $\Gamma(4)/2^4 = 6/16 = 3/8$. (iv) Put $x^2 = t$, $dx = \frac{dt}{2\sqrt t}$: $\frac12\int_0^\infty e^{-t}t^{-1/2}dt = \frac12\Gamma(\tfrac12) = \frac{\sqrt\pi}{2}$.
+:::
+
+### Beta function
+
+For $m,n>0$,
+$$
+B(m,n) = \int_0^1x^{m-1}(1-x)^{n-1}\,dx .
+$$ {#eq-beta}
+
+Properties:
+$$
+B(m,n) = B(n,m),\qquad B(m,n) = \frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)},
+$$ {#eq-betagamma}
+
+$$
+\int_0^{\pi/2}\sin^{2m-1}\theta\cos^{2n-1}\theta\,d\theta = \frac12B(m,n),\qquad B(m,n) = \int_0^\infty\frac{x^{m-1}}{(1+x)^{m+n}}dx .
+$$ {#eq-betatrig}
+
+::: {.callout-important title="Note: link to statistics"}
+The beta distribution has density $x^{m-1}(1-x)^{n-1}/B(m,n)$ on $(0,1)$ and the gamma distribution $\lambda^n x^{n-1}e^{-\lambda x}/\Gamma(n)$ on $(0,\infty)$. Their means and variances follow directly from @eq-gammaprops and @eq-betagamma. For example, the beta mean is $B(m+1,n)/B(m,n) = m/(m+n)$.
+:::
+
+::: {#exm-int-6}
+Evaluate (i) $\int_0^1x(1-x)^9dx$; (ii) $\int_0^{\pi/2}\sin^3x\cos^2x\,dx$.
+
+**Solution**
+
+\(i) $B(2,10) = \dfrac{\Gamma(2)\Gamma(10)}{\Gamma(12)} = \dfrac{1!\,9!}{11!} = \dfrac{1}{110}$.\
+\(ii) $2m-1 = 3$, $2n-1 = 2$ give $m = 2$, $n = 3/2$: $\tfrac12B(2,\tfrac32) = \dfrac{\Gamma(2)\Gamma(3/2)}{2\Gamma(7/2)} = \dfrac{\sqrt\pi/2}{2\cdot\frac{15}{8}\sqrt\pi} = \dfrac{2}{15}$.
+:::
+
+## Double integrals
+
+For a region $R$ in the plane,
+$$
+\iint_Rf(x,y)\,dx\,dy
+$$
+is evaluated as an **iterated integral**: integrate with respect to one variable (treating the other as constant, with limits that may depend on it), then the other. Over a rectangle with constant limits the order does not matter.
+
+::: {#exm-int-7}
+Evaluate $\displaystyle\int_0^1\int_0^2xy\,dy\,dx$ and find $k$ so that $f(x,y) = k(x+y)$, $0<x<1$, $0<y<1$, is a joint density.
+
+**Solution**
+
+Inner integral: $x[y^2/2]_0^2 = 2x$; then $\int_0^12x\,dx = 1$.
+For the density, $\int_0^1\int_0^1(x+y)\,dy\,dx = \int_0^1\left(x+\tfrac12\right)dx = 1$, so $k = 1$.
+:::
+
+### Change of order of integration
+
+When the inner integral is hard, reversing the order may help. The steps are: (1) sketch the region from the given limits; (2) re-describe the same region with the other variable on the outside; (3) write the new limits.
+
+::: {#exm-int-8}
+Evaluate $\displaystyle\int_0^1\int_x^1e^{y^2}dy\,dx$ by changing the order.
+
+**Solution**
+
+The region is $0\le x\le y\le1$, the triangle with vertices $(0,0)$, $(0,1)$, $(1,1)$. Taking $y$ outside: $0\le y\le1$, $0\le x\le y$. So
+$$\int_0^1\int_0^ye^{y^2}dx\,dy = \int_0^1ye^{y^2}dy = \left[\tfrac12e^{y^2}\right]_0^1 = \frac{e-1}{2}.$$
+:::
+
+### Double integrals in polar coordinates
+
+With $x = r\cos\theta$, $y = r\sin\theta$, $dx\,dy = r\,dr\,d\theta$ (the Jacobian of @sec-partial).
+
+## Area by double integrals
+
+The area of a region $R$ is
+$$
+A = \iint_Rdx\,dy = \int_a^b\int_{y_1(x)}^{y_2(x)}dy\,dx,\qquad\text{or in polar form } A = \iint_Rr\,dr\,d\theta .
+$$ {#eq-area}
+
+::: {#exm-int-9}
+Find (i) the area between $y = x^2$ and $y = x$; (ii) the area of a circle of radius $a$.
+
+**Solution**
+
+\(i) The curves meet at $x = 0, 1$, with $x\ge x^2$ between them: $A = \int_0^1\int_{x^2}^xdy\,dx = \int_0^1(x-x^2)dx = \tfrac12-\tfrac13 = \tfrac16$.\
+\(ii) $A = \int_0^{2\pi}\int_0^ar\,dr\,d\theta = 2\pi\cdot\frac{a^2}{2} = \pi a^2$.
+:::
+
+::: {.callout-tip title="JRF Tip"}
+Whenever you see $\int_0^\infty x^ke^{-ax}dx$, write $\Gamma(k+1)/a^{k+1}$ at once. Whenever you see $\int_0^1x^p(1-x)^qdx$, write $B(p+1,q+1)$ and convert to factorials. These two patterns cover most integration MCQs in the statistics paper.
+:::
+
+## Chapter Summary
+
+### Important formulae {.unnumbered}
+
+Integration by parts:
+$$\int uv\,dx = u\int v\,dx-\int\Big(u'\int v\,dx\Big)dx$$
+
+Even/odd functions:
+$$\int_{-a}^af = 2\int_0^af\ (\text{even}),\qquad 0\ (\text{odd})$$
+
+Gamma function:
+$$\Gamma(n) = \int_0^\infty e^{-x}x^{n-1}dx,\quad \Gamma(n+1) = n\Gamma(n),\quad \Gamma(\tfrac12) = \sqrt\pi$$
+
+Gamma variant:
+$$\int_0^\infty e^{-ax}x^{n-1}dx = \frac{\Gamma(n)}{a^n}$$
+
+Beta function:
+$$B(m,n) = \int_0^1x^{m-1}(1-x)^{n-1}dx = \frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}$$
+
+Trigonometric form:
+$$\int_0^{\pi/2}\sin^{2m-1}\theta\cos^{2n-1}\theta\,d\theta = \tfrac12B(m,n)$$
+
+### Quick revision {.unnumbered}
+
+* Derivative of the inner function present → substitute.
+* Product of two types of function → by parts, $u$ chosen by ILATE.
+* $\int e^x(f+f')dx$ → $e^xf$.
+* $\int_0^af(x)dx = \int_0^af(a-x)dx$ → add the two forms.
+* Odd integrand over $[-a,a]$ → zero.
+* Hard inner integral → sketch region, change the order.
+* Area → $\iint dx\,dy$; polar → $\iint r\,dr\,d\theta$.
+
+## Practice MCQs
+
+Attempt each question before opening its **Solution**. Questions 1 to 24 cover the core results of this chapter; the rest are additional practice in the style of standard textbook exercises and earlier entrance papers.
+
+**1.** $\int xe^x\,dx$ equals
+
+a. $xe^x+C$
+b. $(x+1)e^x+C$
+c. $(x-1)e^x+C$
+d. $\frac{x^2}{2}e^x+C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+By parts with $u = x$ (@exm-int-2).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**2.** $\displaystyle\int\frac{dx}{x^2+a^2}$ equals
+
+a. $\frac1a\tan^{-1}\frac xa+C$
+b. $\tan^{-1}\frac xa+C$
+c. $\sin^{-1}\frac xa+C$
+d. $\frac{1}{2a}\log\left|\frac{x-a}{x+a}\right|+C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Standard integral (@tbl-integrals).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**3.** $\int e^x(\sin x+\cos x)\,dx$ equals
+
+a. $e^x\cos x+C$
+b. $e^x(\sin x-\cos x)+C$
+c. $-e^x\sin x+C$
+d. $e^x\sin x+C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f = \sin x$, $f' = \cos x$ in @eq-exfx.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**4.** $\displaystyle\int\frac{dx}{x\log x}$ equals
+
+a. $\log x+C$
+b. $\log(\log x)+C$
+c. $\frac{(\log x)^2}{2}+C$
+d. $\frac{1}{\log x}+C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Substitute $u = \log x$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**5.** $\displaystyle\int_{-1}^1x^3\cos x\,dx$ equals
+
+a. $2\sin1$
+b. $1$
+c. $0$
+d. $\cos 1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$x^3\cos x$ is odd (odd × even), so the integral over $[-1,1]$ is zero.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**6.** $\displaystyle\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}dx$ equals
+
+a. $\pi/2$
+b. $\pi/4$
+c. $1$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @exm-int-4.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**7.** The value of $\Gamma(5)$ is
+
+a. $120$
+b. $5$
+c. $24$
+d. $4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Gamma(5) = 4! = 24$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**8.** The value of $\Gamma(1/2)$ is
+
+a. $\sqrt\pi$
+b. $\pi$
+c. $1/2$
+d. $\sqrt{\pi}/2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Standard value, @eq-gammaprops.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**9.** The value of $\Gamma(5/2)$ is
+
+a. $\frac32\sqrt\pi$
+b. $\frac{\sqrt\pi}{2}$
+c. $\frac{15}{8}\sqrt\pi$
+d. $\frac34\sqrt\pi$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\frac32\cdot\frac12\sqrt\pi$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**10.** The relation between Beta and Gamma functions is
+
+a. $B(m,n) = \Gamma(m)\Gamma(n)\Gamma(m+n)$
+b. $B(m,n) = \dfrac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}$
+c. $B(m,n) = \dfrac{\Gamma(m+n)}{\Gamma(m)\Gamma(n)}$
+d. $B(m,n) = \Gamma(m)+\Gamma(n)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @eq-betagamma.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**11.** $\displaystyle\int_0^1x(1-x)^9dx$ equals
+
+a. $1/90$
+b. $1/100$
+c. $1/11$
+d. $1/110$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$B(2,10) = 1!\,9!/11! = 1/(11\times10)$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**12.** $\displaystyle\int_0^\infty x^3e^{-2x}dx$ equals
+
+a. $3/8$
+b. $6$
+c. $3/4$
+d. $3/16$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Gamma(4)/2^4 = 6/16 = 3/8$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**13.** $\displaystyle\int_0^\infty e^{-x^2}dx$ equals
+
+a. $\sqrt\pi$
+b. $\sqrt{\pi}/2$
+c. $\pi/2$
+d. $\sqrt{2\pi}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\frac12\Gamma(\frac12) = \sqrt\pi/2$ (@exm-int-5).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**14.** $\displaystyle\int_0^{\pi/2}\sin^4x\,dx$ equals
+
+a. $3\pi/8$
+b. $\pi/4$
+c. $3\pi/16$
+d. $8/15$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Wallis: $\frac34\cdot\frac12\cdot\frac\pi2$ (@eq-wallis).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**15.** $\displaystyle\int_0^1\int_0^2xy\,dy\,dx$ equals
+
+a. $1$
+b. $2$
+c. $1/2$
+d. $4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @exm-int-7.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**16.** On changing the order of integration, $\displaystyle\int_0^1\int_x^1f(x,y)\,dy\,dx$ becomes
+
+a. $\int_0^1\int_y^1f\,dx\,dy$
+b. $\int_0^1\int_0^yf\,dx\,dy$
+c. $\int_0^1\int_0^1f\,dx\,dy$
+d. $\int_0^1\int_0^xf\,dx\,dy$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The region $0\le x\le y\le1$ described with $y$ outside (@exm-int-8).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**17.** The area enclosed between $y = x^2$ and $y = x$ is
+
+a. $1/3$
+b. $1/2$
+c. $1/6$
+d. $5/6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\int_0^1(x-x^2)dx = 1/6$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**18.** The value of $\displaystyle\int_0^{2\pi}\int_0^ar\,dr\,d\theta$ is
+
+a. $2\pi a$
+b. $\pi a^2$
+c. $\pi a^2/2$
+d. $2\pi a^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$2\pi\cdot a^2/2 = \pi a^2$, the area of a circle.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**19.** If $f(x,y) = k(x+y)$, $0<x<1$, $0<y<1$, is a joint probability density, then $k$ equals
+
+a. $1/2$
+b. $2$
+c. $1$
+d. $1/4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\iint(x+y) = \frac12+\frac12 = 1$, so $k = 1$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**20.** $\int\log x\,dx$ equals
+
+a. $\frac1x+C$
+b. $x\log x+C$
+c. $x\log x+x+C$
+d. $x\log x-x+C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+By parts with $u = \log x$, $v = 1$: $x\log x-\int x\cdot\frac1x dx$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**21.** $\displaystyle\int_0^{\pi/2}\sin^3x\cos^2x\,dx$ equals
+
+a. $2/15$
+b. $1/15$
+c. $4/15$
+d. $3\pi/16$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @exm-int-6(ii); or put $u = \cos x$: $\int_0^1(1-u^2)u^2du = \frac13-\frac15 = \frac{2}{15}$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**22.** $\displaystyle\int_0^af(x)\,dx$ is always equal to
+
+a. $\int_0^af(x-a)\,dx$
+b. $\int_0^af(a-x)\,dx$
+c. $2\int_0^{a/2}f(x)\,dx$
+d. $-\int_0^af(-x)\,dx$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Property 2 of definite integrals.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**23.** $\displaystyle\int\frac{dx}{\sqrt{a^2-x^2}}$ equals
+
+a. $\cos^{-1}\frac xa+C$
+b. $\frac1a\sin^{-1}\frac xa+C$
+c. $\log\left|x+\sqrt{a^2-x^2}\right|+C$
+d. $\sin^{-1}\frac xa+C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Standard integral.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**24.** $\dfrac{\Gamma(n+1)}{\Gamma(n-1)}$ equals
+
+a. $n(n-1)$
+b. $n$
+c. $(n+1)n$
+d. $2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Gamma(n+1) = n\Gamma(n) = n(n-1)\Gamma(n-1)$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**25.** $\int\tan x\,dx$ equals
+
+a. $\sec^2x+C$
+b. $\log|\cos x|+C$
+c. $\log|\sec x|+C$
+d. $\log|\sin x|+C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\int\frac{\sin x}{\cos x}dx = -\log|\cos x| = \log|\sec x|$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**26.** $\displaystyle\int\frac{dx}{x^2-4}$ equals
+
+a. $\frac14\log\left|\frac{x-2}{x+2}\right|+C$
+b. $\frac12\log\left|\frac{x-2}{x+2}\right|+C$
+c. $\frac12\tan^{-1}\frac x2+C$
+d. $\log|x^2-4|+C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Standard form with $a = 2$: $\frac{1}{2a}\log\left|\frac{x-a}{x+a}\right|$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**27.** $\int\sin^2x\,dx$ equals
+
+a. $\frac{\sin^3x}{3}+C$
+b. $\frac x2+\frac{\sin2x}{4}+C$
+c. $-\cos^2x+C$
+d. $\frac x2-\frac{\sin2x}{4}+C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sin^2x = \frac{1-\cos2x}{2}$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**28.** $\displaystyle\int\frac{x}{x^2+1}dx$ equals
+
+a. $\tan^{-1}x+C$
+b. $\frac12\log(x^2+1)+C$
+c. $\log(x^2+1)+C$
+d. $\frac{x^2}{2(x^2+1)}+C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The numerator is half the derivative of the denominator.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**29.** $\displaystyle\int e^x\left(\frac1x-\frac{1}{x^2}\right)dx$ equals
+
+a. $\frac{e^x}{x^2}+C$
+b. $e^x\log x+C$
+c. $\frac{e^x}{x}+C$
+d. $-\frac{e^x}{x}+C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f = 1/x$, $f' = -1/x^2$, so the integral is $e^xf$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**30.** $\displaystyle\int_0^1xe^x\,dx$ equals
+
+a. $1$
+b. $e-1$
+c. $e$
+d. $2e-1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$[(x-1)e^x]_0^1 = 0-(-1) = 1$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**31.** $\displaystyle\int_0^\pi|\cos x|\,dx$ equals
+
+a. $0$
+b. $1$
+c. $\pi$
+d. $2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\int_0^{\pi/2}\cos x\,dx-\int_{\pi/2}^\pi\cos x\,dx = 1+1$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**32.** $\displaystyle\int_{-\pi/2}^{\pi/2}\sin^5x\,dx$ equals
+
+a. $0$
+b. $\tfrac{8}{15}$
+c. $\tfrac{16}{15}$
+d. $\pi$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sin^5x$ is an odd function.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**33.** $\displaystyle\int_0^{\pi/2}\log\tan x\,dx$ equals
+
+a. $\log2$
+b. $0$
+c. $\frac\pi2\log2$
+d. $-\frac\pi2\log2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Using $\int_0^af(x)dx = \int_0^af(a-x)dx$: $I = \int_0^{\pi/2}\log\cot x\,dx = -I$, so $I = 0$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**34.** $\displaystyle\int_0^1\log x\,dx$ equals
+
+a. $0$
+b. $1$
+c. $-1$
+d. $-\infty$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$[x\log x-x]_0^1 = (0-1)-0$, using $x\log x\to0$ as $x\to0^+$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**35.** The value of $\Gamma(3/2)$ is
+
+a. $\sqrt\pi$
+b. $\frac{\sqrt\pi}{2}$
+c. $\frac32\sqrt\pi$
+d. $\frac{\pi}{2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Gamma(3/2) = \frac12\Gamma(1/2)$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**36.** $\dfrac{\Gamma(7)}{\Gamma(5)}$ equals
+
+a. $30$
+b. $42$
+c. $2$
+d. $35$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Gamma(7)/\Gamma(5) = 6!/4! = 6\times5$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**37.** The value of $B\left(\tfrac12,\tfrac12\right)$ is
+
+a. $1$
+b. $\sqrt\pi$
+c. $\frac\pi2$
+d. $\pi$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Gamma(\tfrac12)^2/\Gamma(1) = \pi$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**38.** $\displaystyle\int_0^1\sqrt x\,(1-x)\,dx$ equals
+
+a. $\tfrac{2}{15}$
+b. $\tfrac{4}{15}$
+c. $\tfrac13$
+d. $\tfrac{8}{15}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$B(\tfrac32,2)$, or directly $\frac23-\frac25 = \frac{4}{15}$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**39.** $\displaystyle\int_0^\infty x^5e^{-x}\,dx$ equals
+
+a. $24$
+b. $5$
+c. $720$
+d. $120$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\Gamma(6) = 5!$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**40.** $\displaystyle\int_0^\infty\frac{x}{(1+x)^4}dx$ equals
+
+a. $\tfrac16$
+b. $\tfrac13$
+c. $\tfrac12$
+d. $\tfrac{1}{12}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\int_0^\infty\frac{x^{m-1}}{(1+x)^{m+n}}dx = B(m,n)$ with $m = n = 2$: $\frac{1!\,1!}{3!}$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**41.** $\displaystyle\int_0^1\int_0^x dy\,dx$ equals
+
+a. $1$
+b. $\tfrac14$
+c. $\tfrac12$
+d. $2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+It is the area of the triangle $0\le y\le x\le1$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**42.** $\displaystyle\int_0^1\int_0^1(x^2+y^2)\,dx\,dy$ equals
+
+a. $\tfrac13$
+b. $1$
+c. $\tfrac12$
+d. $\tfrac23$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\int_0^1\left(\tfrac13+y^2\right)dy = \tfrac13+\tfrac13$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**43.** The area enclosed by the ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2} = 1$ is
+
+a. $\pi a^2$
+b. $\pi ab$
+c. $2\pi ab$
+d. $\pi(a+b)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $x = ar\cos\theta$, $y = br\sin\theta$ the Jacobian is $abr$: $\int_0^{2\pi}\int_0^1abr\,dr\,d\theta = \pi ab$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**44.** The area bounded by $y = x^2$, the $x$-axis and the line $x = 3$ is
+
+a. $3$
+b. $27$
+c. $9$
+d. $6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\int_0^3x^2dx = 9$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**45.** $\displaystyle\int_0^{\pi/2}\sin^6x\,dx$ equals
+
+a. $\frac{5\pi}{32}$
+b. $\frac{3\pi}{16}$
+c. $\frac{5\pi}{16}$
+d. $\frac{15\pi}{48}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Wallis: $\frac{5\cdot3\cdot1}{6\cdot4\cdot2}\cdot\frac\pi2 = \frac{15}{48}\cdot\frac\pi2$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**46.** On changing the order of integration, $\displaystyle\int_0^1\int_{x^2}^{x}f(x,y)\,dy\,dx$ becomes
+
+a. $\int_0^1\int_{y^2}^{y}f\,dx\,dy$
+b. $\int_0^1\int_{y}^{\sqrt y}f\,dx\,dy$
+c. $\int_0^1\int_{\sqrt y}^{y}f\,dx\,dy$
+d. $\int_0^1\int_0^{\sqrt y}f\,dx\,dy$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The region lies between $y = x^2$ and $y = x$. For a fixed $y\in[0,1]$, $x$ runs from $x = y$ (on the line) to $x = \sqrt y$ (on the parabola).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+## Answer key
+
+::: {.answer-key}
+`1.` (c) `2.` (a) `3.` (d) `4.` (b) `5.` (c) `6.` (b) `7.` (c) `8.` (a) `9.` (d) `10.` (b) `11.` (d) `12.` (a) `13.` (b) `14.` (c) `15.` (a) `16.` (b) `17.` (c) `18.` (b) `19.` (c) `20.` (d) `21.` (a) `22.` (b) `23.` (d) `24.` (a) `25.` (c) `26.` (a) `27.` (d) `28.` (b) `29.` (c) `30.` (a) `31.` (d) `32.` (a) `33.` (b) `34.` (c) `35.` (b) `36.` (a) `37.` (d) `38.` (b) `39.` (d) `40.` (a) `41.` (c) `42.` (d) `43.` (b) `44.` (c) `45.` (a) `46.` (b)
+:::

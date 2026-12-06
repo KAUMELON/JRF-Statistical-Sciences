@@ -1,0 +1,2514 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Finite Differences and Numerical Methods – JRF ENTRANCE IN STATISTICAL SCIENCES</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./maths-mocktest.html" rel="next">
+<link href="./maths-ode.html" rel="prev">
+<link href="./images/cover.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-8ea72dc5fed832574809a9c94082fbbb.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27bd111e62596c1dc331bcc6b8fcc799.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d37683ee2d4ef6a234e8e46d783dc339.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+/* Natural column widths for short data tables; retain local mobile scrolling. */
+main table.compact-data-table {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: auto;
+  table-layout: auto;
+}
+main table.compact-data-table th,
+main table.compact-data-table td {
+  padding: 0.4em 1em;
+  vertical-align: middle;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+</style>
+<script>
+// kable HTML cells retain $...$ delimiters; Pandoc's normal prose uses \(...\).
+// Support both without changing the table data, markup, or print rendering.
+window.MathJax = {
+  tex: {
+    inlineMath: { "[+]": [["$", "$"]] },
+    processEscapes: true
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+<meta property="og:title" content="11&nbsp; Finite Differences and Numerical Methods – JRF ENTRANCE IN STATISTICAL SCIENCES">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://kaumelon.github.io/JRF-Statistical-Sciences/images/cover.png">
+<meta property="og:site_name" content="JRF ENTRANCE IN STATISTICAL SCIENCES">
+<meta property="og:image:alt" content="JRF Entrance in Statistical Sciences">
+<meta property="og:image:height" content="2000">
+<meta property="og:image:width" content="1254">
+<meta name="twitter:title" content="11&nbsp; Finite Differences and Numerical Methods – JRF ENTRANCE IN STATISTICAL SCIENCES">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="https://kaumelon.github.io/JRF-Statistical-Sciences/images/cover.png">
+<meta name="twitter:image:alt" content="JRF Entrance in Statistical Sciences">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="2000">
+<meta name="twitter:image-width" content="1254">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./maths-numbers.html">Mathematics</a></li><li class="breadcrumb-item"><a href="./maths-numerical.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Finite Differences and Numerical Methods</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/cover.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">JRF ENTRANCE IN STATISTICAL SCIENCES</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/KAUMELON/JRF-Statistical-Sciences" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Mathematics</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maths-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Real and Complex Numbers, Polynomials and de Moivre’s Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maths-sets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Elements of Set Theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maths-vectorspace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Vector Spaces, Linear Independence and Orthogonality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maths-matrices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrices and Determinants</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maths-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Infinite Sequences and Series</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maths-geometry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Co-ordinate Geometry in Two Dimensions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maths-diffcalc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Differential Calculus: Functions of One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maths-partial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Functions of Several Variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maths-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Integral Calculus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maths-ode.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ordinary Differential Equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maths-numerical.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Finite Differences and Numerical Methods</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./maths-mocktest.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Mock Test: Unit II Mathematics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#finite-difference-operators" id="toc-finite-difference-operators" class="nav-link active" data-scroll-target="#finite-difference-operators"><span class="header-section-number">11.1</span> Finite difference operators</a>
+  <ul class="collapse">
+  <li><a href="#relations-between-operators" id="toc-relations-between-operators" class="nav-link" data-scroll-target="#relations-between-operators"><span class="header-section-number">11.1.1</span> Relations between operators</a></li>
+  <li><a href="#differences-of-a-polynomial" id="toc-differences-of-a-polynomial" class="nav-link" data-scroll-target="#differences-of-a-polynomial"><span class="header-section-number">11.1.2</span> Differences of a polynomial</a></li>
+  <li><a href="#estimating-a-missing-value" id="toc-estimating-a-missing-value" class="nav-link" data-scroll-target="#estimating-a-missing-value"><span class="header-section-number">11.1.3</span> Estimating a missing value</a></li>
+  </ul></li>
+  <li><a href="#interpolation" id="toc-interpolation" class="nav-link" data-scroll-target="#interpolation"><span class="header-section-number">11.2</span> Interpolation</a>
+  <ul class="collapse">
+  <li><a href="#newtons-forward-interpolation-formula-equal-intervals" id="toc-newtons-forward-interpolation-formula-equal-intervals" class="nav-link" data-scroll-target="#newtons-forward-interpolation-formula-equal-intervals"><span class="header-section-number">11.2.1</span> Newton’s forward interpolation formula (equal intervals)</a></li>
+  <li><a href="#newtons-backward-interpolation-formula" id="toc-newtons-backward-interpolation-formula" class="nav-link" data-scroll-target="#newtons-backward-interpolation-formula"><span class="header-section-number">11.2.2</span> Newton’s backward interpolation formula</a></li>
+  <li><a href="#lagranges-interpolation-formula-unequal-intervals" id="toc-lagranges-interpolation-formula-unequal-intervals" class="nav-link" data-scroll-target="#lagranges-interpolation-formula-unequal-intervals"><span class="header-section-number">11.2.3</span> Lagrange’s interpolation formula (unequal intervals)</a></li>
+  </ul></li>
+  <li><a href="#numerical-differentiation" id="toc-numerical-differentiation" class="nav-link" data-scroll-target="#numerical-differentiation"><span class="header-section-number">11.3</span> Numerical differentiation</a></li>
+  <li><a href="#numerical-integration" id="toc-numerical-integration" class="nav-link" data-scroll-target="#numerical-integration"><span class="header-section-number">11.4</span> Numerical integration</a></li>
+  <li><a href="#difference-equations" id="toc-difference-equations" class="nav-link" data-scroll-target="#difference-equations"><span class="header-section-number">11.5</span> Difference equations</a></li>
+  <li><a href="#solution-of-non-linear-equations" id="toc-solution-of-non-linear-equations" class="nav-link" data-scroll-target="#solution-of-non-linear-equations"><span class="header-section-number">11.6</span> Solution of non-linear equations</a>
+  <ul class="collapse">
+  <li><a href="#bisection-method" id="toc-bisection-method" class="nav-link" data-scroll-target="#bisection-method"><span class="header-section-number">11.6.1</span> Bisection method</a></li>
+  <li><a href="#newtonraphson-method" id="toc-newtonraphson-method" class="nav-link" data-scroll-target="#newtonraphson-method"><span class="header-section-number">11.6.2</span> Newton–Raphson method</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">11.7</span> Chapter Summary</a>
+  <ul class="collapse">
+  <li><a href="#important-formulae" id="toc-important-formulae" class="nav-link" data-scroll-target="#important-formulae">Important formulae</a></li>
+  <li><a href="#quick-revision" id="toc-quick-revision" class="nav-link" data-scroll-target="#quick-revision">Quick revision</a></li>
+  </ul></li>
+  <li><a href="#practice-mcqs" id="toc-practice-mcqs" class="nav-link" data-scroll-target="#practice-mcqs"><span class="header-section-number">11.8</span> Practice MCQs</a></li>
+  <li><a href="#answer-key" id="toc-answer-key" class="nav-link" data-scroll-target="#answer-key"><span class="header-section-number">11.9</span> Answer key</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./maths-numbers.html">Mathematics</a></li><li class="breadcrumb-item"><a href="./maths-numerical.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Finite Differences and Numerical Methods</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-numerical" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Finite Differences and Numerical Methods</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Field data come as tables, not formulas: yields at a few fertiliser doses, growth at weekly intervals, rainfall on given days. Finite differences let us estimate values between tabulated points, fill a missing observation, find rates of change and areas from the table alone, and solve equations that have no closed-form root. This chapter covers the calculus of finite differences, interpolation, numerical differentiation and integration, difference equations and the Newton–Raphson method.</p>
+<section id="finite-difference-operators" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="finite-difference-operators"><span class="header-section-number">11.1</span> Finite difference operators</h2>
+<p>Let <span class="math inline">\(y = f(x)\)</span> be tabulated at equally spaced points <span class="math inline">\(x_k = x_0+kh\)</span>, with <span class="math inline">\(y_k = f(x_k)\)</span> and <strong>interval of differencing</strong> <span class="math inline">\(h\)</span>.</p>
+<div id="tbl-operators" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-operators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.1: Finite difference operators
+</figcaption>
+<div aria-describedby="tbl-operators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Operator</th>
+<th style="text-align: left;">Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Forward difference <span class="math inline">\(\Delta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Delta y_k = y_{k+1}-y_k\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Backward difference <span class="math inline">\(\nabla\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\nabla y_k = y_k-y_{k-1}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Central difference <span class="math inline">\(\delta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\delta y_k = y_{k+1/2}-y_{k-1/2}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Shift <span class="math inline">\(E\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Ey_k = y_{k+1}\)</span>, i.e.&nbsp;<span class="math inline">\(Ef(x) = f(x+h)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Averaging <span class="math inline">\(\mu\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mu y_k = \tfrac12\left(y_{k+1/2}+y_{k-1/2}\right)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Differential <span class="math inline">\(D\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Df(x) = f'(x)\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Higher differences are defined by repetition: <span class="math inline">\(\Delta^2y_k = \Delta y_{k+1}-\Delta y_k = y_{k+2}-2y_{k+1}+y_k\)</span>, and in general <span id="eq-deltan"><span class="math display">\[
+\Delta^ny_0 = y_n-\binom n1y_{n-1}+\binom n2y_{n-2}-\cdots+(-1)^ny_0 .
+\tag{11.1}\]</span></span></p>
+<section id="relations-between-operators" class="level3" data-number="11.1.1">
+<h3 data-number="11.1.1" class="anchored" data-anchor-id="relations-between-operators"><span class="header-section-number">11.1.1</span> Relations between operators</h3>
+<p><span id="eq-operators"><span class="math display">\[
+E = 1+\Delta,\qquad \nabla = 1-E^{-1},\qquad \delta = E^{1/2}-E^{-1/2},\qquad E = e^{hD} .
+\tag{11.2}\]</span></span></p>
+<p>The last relation is Taylor’s theorem in operator form: <span class="math inline">\(f(x+h) = f(x)+hf'(x)+\frac{h^2}{2!}f''(x)+\cdots = e^{hD}f(x)\)</span>. It gives <span class="math inline">\(hD = \log(1+\Delta) = \Delta-\frac{\Delta^2}{2}+\frac{\Delta^3}{3}-\cdots\)</span>, the basis of numerical differentiation.</p>
+</section>
+<section id="differences-of-a-polynomial" class="level3" data-number="11.1.2">
+<h3 data-number="11.1.2" class="anchored" data-anchor-id="differences-of-a-polynomial"><span class="header-section-number">11.1.2</span> Differences of a polynomial</h3>
+<p>If <span class="math inline">\(f(x)\)</span> is a polynomial of degree <span class="math inline">\(n\)</span> with leading coefficient <span class="math inline">\(a\)</span>, then <span class="math inline">\(\Delta^nf(x) = a\,n!\,h^n\)</span> (a constant) and <span class="math inline">\(\Delta^{n+1}f(x) = 0\)</span>. Conversely, if the <span class="math inline">\(n\)</span>th differences of tabulated data are constant, a polynomial of degree <span class="math inline">\(n\)</span> fits them exactly.</p>
+<p>Other useful results: <span class="math inline">\(\Delta e^{ax} = e^{ax}(e^{ah}-1)\)</span>, <span class="math inline">\(\ \Delta\log x = \log\left(1+\frac hx\right)\)</span>, <span class="math inline">\(\ \Delta(c) = 0\)</span>, <span class="math inline">\(\ \Delta(cf) = c\Delta f\)</span>.</p>
+<div id="exm-fd-1" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11.1</strong></span> Form the difference table of <span class="math inline">\(y = x^3\)</span> for <span class="math inline">\(x = 0,1,2,3,4\)</span>.</p>
+<p><strong>Solution</strong></p>
+<div id="tbl-difftable" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-difftable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.2: Difference table for <span class="math inline">\(y = x^3\)</span>
+</figcaption>
+<div aria-describedby="tbl-difftable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\Delta y\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\Delta^2y\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\Delta^3y\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\Delta^4y\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">37</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">64</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The third differences are constant, <span class="math inline">\(3!\times1^3 = 6\)</span>, and the fourth differences vanish.</p>
+</div>
+</section>
+<section id="estimating-a-missing-value" class="level3" data-number="11.1.3">
+<h3 data-number="11.1.3" class="anchored" data-anchor-id="estimating-a-missing-value"><span class="header-section-number">11.1.3</span> Estimating a missing value</h3>
+<p>If <span class="math inline">\(n\)</span> values are known and one is missing, assume a polynomial of degree <span class="math inline">\(n-1\)</span> fits the known values; then the <span class="math inline">\(n\)</span>th difference is zero, which gives one equation for the missing value.</p>
+<div id="exm-fd-2" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11.2</strong></span> Find the missing value: <span class="math inline">\(x = 0,1,2,3,4\)</span>; <span class="math inline">\(y = 1, 3, 9, ?, 81\)</span>.</p>
+<p><strong>Solution</strong></p>
+<p>Four values are known, so assume a cubic and set <span class="math inline">\(\Delta^4y_0 = 0\)</span>. By <a href="#eq-deltan" class="quarto-xref">Equation&nbsp;<span>11.1</span></a>, <span class="math inline">\(y_4-4y_3+6y_2-4y_1+y_0 = 0\)</span>: <span class="math inline">\(81-4y_3+54-12+1 = 0\)</span>, so <span class="math inline">\(y_3 = 31\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="interpolation" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="interpolation"><span class="header-section-number">11.2</span> Interpolation</h2>
+<p><strong>Interpolation</strong> estimates <span class="math inline">\(f(x)\)</span> at a point inside the range of the table; <strong>extrapolation</strong> estimates it outside.</p>
+<section id="newtons-forward-interpolation-formula-equal-intervals" class="level3" data-number="11.2.1">
+<h3 data-number="11.2.1" class="anchored" data-anchor-id="newtons-forward-interpolation-formula-equal-intervals"><span class="header-section-number">11.2.1</span> Newton’s forward interpolation formula (equal intervals)</h3>
+<p>With <span class="math inline">\(u = (x-x_0)/h\)</span>, <span id="eq-newtonfwd"><span class="math display">\[
+y(x) = y_0+u\Delta y_0+\frac{u(u-1)}{2!}\Delta^2y_0+\frac{u(u-1)(u-2)}{3!}\Delta^3y_0+\cdots
+\tag{11.3}\]</span></span></p>
+<p>It is used for points near the <strong>beginning</strong> of the table.</p>
+</section>
+<section id="newtons-backward-interpolation-formula" class="level3" data-number="11.2.2">
+<h3 data-number="11.2.2" class="anchored" data-anchor-id="newtons-backward-interpolation-formula"><span class="header-section-number">11.2.2</span> Newton’s backward interpolation formula</h3>
+<p>With <span class="math inline">\(u = (x-x_n)/h\)</span>, <span id="eq-newtonbwd"><span class="math display">\[
+y(x) = y_n+u\nabla y_n+\frac{u(u+1)}{2!}\nabla^2y_n+\frac{u(u+1)(u+2)}{3!}\nabla^3y_n+\cdots
+\tag{11.4}\]</span></span></p>
+<p>It is used near the <strong>end</strong> of the table. For points near the middle, the central-difference formulas of Gauss, Stirling and Bessel are preferred.</p>
+<div id="exm-fd-3" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11.3</strong></span> From <span class="math inline">\(x = 1,2,3,4\)</span> and <span class="math inline">\(y = 1,8,27,64\)</span>, estimate <span class="math inline">\(y(1.5)\)</span>.</p>
+<p><strong>Solution</strong></p>
+<p><span class="math inline">\(h = 1\)</span>, <span class="math inline">\(u = 0.5\)</span>, <span class="math inline">\(\Delta y_0 = 7\)</span>, <span class="math inline">\(\Delta^2y_0 = 12\)</span>, <span class="math inline">\(\Delta^3y_0 = 6\)</span>. By <a href="#eq-newtonfwd" class="quarto-xref">Equation&nbsp;<span>11.3</span></a>, <span class="math inline">\(y = 1+0.5(7)+\frac{0.5(-0.5)}{2}(12)+\frac{0.5(-0.5)(-1.5)}{6}(6) = 1+3.5-1.5+0.375 = 3.375\)</span>, which equals <span class="math inline">\(1.5^3\)</span> exactly, as it must for a cubic.</p>
+</div>
+</section>
+<section id="lagranges-interpolation-formula-unequal-intervals" class="level3" data-number="11.2.3">
+<h3 data-number="11.2.3" class="anchored" data-anchor-id="lagranges-interpolation-formula-unequal-intervals"><span class="header-section-number">11.2.3</span> Lagrange’s interpolation formula (unequal intervals)</h3>
+<p>For points <span class="math inline">\((x_0,y_0),\dots,(x_n,y_n)\)</span>, not necessarily equally spaced, <span id="eq-lagrange"><span class="math display">\[
+y(x) = \sum_{i=0}^ny_i\,L_i(x),\qquad L_i(x) = \prod_{j\neq i}\frac{x-x_j}{x_i-x_j} .
+\tag{11.5}\]</span></span></p>
+<div id="exm-fd-4" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11.4</strong></span> Given <span class="math inline">\(f(0) = 1\)</span>, <span class="math inline">\(f(1) = 3\)</span>, <span class="math inline">\(f(3) = 13\)</span>, find <span class="math inline">\(f(2)\)</span>.</p>
+<p><strong>Solution</strong></p>
+<p><span class="math inline">\(L_0(2) = \frac{(2-1)(2-3)}{(0-1)(0-3)} = -\frac13\)</span>, <span class="math inline">\(L_1(2) = \frac{(2-0)(2-3)}{(1-0)(1-3)} = 1\)</span>, <span class="math inline">\(L_2(2) = \frac{(2-0)(2-1)}{(3-0)(3-1)} = \frac13\)</span>. So <span class="math inline">\(f(2) = 1\left(-\tfrac13\right)+3(1)+13\left(\tfrac13\right) = 7\)</span>. (The data fit <span class="math inline">\(f(x) = x^2+x+1\)</span>.)</p>
+</div>
+<p><strong>Newton’s divided-difference formula</strong> also handles unequal intervals: <span class="math inline">\(y = y_0+(x-x_0)[x_0,x_1]+(x-x_0)(x-x_1)[x_0,x_1,x_2]+\cdots\)</span>, where <span class="math inline">\([x_0,x_1] = \frac{y_1-y_0}{x_1-x_0}\)</span> and so on. It has the advantage that a new point adds one term without recomputing the rest.</p>
+</section>
+</section>
+<section id="numerical-differentiation" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="numerical-differentiation"><span class="header-section-number">11.3</span> Numerical differentiation</h2>
+<p>Differentiating Newton’s forward formula and putting <span class="math inline">\(u = 0\)</span>: <span id="eq-numdiff1"><span class="math display">\[
+\left(\frac{dy}{dx}\right)_{x_0} = \frac1h\left[\Delta y_0-\frac12\Delta^2y_0+\frac13\Delta^3y_0-\frac14\Delta^4y_0+\cdots\right],
+\tag{11.6}\]</span></span></p>
+<p><span id="eq-numdiff2"><span class="math display">\[
+\left(\frac{d^2y}{dx^2}\right)_{x_0} = \frac{1}{h^2}\left[\Delta^2y_0-\Delta^3y_0+\frac{11}{12}\Delta^4y_0-\cdots\right].
+\tag{11.7}\]</span></span></p>
+<p>These are the series for <span class="math inline">\(hD = \log(1+\Delta)\)</span> and <span class="math inline">\(h^2D^2 = [\log(1+\Delta)]^2\)</span>.</p>
+<div id="exm-fd-5" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11.5</strong></span> Using the table of <a href="#exm-fd-3" class="quarto-xref">Example&nbsp;<span>11.3</span></a>, find <span class="math inline">\(dy/dx\)</span> and <span class="math inline">\(d^2y/dx^2\)</span> at <span class="math inline">\(x = 1\)</span>.</p>
+<p><strong>Solution</strong></p>
+<p><span class="math inline">\(\frac{dy}{dx} = 7-\frac{12}{2}+\frac63 = 3\)</span> and <span class="math inline">\(\frac{d^2y}{dx^2} = 12-6 = 6\)</span>. These equal <span class="math inline">\(3x^2\)</span> and <span class="math inline">\(6x\)</span> at <span class="math inline">\(x = 1\)</span>.</p>
+</div>
+</section>
+<section id="numerical-integration" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="numerical-integration"><span class="header-section-number">11.4</span> Numerical integration</h2>
+<p>To evaluate <span class="math inline">\(I = \int_a^by\,dx\)</span>, divide <span class="math inline">\([a,b]\)</span> into <span class="math inline">\(n\)</span> equal intervals of width <span class="math inline">\(h = (b-a)/n\)</span>, with ordinates <span class="math inline">\(y_0,y_1,\dots,y_n\)</span>.</p>
+<div id="tbl-quadrature" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-quadrature-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.3: Numerical integration rules
+</figcaption>
+<div aria-describedby="tbl-quadrature-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 27%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rule</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: center;">Condition on <span class="math inline">\(n\)</span></th>
+<th style="text-align: center;">Exact for polynomials of degree</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Trapezoidal</td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac h2\left[(y_0+y_n)+2(y_1+\cdots+y_{n-1})\right]\)</span></td>
+<td style="text-align: center;">any</td>
+<td style="text-align: center;"><span class="math inline">\(\le1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Simpson’s 1/3</td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac h3\left[(y_0+y_n)+4(y_1+y_3+\cdots)+2(y_2+y_4+\cdots)\right]\)</span></td>
+<td style="text-align: center;">even</td>
+<td style="text-align: center;"><span class="math inline">\(\le3\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Simpson’s 3/8</td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{3h}{8}\left[(y_0+y_n)+3(y_1+y_2+y_4+y_5+\cdots)+2(y_3+y_6+\cdots)\right]\)</span></td>
+<td style="text-align: center;">multiple of 3</td>
+<td style="text-align: center;"><span class="math inline">\(\le3\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Weddle’s</td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{3h}{10}\left[y_0+5y_1+y_2+6y_3+y_4+5y_5+y_6\right]\)</span> (per panel of 6)</td>
+<td style="text-align: center;">multiple of 6</td>
+<td style="text-align: center;"><span class="math inline">\(\le5\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The error of the trapezoidal rule is of order <span class="math inline">\(h^2\)</span>, and that of Simpson’s rules of order <span class="math inline">\(h^4\)</span>; halving <span class="math inline">\(h\)</span> reduces the trapezoidal error about four-fold and the Simpson error about sixteen-fold.</p>
+<div id="exm-fd-6" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11.6</strong></span> Evaluate <span class="math inline">\(\int_0^1\dfrac{dx}{1+x^2}\)</span> with <span class="math inline">\(h = 0.25\)</span> by the trapezoidal rule and Simpson’s 1/3 rule.</p>
+<p><strong>Solution</strong></p>
+<p>Ordinates at <span class="math inline">\(x = 0, 0.25, 0.5, 0.75, 1\)</span>: <span class="math inline">\(1,\ 0.941176,\ 0.8,\ 0.64,\ 0.5\)</span>. Trapezoidal: <span class="math inline">\(0.125\left[1.5+2(2.381176)\right] = 0.782794\)</span>. Simpson’s 1/3: <span class="math inline">\(\frac{0.25}{3}\left[1.5+4(1.581176)+2(0.8)\right] = 0.785392\)</span>. The exact value is <span class="math inline">\(\pi/4 = 0.785398\)</span>, so Simpson’s rule is far more accurate.</p>
+</div>
+</section>
+<section id="difference-equations" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="difference-equations"><span class="header-section-number">11.5</span> Difference equations</h2>
+<p>A <strong>difference equation</strong> relates successive values of a sequence <span class="math inline">\(y_n\)</span>. Its <strong>order</strong> is the difference between the largest and smallest indices: <span class="math inline">\(y_{n+3}-2y_{n+1}+y_n = 0\)</span> has order 3.</p>
+<p>The linear homogeneous equation with constant coefficients <span id="eq-diffeq"><span class="math display">\[
+y_{n+2}+a\,y_{n+1}+b\,y_n = 0
+\tag{11.8}\]</span></span></p>
+<p>is solved by trying <span class="math inline">\(y_n = m^n\)</span>, which gives the <strong>auxiliary equation</strong> <span class="math inline">\(m^2+am+b = 0\)</span>.</p>
+<div id="tbl-diffeq" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-diffeq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.4: Solution of linear difference equations
+</figcaption>
+<div aria-describedby="tbl-diffeq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="compact-data-table caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Roots of the auxiliary equation</th>
+<th style="text-align: left;">Solution <span class="math inline">\(y_n\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">real, distinct <span class="math inline">\(m_1, m_2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(A m_1^n+Bm_2^n\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">real, repeated <span class="math inline">\(m, m\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((A+Bn)m^n\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">complex <span class="math inline">\(r(\cos\theta\pm i\sin\theta)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(r^n(A\cos n\theta+B\sin n\theta)\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>This is the exact parallel of <a href="maths-ode.html#tbl-CF" class="quarto-xref">Table&nbsp;<span>10.2</span></a> in the previous chapter, with <span class="math inline">\(e^{mx}\)</span> replaced by <span class="math inline">\(m^n\)</span>. For a non-homogeneous equation <span class="math inline">\(f(E)y_n = a^n\)</span>, a particular solution is <span class="math inline">\(\dfrac{a^n}{f(a)}\)</span> when <span class="math inline">\(f(a)\neq0\)</span>.</p>
+<div id="exm-fd-7" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11.7</strong></span> Solve (i) <span class="math inline">\(y_{n+2}-5y_{n+1}+6y_n = 0\)</span>; (ii) <span class="math inline">\(y_{n+2}-4y_{n+1}+4y_n = 0\)</span>; (iii) <span class="math inline">\(y_{n+2} = y_{n+1}+y_n\)</span> (Fibonacci).</p>
+<p><strong>Solution</strong></p>
+<p>(i) <span class="math inline">\(m^2-5m+6 = 0\)</span>, <span class="math inline">\(m = 2,3\)</span>: <span class="math inline">\(y_n = A\,2^n+B\,3^n\)</span>. (ii) <span class="math inline">\((m-2)^2 = 0\)</span>: <span class="math inline">\(y_n = (A+Bn)2^n\)</span>. (iii) <span class="math inline">\(m^2-m-1 = 0\)</span>, <span class="math inline">\(m = \frac{1\pm\sqrt5}{2}\)</span>: <span class="math inline">\(y_n = A\left(\frac{1+\sqrt5}{2}\right)^n+B\left(\frac{1-\sqrt5}{2}\right)^n\)</span>.</p>
+</div>
+</section>
+<section id="solution-of-non-linear-equations" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="solution-of-non-linear-equations"><span class="header-section-number">11.6</span> Solution of non-linear equations</h2>
+<section id="bisection-method" class="level3" data-number="11.6.1">
+<h3 data-number="11.6.1" class="anchored" data-anchor-id="bisection-method"><span class="header-section-number">11.6.1</span> Bisection method</h3>
+<p>If <span class="math inline">\(f\)</span> is continuous and <span class="math inline">\(f(a)f(b)&lt;0\)</span>, a root lies in <span class="math inline">\((a,b)\)</span>. Evaluate <span class="math inline">\(f\)</span> at the mid-point and keep the half-interval where the sign changes. Simple and sure, but slow: each step halves the error.</p>
+</section>
+<section id="newtonraphson-method" class="level3" data-number="11.6.2">
+<h3 data-number="11.6.2" class="anchored" data-anchor-id="newtonraphson-method"><span class="header-section-number">11.6.2</span> Newton–Raphson method</h3>
+<p>Starting from an approximation <span class="math inline">\(x_0\)</span>, the tangent at <span class="math inline">\((x_n, f(x_n))\)</span> meets the <span class="math inline">\(x\)</span>-axis at <span id="eq-newtonraphson"><span class="math display">\[
+x_{n+1} = x_n-\frac{f(x_n)}{f'(x_n)} .
+\tag{11.9}\]</span></span></p>
+<p>The method converges <strong>quadratically</strong> (order 2): near the root, the number of correct digits roughly doubles at each step. It can fail if <span class="math inline">\(f'(x_n)\)</span> is near zero or <span class="math inline">\(x_0\)</span> is far from the root.</p>
+<p>For <span class="math inline">\(\sqrt N\)</span>, take <span class="math inline">\(f(x) = x^2-N\)</span>: <span id="eq-nrsqrt"><span class="math display">\[
+x_{n+1} = \frac12\left(x_n+\frac{N}{x_n}\right) .
+\tag{11.10}\]</span></span></p>
+<div id="exm-fd-8" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11.8</strong></span> Find the positive root of <span class="math inline">\(x^3-2x-5 = 0\)</span> correct to four decimals, starting from <span class="math inline">\(x_0 = 2\)</span>.</p>
+<p><strong>Solution</strong></p>
+<p><span class="math inline">\(f'(x) = 3x^2-2\)</span>. <span class="math inline">\(x_1 = 2-\dfrac{-1}{10} = 2.1\)</span>. <span class="math inline">\(f(2.1) = 9.261-4.2-5 = 0.061\)</span>, <span class="math inline">\(f'(2.1) = 11.23\)</span>, so <span class="math inline">\(x_2 = 2.1-\dfrac{0.061}{11.23} = 2.09457\)</span>. One more step gives <span class="math inline">\(x_3 = 2.09455\)</span>, so the root is <span class="math inline">\(2.0946\)</span> to four decimals.</p>
+</div>
+<div id="exm-fd-9" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11.9</strong></span> Compute <span class="math inline">\(\sqrt{10}\)</span> by <a href="#eq-nrsqrt" class="quarto-xref">Equation&nbsp;<span>11.10</span></a> starting from <span class="math inline">\(x_0 = 3\)</span>.</p>
+<p><strong>Solution</strong></p>
+<p><span class="math inline">\(x_1 = \frac12(3+10/3) = 3.16667\)</span>; <span class="math inline">\(x_2 = \frac12(3.16667+10/3.16667) = 3.16228\)</span>, already correct to five decimals (<span class="math inline">\(\sqrt{10} = 3.162278\)</span>).</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="JRF Tip">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+JRF Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Two quick checks settle many questions here: (1) differences of order <span class="math inline">\(n+1\)</span> of a degree-<span class="math inline">\(n\)</span> polynomial are zero; (2) Simpson’s 1/3 rule is exact for cubics, so <span class="math inline">\(\int_0^2x^3dx\)</span> by Simpson with <span class="math inline">\(h = 1\)</span> gives exactly 4.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">11.7</span> Chapter Summary</h2>
+<section id="important-formulae" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="important-formulae">Important formulae</h3>
+<p>Operator relations: <span class="math display">\[E = 1+\Delta,\quad \nabla = 1-E^{-1},\quad \delta = E^{1/2}-E^{-1/2},\quad E = e^{hD}\]</span></p>
+<p>Newton’s forward formula: <span class="math display">\[y = y_0+u\Delta y_0+\frac{u(u-1)}{2!}\Delta^2y_0+\cdots,\quad u = \frac{x-x_0}{h}\]</span></p>
+<p>Lagrange: <span class="math display">\[y = \sum y_i\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}\]</span></p>
+<p>Numerical derivative: <span class="math display">\[y'(x_0) = \frac1h\left[\Delta y_0-\tfrac12\Delta^2y_0+\tfrac13\Delta^3y_0-\cdots\right]\]</span></p>
+<p>Trapezoidal and Simpson’s 1/3: <span class="math display">\[\frac h2\left[(y_0+y_n)+2\textstyle\sum_{\text{inner}}\right],\qquad \frac h3\left[(y_0+y_n)+4\textstyle\sum_{\text{odd}}+2\sum_{\text{even}}\right]\]</span></p>
+<p>Newton–Raphson: <span class="math display">\[x_{n+1} = x_n-\frac{f(x_n)}{f'(x_n)}\]</span></p>
+</section>
+<section id="quick-revision" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="quick-revision">Quick revision</h3>
+<ul>
+<li>Degree-<span class="math inline">\(n\)</span> polynomial → <span class="math inline">\(\Delta^n\)</span> constant (<span class="math inline">\(a\,n!\,h^n\)</span>), <span class="math inline">\(\Delta^{n+1} = 0\)</span>.</li>
+<li>One missing value among <span class="math inline">\(n+1\)</span> → set <span class="math inline">\(\Delta^n y_0 = 0\)</span>.</li>
+<li>Beginning of table → Newton forward; end → Newton backward; unequal spacing → Lagrange or divided differences.</li>
+<li>Simpson’s 1/3 → <span class="math inline">\(n\)</span> even, exact to degree 3; 3/8 → <span class="math inline">\(n\)</span> a multiple of 3.</li>
+<li>Difference equation → try <span class="math inline">\(y_n = m^n\)</span>; repeated root → multiply by <span class="math inline">\(n\)</span>.</li>
+<li>Newton–Raphson → quadratic convergence; <span class="math inline">\(\sqrt N\)</span> → average <span class="math inline">\(x_n\)</span> and <span class="math inline">\(N/x_n\)</span>.</li>
+</ul>
+</section>
+</section>
+<section id="practice-mcqs" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="practice-mcqs"><span class="header-section-number">11.8</span> Practice MCQs</h2>
+<p>Attempt each question before opening its <strong>Solution</strong>. Questions 1 to 24 cover the core results of this chapter; the rest are additional practice in the style of standard textbook exercises and earlier entrance papers.</p>
+<p><strong>1.</strong> The shift operator <span class="math inline">\(E\)</span> is related to the forward difference operator by</p>
+<ol type="a">
+<li><span class="math inline">\(E = \Delta-1\)</span></li>
+<li><span class="math inline">\(E = 1-\Delta\)</span></li>
+<li><span class="math inline">\(E = 1+\Delta\)</span></li>
+<li><span class="math inline">\(E = \Delta^{-1}\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(Ey_k = y_{k+1} = y_k+\Delta y_k\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: c</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>2.</strong> The backward difference operator <span class="math inline">\(\nabla\)</span> equals</p>
+<ol type="a">
+<li><span class="math inline">\(1-E^{-1}\)</span></li>
+<li><span class="math inline">\(E-1\)</span></li>
+<li><span class="math inline">\(1-E\)</span></li>
+<li><span class="math inline">\(E^{-1}-1\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\nabla y_k = y_k-y_{k-1} = (1-E^{-1})y_k\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: a</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>3.</strong> With <span class="math inline">\(h = 1\)</span>, the value of <span class="math inline">\(\Delta^3x^3\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(3\)</span></li>
+<li><span class="math inline">\(0\)</span></li>
+<li><span class="math inline">\(1\)</span></li>
+<li><span class="math inline">\(6\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a\,n!\,h^n = 1\times3!\times1 = 6\)</span> (<a href="#tbl-difftable" class="quarto-xref">Table&nbsp;<span>11.2</span></a>).</p>
+<div class="answer">
+<p><strong>✓ Correct answer: d</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>4.</strong> For a polynomial of degree <span class="math inline">\(n\)</span>, the <span class="math inline">\((n+1)\)</span>th forward difference is</p>
+<ol type="a">
+<li>zero</li>
+<li>a constant</li>
+<li><span class="math inline">\(n!\)</span></li>
+<li>a polynomial of degree 1</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The <span class="math inline">\(n\)</span>th difference is constant, so the next one is zero.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: a</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>5.</strong> The relation between <span class="math inline">\(E\)</span> and the differential operator <span class="math inline">\(D\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(E = 1+hD\)</span></li>
+<li><span class="math inline">\(E = e^{hD}\)</span></li>
+<li><span class="math inline">\(E = \log(1+hD)\)</span></li>
+<li><span class="math inline">\(E = hD\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Taylor’s theorem in operator form, <a href="#eq-operators" class="quarto-xref">Equation&nbsp;<span>11.2</span></a>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>6.</strong> For <span class="math inline">\(x = 0,1,2,3,4\)</span> and <span class="math inline">\(y = 1,3,9,?,81\)</span>, the missing value estimated by assuming a cubic is</p>
+<ol type="a">
+<li><span class="math inline">\(27\)</span></li>
+<li><span class="math inline">\(29\)</span></li>
+<li><span class="math inline">\(33\)</span></li>
+<li><span class="math inline">\(31\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Delta^4y_0 = 0\)</span> gives <span class="math inline">\(y_3 = 31\)</span> (<a href="#exm-fd-2" class="quarto-xref">Example&nbsp;<span>11.2</span></a>).</p>
+<div class="answer">
+<p><strong>✓ Correct answer: d</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>7.</strong> Newton’s forward interpolation formula is most suitable for interpolating</p>
+<ol type="a">
+<li>near the beginning of a table with equal intervals</li>
+<li>near the end of a table</li>
+<li>with unequally spaced arguments</li>
+<li>in the middle of a table</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>It uses the leading differences <span class="math inline">\(\Delta^ky_0\)</span> from the top of the table.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: a</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>8.</strong> For unequally spaced values of the argument, the appropriate formula is</p>
+<ol type="a">
+<li>Newton’s forward formula</li>
+<li>Newton’s backward formula</li>
+<li>Lagrange’s formula</li>
+<li>Stirling’s formula</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Lagrange’s formula (or Newton’s divided differences) does not require equal spacing.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: c</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>9.</strong> Given <span class="math inline">\(f(0) = 1\)</span>, <span class="math inline">\(f(1) = 3\)</span>, <span class="math inline">\(f(3) = 13\)</span>, Lagrange’s formula gives <span class="math inline">\(f(2)\)</span> as</p>
+<ol type="a">
+<li><span class="math inline">\(5\)</span></li>
+<li><span class="math inline">\(7\)</span></li>
+<li><span class="math inline">\(8\)</span></li>
+<li><span class="math inline">\(9\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>See <a href="#exm-fd-4" class="quarto-xref">Example&nbsp;<span>11.4</span></a>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>10.</strong> The trapezoidal rule for <span class="math inline">\(\int_{x_0}^{x_n}y\,dx\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(\frac h3\left[(y_0+y_n)+4\sum y_{\text{odd}}+2\sum y_{\text{even}}\right]\)</span></li>
+<li><span class="math inline">\(h\left[y_0+y_1+\cdots+y_n\right]\)</span></li>
+<li><span class="math inline">\(\frac{3h}{8}\left[(y_0+y_n)+3(\cdots)+2(\cdots)\right]\)</span></li>
+<li><span class="math inline">\(\frac h2\left[(y_0+y_n)+2(y_1+\cdots+y_{n-1})\right]\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>See <a href="#tbl-quadrature" class="quarto-xref">Table&nbsp;<span>11.3</span></a>. Option (a) is Simpson’s 1/3 rule and (c) is Simpson’s 3/8 rule.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: d</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>11.</strong> Simpson’s 1/3 rule requires the number of sub-intervals to be</p>
+<ol type="a">
+<li>odd</li>
+<li>even</li>
+<li>a multiple of 3</li>
+<li>a multiple of 6</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>It fits parabolas over pairs of intervals.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>12.</strong> Simpson’s 3/8 rule requires the number of sub-intervals to be</p>
+<ol type="a">
+<li>even</li>
+<li>odd</li>
+<li>a multiple of 3</li>
+<li>a multiple of 8</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>It fits cubics over groups of three intervals.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: c</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>13.</strong> Simpson’s 1/3 rule gives exact results for polynomials of degree up to</p>
+<ol type="a">
+<li><span class="math inline">\(1\)</span></li>
+<li><span class="math inline">\(2\)</span></li>
+<li><span class="math inline">\(3\)</span></li>
+<li><span class="math inline">\(5\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Although built from parabolas, the error term involves the fourth derivative, so cubics are integrated exactly.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: c</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>14.</strong> The Newton–Raphson iteration for a root of <span class="math inline">\(f(x) = 0\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(x_{n+1} = x_n-\dfrac{f(x_n)}{f'(x_n)}\)</span></li>
+<li><span class="math inline">\(x_{n+1} = x_n+\dfrac{f(x_n)}{f'(x_n)}\)</span></li>
+<li><span class="math inline">\(x_{n+1} = x_n-\dfrac{f'(x_n)}{f(x_n)}\)</span></li>
+<li><span class="math inline">\(x_{n+1} = \dfrac{x_n+f(x_n)}{2}\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>See <a href="#eq-newtonraphson" class="quarto-xref">Equation&nbsp;<span>11.9</span></a>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: a</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>15.</strong> For <span class="math inline">\(x^3-2x-5 = 0\)</span> with <span class="math inline">\(x_0 = 2\)</span>, the first Newton–Raphson iterate is</p>
+<ol type="a">
+<li><span class="math inline">\(2.5\)</span></li>
+<li><span class="math inline">\(2.05\)</span></li>
+<li><span class="math inline">\(1.9\)</span></li>
+<li><span class="math inline">\(2.1\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f(2) = -1\)</span>, <span class="math inline">\(f'(2) = 10\)</span>: <span class="math inline">\(2+0.1 = 2.1\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: d</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>16.</strong> The Newton–Raphson formula for <span class="math inline">\(\sqrt N\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(x_{n+1} = \dfrac{x_n+N}{2}\)</span></li>
+<li><span class="math inline">\(x_{n+1} = \dfrac12\left(x_n+\dfrac{N}{x_n}\right)\)</span></li>
+<li><span class="math inline">\(x_{n+1} = \dfrac{N}{x_n}\)</span></li>
+<li><span class="math inline">\(x_{n+1} = x_n^2-N\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>See <a href="#eq-nrsqrt" class="quarto-xref">Equation&nbsp;<span>11.10</span></a>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>17.</strong> The order of convergence of the Newton–Raphson method is</p>
+<ol type="a">
+<li><span class="math inline">\(1\)</span></li>
+<li><span class="math inline">\(1.618\)</span></li>
+<li><span class="math inline">\(2\)</span></li>
+<li><span class="math inline">\(3\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Quadratic convergence. (1.618 is the order of the secant method.)</p>
+<div class="answer">
+<p><strong>✓ Correct answer: c</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>18.</strong> The solution of <span class="math inline">\(y_{n+2}-5y_{n+1}+6y_n = 0\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(A\,2^n+B\,3^n\)</span></li>
+<li><span class="math inline">\((A+Bn)\,2^n\)</span></li>
+<li><span class="math inline">\(A\,5^n+B\,6^n\)</span></li>
+<li><span class="math inline">\(A\,(-2)^n+B\,(-3)^n\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Auxiliary roots 2 and 3 (<a href="#exm-fd-7" class="quarto-xref">Example&nbsp;<span>11.7</span></a>).</p>
+<div class="answer">
+<p><strong>✓ Correct answer: a</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>19.</strong> The order of the difference equation <span class="math inline">\(y_{n+3}-2y_{n+1}+y_n = 0\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(1\)</span></li>
+<li><span class="math inline">\(2\)</span></li>
+<li><span class="math inline">\(4\)</span></li>
+<li><span class="math inline">\(3\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((n+3)-n = 3\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: d</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>20.</strong> With interval <span class="math inline">\(h\)</span>, <span class="math inline">\(\Delta e^x\)</span> equals</p>
+<ol type="a">
+<li><span class="math inline">\(e^{x+h}\)</span></li>
+<li><span class="math inline">\(e^x(e^h-1)\)</span></li>
+<li><span class="math inline">\(he^x\)</span></li>
+<li><span class="math inline">\(e^h\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(e^{x+h}-e^x\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>21.</strong> The central difference operator <span class="math inline">\(\delta\)</span> equals</p>
+<ol type="a">
+<li><span class="math inline">\(E^{1/2}+E^{-1/2}\)</span></li>
+<li><span class="math inline">\(E-E^{-1}\)</span></li>
+<li><span class="math inline">\(E^{1/2}-E^{-1/2}\)</span></li>
+<li><span class="math inline">\(\frac12(E+E^{-1})\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>See <a href="#eq-operators" class="quarto-xref">Equation&nbsp;<span>11.2</span></a>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: c</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>22.</strong> The trapezoidal estimate of <span class="math inline">\(\int_0^1x^2\,dx\)</span> with <span class="math inline">\(h = 0.5\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(0.333\)</span></li>
+<li><span class="math inline">\(0.375\)</span></li>
+<li><span class="math inline">\(0.5\)</span></li>
+<li><span class="math inline">\(0.25\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\frac{0.5}{2}[0+1+2(0.25)] = 0.25\times1.5 = 0.375\)</span> (exact value <span class="math inline">\(1/3\)</span>).</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>23.</strong> Simpson’s 1/3 rule with <span class="math inline">\(h = 1\)</span> applied to <span class="math inline">\(\int_0^2x^3\,dx\)</span> gives</p>
+<ol type="a">
+<li><span class="math inline">\(4\)</span></li>
+<li><span class="math inline">\(5\)</span></li>
+<li><span class="math inline">\(3\)</span></li>
+<li><span class="math inline">\(4.5\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\frac13[0+8+4(1)] = 4\)</span>, equal to the exact value <span class="math inline">\(\int_0^2x^3dx = 4\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: a</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>24.</strong> The solution of <span class="math inline">\(y_{n+2}-4y_{n+1}+4y_n = 0\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(A\,2^n+B\,(-2)^n\)</span></li>
+<li><span class="math inline">\((A+Bn)\,2^n\)</span></li>
+<li><span class="math inline">\(A\,4^n+B\)</span></li>
+<li><span class="math inline">\((A+Bn)\,4^n\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Repeated root <span class="math inline">\(m = 2\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>25.</strong> With <span class="math inline">\(h = 1\)</span>, <span class="math inline">\(\Delta^2x^2\)</span> equals</p>
+<ol type="a">
+<li><span class="math inline">\(2x\)</span></li>
+<li><span class="math inline">\(2\)</span></li>
+<li><span class="math inline">\(1\)</span></li>
+<li><span class="math inline">\(0\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a\,n!\,h^n = 1\times2!\times1\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>26.</strong> With <span class="math inline">\(h = 1\)</span>, <span class="math inline">\(\Delta\left(\dfrac1x\right)\)</span> equals</p>
+<ol type="a">
+<li><span class="math inline">\(\dfrac{1}{x(x+1)}\)</span></li>
+<li><span class="math inline">\(-\dfrac{1}{x^2}\)</span></li>
+<li><span class="math inline">\(-\dfrac{1}{x(x+1)}\)</span></li>
+<li><span class="math inline">\(\dfrac{1}{x+1}\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-27" class="callout-27-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\frac{1}{x+1}-\frac1x = \frac{-1}{x(x+1)}\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: c</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>27.</strong> <span class="math inline">\(E^{-1}y_k\)</span> equals</p>
+<ol type="a">
+<li><span class="math inline">\(y_{k+1}\)</span></li>
+<li><span class="math inline">\(-y_k\)</span></li>
+<li><span class="math inline">\(1/y_k\)</span></li>
+<li><span class="math inline">\(y_{k-1}\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-28" class="callout-28-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E^{-1}\)</span> shifts back by one interval.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: d</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>28.</strong> <span class="math inline">\(\Delta-\nabla\)</span> equals</p>
+<ol type="a">
+<li><span class="math inline">\(\Delta\nabla\)</span></li>
+<li><span class="math inline">\(\Delta+\nabla\)</span></li>
+<li><span class="math inline">\(E\)</span></li>
+<li><span class="math inline">\(0\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-29" class="callout-29-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Delta-\nabla = (E-1)-(1-E^{-1}) = E-2+E^{-1}\)</span>, and <span class="math inline">\(\Delta\nabla = (E-1)(1-E^{-1}) = E-2+E^{-1}\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: a</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>29.</strong> The averaging and central difference operators satisfy <span class="math inline">\(\mu^2\)</span> equal to</p>
+<ol type="a">
+<li><span class="math inline">\(1-\frac{\delta^2}{4}\)</span></li>
+<li><span class="math inline">\(1+\delta^2\)</span></li>
+<li><span class="math inline">\(1+\frac{\delta^2}{4}\)</span></li>
+<li><span class="math inline">\(\delta^2\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mu^2 = \frac14(E^{1/2}+E^{-1/2})^2 = \frac14(E+2+E^{-1})\)</span> and <span class="math inline">\(\delta^2 = E-2+E^{-1}\)</span>, so <span class="math inline">\(\mu^2 = 1+\frac{\delta^2}{4}\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: c</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>30.</strong> Assuming a cubic fits the data <span class="math inline">\(x = 1,2,3,4,5\)</span>; <span class="math inline">\(y = 2,4,?,16,32\)</span>, the missing value is about</p>
+<ol type="a">
+<li><span class="math inline">\(8.00\)</span></li>
+<li><span class="math inline">\(7.67\)</span></li>
+<li><span class="math inline">\(9.00\)</span></li>
+<li><span class="math inline">\(6.67\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-31" class="callout-31-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Delta^4y_1 = 0\)</span>: <span class="math inline">\(32-4(16)+6y-4(4)+2 = 0\Rightarrow6y = 46\Rightarrow y = 7.67\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>31.</strong> The Lagrange interpolating polynomial through <span class="math inline">\(n+1\)</span> distinct points has degree</p>
+<ol type="a">
+<li>exactly <span class="math inline">\(n+1\)</span></li>
+<li>at most <span class="math inline">\(n\)</span></li>
+<li>exactly <span class="math inline">\(2n\)</span></li>
+<li>at most <span class="math inline">\(n-1\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Each <span class="math inline">\(L_i(x)\)</span> is a product of <span class="math inline">\(n\)</span> linear factors.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>32.</strong> Newton’s backward interpolation formula is preferred for interpolating near</p>
+<ol type="a">
+<li>the end of the table</li>
+<li>the beginning of the table</li>
+<li>the middle of the table</li>
+<li>unequally spaced points</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-33" class="callout-33-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>It uses the backward differences <span class="math inline">\(\nabla^ky_n\)</span> from the last entry.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: a</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>33.</strong> For <span class="math inline">\(f(x) = x^2\)</span>, the divided difference <span class="math inline">\(f[1,3]\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(2\)</span></li>
+<li><span class="math inline">\(8\)</span></li>
+<li><span class="math inline">\(4\)</span></li>
+<li><span class="math inline">\(9\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-34" class="callout-34-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\frac{9-1}{3-1} = 4\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: c</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>34.</strong> For <span class="math inline">\(f(x) = x^2\)</span>, the second divided difference <span class="math inline">\(f[x_0,x_1,x_2]\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(2\)</span></li>
+<li><span class="math inline">\(0\)</span></li>
+<li><span class="math inline">\(x_0+x_1+x_2\)</span></li>
+<li><span class="math inline">\(1\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-35" class="callout-35-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For a polynomial of degree <span class="math inline">\(n\)</span>, the <span class="math inline">\(n\)</span>th divided difference equals its leading coefficient.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: d</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>35.</strong> The error of the composite trapezoidal rule is of the order of</p>
+<ol type="a">
+<li><span class="math inline">\(h\)</span></li>
+<li><span class="math inline">\(h^2\)</span></li>
+<li><span class="math inline">\(h^3\)</span></li>
+<li><span class="math inline">\(h^4\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The global error is <span class="math inline">\(-\frac{(b-a)h^2}{12}f''(\xi)\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>36.</strong> Simpson’s 1/3 rule with <span class="math inline">\(h = 1\)</span> applied to <span class="math inline">\(\int_0^4x^2\,dx\)</span> gives</p>
+<ol type="a">
+<li><span class="math inline">\(22\)</span></li>
+<li><span class="math inline">\(20\)</span></li>
+<li><span class="math inline">\(\tfrac{64}{3}\)</span></li>
+<li><span class="math inline">\(\tfrac{65}{3}\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-37" class="callout-37-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\frac13[0+16+4(1+9)+2(4)] = \frac{64}{3}\)</span>, the exact value.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: c</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>37.</strong> The trapezoidal rule with <span class="math inline">\(h = 1\)</span> applied to <span class="math inline">\(\int_0^2x^3\,dx\)</span> gives</p>
+<ol type="a">
+<li><span class="math inline">\(4\)</span></li>
+<li><span class="math inline">\(5\)</span></li>
+<li><span class="math inline">\(6\)</span></li>
+<li><span class="math inline">\(4.5\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-38" class="callout-38-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\frac12[0+8+2(1)] = 5\)</span>; the exact value is 4, since the rule is exact only for straight lines.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>38.</strong> The Newton–Raphson iteration for <span class="math inline">\(1/N\)</span> (using <span class="math inline">\(f(x) = \frac1x-N\)</span>) is</p>
+<ol type="a">
+<li><span class="math inline">\(x_{n+1} = x_n(2-Nx_n)\)</span></li>
+<li><span class="math inline">\(x_{n+1} = \frac12\left(x_n+\frac1{Nx_n}\right)\)</span></li>
+<li><span class="math inline">\(x_{n+1} = x_n(1-Nx_n)\)</span></li>
+<li><span class="math inline">\(x_{n+1} = 2x_n-N\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-39" class="callout-39-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f' = -1/x^2\)</span>: <span class="math inline">\(x_n-\frac{1/x_n-N}{-1/x_n^2} = x_n+x_n-Nx_n^2\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: a</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>39.</strong> The Newton–Raphson iteration for <span class="math inline">\(\sqrt[3]N\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(x_{n+1} = \frac12\left(x_n+\frac{N}{x_n^2}\right)\)</span></li>
+<li><span class="math inline">\(x_{n+1} = \frac13\left(2x_n+\frac{N}{x_n^2}\right)\)</span></li>
+<li><span class="math inline">\(x_{n+1} = \frac13\left(x_n+\frac{N}{x_n}\right)\)</span></li>
+<li><span class="math inline">\(x_{n+1} = x_n-\frac{N}{3x_n^2}\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-40" class="callout-40-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>With <span class="math inline">\(f = x^3-N\)</span>: <span class="math inline">\(x_n-\frac{x_n^3-N}{3x_n^2} = \frac{2x_n^3+N}{3x_n^2}\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>40.</strong> For <span class="math inline">\(f(x) = x^3-x-1\)</span> on <span class="math inline">\([1,2]\)</span>, after one step of bisection the root lies in</p>
+<ol type="a">
+<li><span class="math inline">\([1.5,2]\)</span></li>
+<li><span class="math inline">\([1,1.25]\)</span></li>
+<li><span class="math inline">\([1,1.5]\)</span></li>
+<li><span class="math inline">\([1.25,1.5]\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-41" class="callout-41-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f(1) = -1&lt;0\)</span> and <span class="math inline">\(f(1.5) = 0.875&gt;0\)</span>, so the sign change is in <span class="math inline">\([1,1.5]\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: c</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>41.</strong> The solution of <span class="math inline">\(y_{n+1}-2y_n = 0\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(y_n = 2n+A\)</span></li>
+<li><span class="math inline">\(y_n = A\,2^n\)</span></li>
+<li><span class="math inline">\(y_n = A\,n^2\)</span></li>
+<li><span class="math inline">\(y_n = A(-2)^n\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-42" class="callout-42-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Auxiliary equation <span class="math inline">\(m-2 = 0\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>42.</strong> The solution of <span class="math inline">\(y_{n+2}+y_n = 0\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(A+B(-1)^n\)</span></li>
+<li><span class="math inline">\((A+Bn)(-1)^n\)</span></li>
+<li><span class="math inline">\(A\,2^n+B\)</span></li>
+<li><span class="math inline">\(A\cos\frac{n\pi}{2}+B\sin\frac{n\pi}{2}\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-43" class="callout-43-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(m^2+1 = 0\)</span>, <span class="math inline">\(m = \pm i = \cos\frac\pi2\pm i\sin\frac\pi2\)</span>, with <span class="math inline">\(r = 1\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: d</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>43.</strong> A particular solution of <span class="math inline">\(y_{n+1}-3y_n = 2^n\)</span> is</p>
+<ol type="a">
+<li><span class="math inline">\(2^n\)</span></li>
+<li><span class="math inline">\(-2^n\)</span></li>
+<li><span class="math inline">\(\frac{2^n}{5}\)</span></li>
+<li><span class="math inline">\(n\,2^n\)</span></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-44" class="callout-44-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f(E) = E-3\)</span> and <span class="math inline">\(f(2) = -1\)</span>, so the particular solution is <span class="math inline">\(2^n/(-1)\)</span>. Check: <span class="math inline">\(-2^{n+1}+3\cdot2^n = 2^n\)</span>.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: b</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<p><strong>44.</strong> The bisection method converges</p>
+<ol type="a">
+<li>quadratically</li>
+<li>cubically</li>
+<li>linearly, halving the interval at each step</li>
+<li>in one step</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-45" class="callout-45-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The error bound halves at each iteration (order 1), slower than Newton–Raphson but guaranteed.</p>
+<div class="answer">
+<p><strong>✓ Correct answer: c</strong></p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="answer-key" class="level2" data-number="11.9">
+<h2 data-number="11.9" class="anchored" data-anchor-id="answer-key"><span class="header-section-number">11.9</span> Answer key</h2>
+<div class="answer-key">
+<p><code>1.</code> (c) <code>2.</code> (a) <code>3.</code> (d) <code>4.</code> (a) <code>5.</code> (b) <code>6.</code> (d) <code>7.</code> (a) <code>8.</code> (c) <code>9.</code> (b) <code>10.</code> (d) <code>11.</code> (b) <code>12.</code> (c) <code>13.</code> (c) <code>14.</code> (a) <code>15.</code> (d) <code>16.</code> (b) <code>17.</code> (c) <code>18.</code> (a) <code>19.</code> (d) <code>20.</code> (b) <code>21.</code> (c) <code>22.</code> (b) <code>23.</code> (a) <code>24.</code> (b) <code>25.</code> (b) <code>26.</code> (c) <code>27.</code> (d) <code>28.</code> (a) <code>29.</code> (c) <code>30.</code> (b) <code>31.</code> (b) <code>32.</code> (a) <code>33.</code> (c) <code>34.</code> (d) <code>35.</code> (b) <code>36.</code> (c) <code>37.</code> (b) <code>38.</code> (a) <code>39.</code> (b) <code>40.</code> (c) <code>41.</code> (b) <code>42.</code> (d) <code>43.</code> (b) <code>44.</code> (c)</p>
+</div>
+
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/kaumelon\.github\.io\/JRF-Statistical-Sciences\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./maths-ode.html" class="pagination-link" aria-label="Ordinary Differential Equations">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ordinary Differential Equations</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./maths-mocktest.html" class="pagination-link" aria-label="Mock Test: Unit II Mathematics">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Mock Test: Unit II Mathematics</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Published by PAPAYA publishing division of <a href="https://www.statoberry.com/papaya"><img src="./images/statoberry.png" class="img-fluid" style="width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a></p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://www.statoberry.com/papaya"><img src="./images/papayalogo.png" class="img-fluid" style="width: auto; height: 90px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Licenced under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC-BY-NC-ND 4.0 Int License</a> <a href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img src="./images/cclogo.png" class="img-fluid" style="width: auto; height: 35px; padding-left: 10px; padding-right: 10px; margin-bottom:5px;"></a> Built with <a href="https://quarto.org/">Quarto</a></p>
+</div>
+  </div>
+</footer>
+<script defer="" src="assets/melon-tracker.js" data-book="jrf-statistical-sciences"></script>
+
+
+
+
+</body></html>

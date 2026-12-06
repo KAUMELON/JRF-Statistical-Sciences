@@ -1,0 +1,850 @@
+# Vector Spaces, Linear Independence and Orthogonality {#sec-vectorspace}
+
+A data set with $n$ observations on a variable is a vector in $\mathbb{R}^n$. The sample mean is a projection of that vector, a sum of squares is a squared length, the correlation coefficient is the cosine of an angle, and orthogonal contrasts in ANOVA are orthogonal vectors. This chapter gives you the vocabulary behind all of these.
+
+## Vectors in $\mathbb{R}^n$
+
+A vector in $\mathbb{R}^n$ is an ordered $n$-tuple $\mathbf{u} = (u_1,\dots,u_n)$. Addition and scalar multiplication are component-wise:
+$\mathbf{u}+\mathbf{v} = (u_1+v_1,\dots,u_n+v_n)$, $\ c\mathbf{u} = (cu_1,\dots,cu_n)$.
+
+[**Dot (inner) product, norm and angle**]{.underline}.
+$$
+\mathbf{u}\cdot\mathbf{v} = \sum_{i=1}^n u_iv_i,\qquad \|\mathbf{u}\| = \sqrt{\mathbf{u}\cdot\mathbf{u}},\qquad \cos\theta = \frac{\mathbf{u}\cdot\mathbf{v}}{\|\mathbf{u}\|\,\|\mathbf{v}\|} .
+$$ {#eq-dot}
+
+The **Cauchy–Schwarz inequality** $|\mathbf{u}\cdot\mathbf{v}|\le\|\mathbf{u}\|\,\|\mathbf{v}\|$ guarantees $|\cos\theta|\le1$. Applied to deviations from the mean, it is exactly the statement $-1\le r\le 1$ for the correlation coefficient. The **triangle inequality** is $\|\mathbf{u}+\mathbf{v}\|\le\|\mathbf{u}\|+\|\mathbf{v}\|$.
+
+::: {#exm-vec-1}
+Find the angle between $\mathbf{u} = (1,2,2)$ and $\mathbf{v} = (2,-1,2)$.
+
+**Solution**
+
+$\mathbf{u}\cdot\mathbf{v} = 2-2+4 = 4$; $\|\mathbf{u}\| = 3$, $\|\mathbf{v}\| = 3$. So $\cos\theta = 4/9$ and $\theta = \cos^{-1}(4/9)\approx 63.6^\circ$.
+:::
+
+## Vector spaces
+
+A **vector space** over $\mathbb{R}$ is a non-empty set $V$ with an addition and a scalar multiplication such that, for all $\mathbf{u},\mathbf{v},\mathbf{w}\in V$ and scalars $a,b$:
+
+1. $\mathbf{u}+\mathbf{v}\in V$ (closure under addition)
+2. $\mathbf{u}+\mathbf{v} = \mathbf{v}+\mathbf{u}$
+3. $(\mathbf{u}+\mathbf{v})+\mathbf{w} = \mathbf{u}+(\mathbf{v}+\mathbf{w})$
+4. there is a zero vector $\mathbf{0}$ with $\mathbf{u}+\mathbf{0} = \mathbf{u}$
+5. each $\mathbf{u}$ has a negative $-\mathbf{u}$ with $\mathbf{u}+(-\mathbf{u}) = \mathbf{0}$
+6. $a\mathbf{u}\in V$ (closure under scalar multiplication)
+7. $a(\mathbf{u}+\mathbf{v}) = a\mathbf{u}+a\mathbf{v}$
+8. $(a+b)\mathbf{u} = a\mathbf{u}+b\mathbf{u}$
+9. $a(b\mathbf{u}) = (ab)\mathbf{u}$
+10. $1\mathbf{u} = \mathbf{u}$
+
+[**Standard examples**]{.underline}: $\mathbb{R}^n$; the set $P_n$ of polynomials of degree at most $n$; the set of all $m\times n$ real matrices; the set of all real functions on an interval.
+
+### Subspaces
+
+A non-empty subset $W\subseteq V$ is a **subspace** if it is itself a vector space under the same operations. The quick test is
+$$
+\mathbf{u},\mathbf{v}\in W,\ a,b\in\mathbb{R}\ \Longrightarrow\ a\mathbf{u}+b\mathbf{v}\in W .
+$$ {#eq-subspace}
+
+Every subspace must contain $\mathbf{0}$; this is the fastest way to rule a set out.
+
+::: {#exm-vec-2}
+Which of the following are subspaces of $\mathbb{R}^3$? (i) $W_1 = \{(x,y,z): x+y+z = 0\}$; (ii) $W_2 = \{(x,y,z): x+y+z = 1\}$; (iii) $W_3 = \{(x,y,z): z = x^2\}$.
+
+**Solution**
+
+\(i) If $\mathbf{u},\mathbf{v}\in W_1$, the components of $a\mathbf{u}+b\mathbf{v}$ sum to $a\cdot0 + b\cdot 0 = 0$, so $W_1$ is a subspace (a plane through the origin). (ii) $\mathbf{0}\notin W_2$, so it is not a subspace. (iii) $(1,0,1)\in W_3$ but $2(1,0,1) = (2,0,2)\notin W_3$ since $2\ne 4$; not a subspace.
+:::
+
+## Linear combinations, span and linear independence
+
+A **linear combination** of $\mathbf{v}_1,\dots,\mathbf{v}_k$ is $c_1\mathbf{v}_1+\dots+c_k\mathbf{v}_k$. The **span** of the vectors is the set of all their linear combinations; it is always a subspace.
+
+The vectors are **linearly independent** if
+$$
+c_1\mathbf{v}_1+c_2\mathbf{v}_2+\dots+c_k\mathbf{v}_k = \mathbf{0}\ \Longrightarrow\ c_1 = c_2 = \dots = c_k = 0,
+$$ {#eq-linind}
+
+and **linearly dependent** otherwise, i.e. when one of them can be written as a combination of the others.
+
+Useful facts:
+
+* Any set containing $\mathbf{0}$ is dependent.
+* Two vectors are dependent if and only if one is a scalar multiple of the other.
+* In $\mathbb{R}^n$, more than $n$ vectors are always dependent.
+* $n$ vectors in $\mathbb{R}^n$ are independent if and only if the determinant of the matrix having them as rows (or columns) is non-zero.
+* More generally, $k$ vectors are independent if and only if the matrix formed by them has rank $k$ (see @sec-matrices).
+
+::: {#exm-vec-3}
+Are $(1,2,3)$, $(2,3,4)$, $(3,4,5)$ linearly independent?
+
+**Solution**
+
+$$\begin{vmatrix}1&2&3\\2&3&4\\3&4&5\end{vmatrix} = 1(15-16)-2(10-12)+3(8-9) = -1+4-3 = 0 .$$
+So they are dependent. Indeed $\mathbf{v}_1-2\mathbf{v}_2+\mathbf{v}_3 = \mathbf{0}$.
+:::
+
+::: {#exm-vec-4}
+For what value of $k$ are $(1,k,0)$, $(0,1,k)$, $(k,0,1)$ linearly dependent?
+
+**Solution**
+
+The determinant is $1(1-0)-k(0-k^2)+0 = 1+k^3$. It vanishes for real $k$ only when $k = -1$.
+:::
+
+::: {#exm-vec-5}
+Express $(3,5)$ as a linear combination of $(1,1)$ and $(1,2)$.
+
+**Solution**
+
+$a(1,1)+b(1,2) = (3,5)$ gives $a+b = 3$ and $a+2b = 5$, so $b = 2$, $a = 1$: $(3,5) = (1,1)+2(1,2)$.
+:::
+
+## Basis and dimension
+
+A **basis** of $V$ is a linearly independent set that spans $V$. Every vector of $V$ is then a *unique* linear combination of the basis vectors. All bases of $V$ have the same number of elements, called the **dimension** of $V$.
+
+: Dimensions of common vector spaces {#tbl-dimensions}
+
+| Space | Standard basis | Dimension |
+|:---|:---|:---:|
+| $\mathbb{R}^n$ | $\mathbf{e}_1,\dots,\mathbf{e}_n$ | $n$ |
+| Polynomials of degree $\le n$ | $1,x,\dots,x^n$ | $n+1$ |
+| $m\times n$ matrices | matrices $E_{ij}$ with a single 1 | $mn$ |
+| $n\times n$ symmetric matrices | $E_{ii}$ and $E_{ij}+E_{ji}$ ($i<j$) | $n(n+1)/2$ |
+| $n\times n$ skew-symmetric matrices | $E_{ij}-E_{ji}$ ($i<j$) | $n(n-1)/2$ |
+| plane $a x+by+cz = 0$ in $\mathbb{R}^3$ | any two non-parallel vectors in it | $2$ |
+
+In an $n$-dimensional space, any $n$ independent vectors form a basis and any $n$ spanning vectors form a basis.
+
+::: {.callout-tip title="JRF Tip"}
+The dimension of a subspace of $\mathbb{R}^n$ defined by $m$ independent linear equations is $n-m$. For example, $\{(x,y,z,w): x+y=0,\ z-w=0\}$ has dimension $4-2 = 2$. This is the same arithmetic that gives "degrees of freedom".
+:::
+
+## Orthogonality
+
+Vectors $\mathbf{u}$ and $\mathbf{v}$ are **orthogonal** if $\mathbf{u}\cdot\mathbf{v} = 0$. A set of non-zero, pairwise orthogonal vectors is automatically linearly independent. If, in addition, each vector has norm 1, the set is **orthonormal**.
+
+For orthogonal vectors the **Pythagorean theorem** holds:
+$$
+\|\mathbf{u}+\mathbf{v}\|^2 = \|\mathbf{u}\|^2+\|\mathbf{v}\|^2 .
+$$ {#eq-pythag}
+
+This is the geometry behind the partition of the total sum of squares into orthogonal components in ANOVA.
+
+[**Orthogonal projection**]{.underline}. The projection of $\mathbf{v}$ on $\mathbf{u}$ is
+$$
+\operatorname{proj}_{\mathbf{u}}\mathbf{v} = \frac{\mathbf{u}\cdot\mathbf{v}}{\mathbf{u}\cdot\mathbf{u}}\,\mathbf{u} .
+$$ {#eq-proj}
+
+Projecting a data vector $\mathbf{y}$ on $\mathbf{1} = (1,\dots,1)$ gives $\bar y\,\mathbf{1}$, and $\mathbf{y}-\bar y\mathbf{1}$ (the deviations) is orthogonal to $\mathbf{1}$, which is why deviations from the mean sum to zero.
+
+### Gram–Schmidt orthogonalisation
+
+Given independent $\mathbf{v}_1,\dots,\mathbf{v}_k$, an orthogonal set spanning the same space is
+$$
+\mathbf{u}_1 = \mathbf{v}_1,\qquad \mathbf{u}_j = \mathbf{v}_j - \sum_{i<j}\operatorname{proj}_{\mathbf{u}_i}\mathbf{v}_j ,
+$$ {#eq-gramschmidt}
+
+and dividing each $\mathbf{u}_j$ by its norm makes the set orthonormal.
+
+::: {#exm-vec-6}
+Orthonormalise $\mathbf{v}_1 = (1,1,0)$, $\mathbf{v}_2 = (1,0,1)$.
+
+**Solution**
+
+$\mathbf{u}_1 = (1,1,0)$. $\operatorname{proj}_{\mathbf{u}_1}\mathbf{v}_2 = \tfrac12(1,1,0)$, so $\mathbf{u}_2 = (1,0,1)-(\tfrac12,\tfrac12,0) = (\tfrac12,-\tfrac12,1)$. Check: $\mathbf{u}_1\cdot\mathbf{u}_2 = 0$. Normalising: $\mathbf{e}_1 = \tfrac{1}{\sqrt2}(1,1,0)$, $\mathbf{e}_2 = \tfrac{1}{\sqrt6}(1,-1,2)$.
+:::
+
+::: {#exm-vec-7}
+Show that the contrasts $(1,-1,0,0)$, $(1,1,-2,0)$, $(1,1,1,-3)$ among four treatment means are mutually orthogonal.
+
+**Solution**
+
+The pairwise dot products are $1-1+0+0=0$, $1-1+0+0 = 0$ and $1+1-2+0 = 0$. Each also sums to zero, so each is a contrast. These are the Helmert contrasts used to split treatment sum of squares into single-degree-of-freedom components.
+:::
+
+## Chapter Summary
+
+### Important formulae {.unnumbered}
+
+Inner product, norm and angle:
+$$\mathbf{u}\cdot\mathbf{v} = \sum u_iv_i,\quad \|\mathbf{u}\| = \sqrt{\mathbf{u}\cdot\mathbf{u}},\quad \cos\theta = \frac{\mathbf{u}\cdot\mathbf{v}}{\|\mathbf{u}\|\|\mathbf{v}\|}$$
+
+Subspace test:
+$$a\mathbf{u}+b\mathbf{v}\in W\ \ \forall\,\mathbf{u},\mathbf{v}\in W,\ a,b\in\mathbb{R}$$
+
+Linear independence:
+$$\textstyle\sum c_i\mathbf{v}_i = \mathbf{0}\Rightarrow\text{all } c_i = 0$$
+
+Projection:
+$$\operatorname{proj}_{\mathbf{u}}\mathbf{v} = \frac{\mathbf{u}\cdot\mathbf{v}}{\mathbf{u}\cdot\mathbf{u}}\mathbf{u}$$
+
+Pythagoras for orthogonal vectors:
+$$\|\mathbf{u}+\mathbf{v}\|^2 = \|\mathbf{u}\|^2+\|\mathbf{v}\|^2$$
+
+### Quick revision {.unnumbered}
+
+* A set without $\mathbf{0}$ → cannot be a subspace.
+* Any set containing $\mathbf{0}$ → linearly dependent.
+* More than $n$ vectors in $\mathbb{R}^n$ → dependent.
+* $n$ vectors in $\mathbb{R}^n$ → independent iff determinant $\ne0$.
+* Non-zero orthogonal vectors → independent.
+* $\dim P_n = n+1$; $\dim M_{m\times n} = mn$; symmetric $n\times n$ → $n(n+1)/2$.
+* Cauchy–Schwarz → $|r|\le 1$.
+
+## Practice MCQs
+
+Attempt each question before opening its **Solution**. Questions 1 to 21 cover the core results of this chapter; the rest are additional practice in the style of standard textbook exercises and earlier entrance papers.
+
+**1.** The dot product of $(2,-1,3)$ and $(1,4,2)$ is
+
+a. $12$
+b. $4$
+c. $0$
+d. $-4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$2(1)+(-1)(4)+3(2) = 2-4+6 = 4$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**2.** The norm of the vector $(3,4,12)$ is
+
+a. $19$
+b. $12$
+c. $13$
+d. $\sqrt{19}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sqrt{9+16+144} = \sqrt{169} = 13$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**3.** The vectors $(2,k,1)$ and $(3,1,-4)$ are orthogonal when $k$ equals
+
+a. $2$
+b. $-2$
+c. $10$
+d. $-10$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$6+k-4 = 0\Rightarrow k = -2$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**4.** Which of the following is **not** a subspace of $\mathbb{R}^2$?
+
+a. $\{(x,y): y = 3x\}$
+b. $\{(0,0)\}$
+c. $\mathbb{R}^2$ itself
+d. $\{(x,y): x+y = 1\}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(0,0)$ does not satisfy $x+y=1$, so the set cannot be a subspace.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**5.** The dimension of the vector space of all $3\times3$ real matrices is
+
+a. $9$
+b. $3$
+c. $6$
+d. $27$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$mn = 3\times3 = 9$ (@tbl-dimensions).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**6.** The dimension of the space of real polynomials of degree at most 4 is
+
+a. $4$
+b. $5$
+c. $3$
+d. infinite
+
+:::: {.callout-note collapse="true" title="Solution"}
+Basis $1,x,x^2,x^3,x^4$: five elements.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**7.** The dimension of the space of $3\times3$ real symmetric matrices is
+
+a. $3$
+b. $9$
+c. $6$
+d. $5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$n(n+1)/2 = 3\cdot4/2 = 6$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**8.** The vectors $(1,2,3)$, $(2,3,4)$, $(3,4,5)$ are
+
+a. linearly independent
+b. orthogonal
+c. a basis of $\mathbb{R}^3$
+d. linearly dependent
+
+:::: {.callout-note collapse="true" title="Solution"}
+Their determinant is 0 (@exm-vec-3); $\mathbf{v}_1-2\mathbf{v}_2+\mathbf{v}_3 = \mathbf{0}$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**9.** The maximum number of linearly independent vectors in $\mathbb{R}^4$ is
+
+a. $4$
+b. $3$
+c. $5$
+d. unlimited
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\dim\mathbb{R}^4 = 4$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**10.** Any set of vectors that contains the zero vector is
+
+a. linearly independent
+b. linearly dependent
+c. orthonormal
+d. a basis
+
+:::: {.callout-note collapse="true" title="Solution"}
+$1\cdot\mathbf{0} = \mathbf{0}$ is a non-trivial combination giving zero.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**11.** The vectors $(1,k,0)$, $(0,1,k)$, $(k,0,1)$ are linearly dependent for
+
+a. $k=1$
+b. $k=0$
+c. $k=-1$
+d. no real $k$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Determinant $= 1+k^3 = 0 \Rightarrow k = -1$ (@exm-vec-4).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**12.** The cosine of the angle between $(1,2,2)$ and $(2,-1,2)$ is
+
+a. $4/9$
+b. $1/3$
+c. $2/3$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$4/(3\times3) = 4/9$ by @eq-dot.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**13.** The Cauchy–Schwarz inequality states that
+
+a. $\|\mathbf{u}+\mathbf{v}\|\ge\|\mathbf{u}\|+\|\mathbf{v}\|$
+b. $|\mathbf{u}\cdot\mathbf{v}|\ge\|\mathbf{u}\|\,\|\mathbf{v}\|$
+c. $\mathbf{u}\cdot\mathbf{v} = \|\mathbf{u}\|\,\|\mathbf{v}\|$
+d. $|\mathbf{u}\cdot\mathbf{v}|\le\|\mathbf{u}\|\,\|\mathbf{v}\|$
+
+:::: {.callout-note collapse="true" title="Solution"}
+This is the inequality that makes $|\cos\theta|\le1$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**14.** Which of the following sets is orthonormal in $\mathbb{R}^2$?
+
+a. $\{(1,1),(1,-1)\}$
+b. $\left\{\left(\tfrac{1}{\sqrt2},\tfrac{1}{\sqrt2}\right),\left(\tfrac{1}{\sqrt2},-\tfrac{1}{\sqrt2}\right)\right\}$
+c. $\{(1,0),(1,1)\}$
+d. $\{(1,2),(2,1)\}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The vectors are orthogonal ($\tfrac12-\tfrac12 = 0$) and each has norm 1. Option (a) is orthogonal but not normalised.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**15.** The dimension of the subspace $\{(x,y,z): x+y+z = 0\}$ of $\mathbb{R}^3$ is
+
+a. $1$
+b. $3$
+c. $0$
+d. $2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+One equation in $\mathbb{R}^3$: $3-1 = 2$. A basis is $(1,-1,0)$, $(1,0,-1)$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**16.** Any set of four vectors in $\mathbb{R}^3$ is
+
+a. linearly dependent
+b. linearly independent
+c. a basis of $\mathbb{R}^3$
+d. orthogonal
+
+:::: {.callout-note collapse="true" title="Solution"}
+More than $n = 3$ vectors in $\mathbb{R}^3$ are always dependent.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**17.** A basis of a vector space is a set of vectors that is
+
+a. orthogonal and spanning
+b. linearly dependent and spanning
+c. linearly independent and spanning
+d. any spanning set
+
+:::: {.callout-note collapse="true" title="Solution"}
+Definition of a basis; orthogonality is not required.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**18.** Applying Gram–Schmidt to $\mathbf{v}_1 = (1,1,0)$, $\mathbf{v}_2 = (1,0,1)$, the second (un-normalised) vector obtained is
+
+a. $(1,0,1)$
+b. $(\tfrac12,-\tfrac12,1)$
+c. $(0,-1,1)$
+d. $(1,-1,2)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathbf{v}_2 - \tfrac{1}{2}\mathbf{v}_1 = (\tfrac12,-\tfrac12,1)$ (@exm-vec-6).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**19.** If $\mathbf{u}$ and $\mathbf{v}$ are orthogonal with $\|\mathbf{u}\| = 3$ and $\|\mathbf{v}\| = 4$, then $\|\mathbf{u}+\mathbf{v}\|$ is
+
+a. $7$
+b. $1$
+c. $5$
+d. $12$
+
+:::: {.callout-note collapse="true" title="Solution"}
+By @eq-pythag, $\|\mathbf{u}+\mathbf{v}\|^2 = 9+16 = 25$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**20.** The span of $(1,2)$ and $(2,4)$ in $\mathbb{R}^2$ is
+
+a. $\mathbb{R}^2$
+b. a line through the origin
+c. only the zero vector
+d. a line not through the origin
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(2,4) = 2(1,2)$, so the span is the line $y = 2x$ through the origin.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**21.** Among three treatment means, which contrast is orthogonal to $(1,-1,0)$?
+
+a. $(1,0,-1)$
+b. $(0,1,-1)$
+c. $(2,-1,-1)$
+d. $(1,1,-2)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(1)(1)+(-1)(1)+0(-2) = 0$. The others give dot products $1$, $-1$ and $3$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**22.** Which of the following sets is a basis of $\mathbb{R}^2$?
+
+a. $\{(1,2),(2,4)\}$
+b. $\{(1,0),(0,0)\}$
+c. $\{(1,2),(2,1)\}$
+d. $\{(1,1)\}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\begin{vmatrix}1&2\\2&1\end{vmatrix} = -3\neq0$, so the two vectors are independent and span $\mathbb{R}^2$. (a) is dependent, (b) contains $\mathbf{0}$, (d) has too few vectors.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**23.** The dimension of the solution space of $x+y+z = 0$, $x-y = 0$ in $\mathbb{R}^3$ is
+
+a. $2$
+b. $1$
+c. $3$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Two independent equations in three unknowns: $3-2 = 1$. The solutions are multiples of $(1,1,-2)$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**24.** The dimension of the space of $2\times2$ real matrices with trace zero is
+
+a. $4$
+b. $2$
+c. $1$
+d. $3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+One linear condition $a_{11}+a_{22} = 0$ on a 4-dimensional space: $4-1 = 3$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**25.** The coordinates of $(5,7)$ with respect to the basis $\{(1,1),(1,-1)\}$ are
+
+a. $(6,-1)$
+b. $(5,7)$
+c. $(-1,6)$
+d. $(12,-2)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$a+b = 5$ and $a-b = 7$ give $a = 6$, $b = -1$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**26.** The angle between $(1,2,3)$ and $(3,0,-1)$ is
+
+a. $0^\circ$
+b. $45^\circ$
+c. $90^\circ$
+d. $60^\circ$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Their dot product is $3+0-3 = 0$, so they are orthogonal.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**27.** The orthogonal projection of $(2,3)$ on $(1,0)$ is
+
+a. $(0,3)$
+b. $(2,0)$
+c. $(2,3)$
+d. $(1,0)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\dfrac{(2,3)\cdot(1,0)}{1}(1,0) = (2,0)$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**28.** A unit vector in $\mathbb{R}^2$ orthogonal to $(1,1)$ is
+
+a. $(1,-1)$
+b. $\left(\tfrac{1}{\sqrt2},\tfrac{1}{\sqrt2}\right)$
+c. $(0,1)$
+d. $\left(\tfrac{1}{\sqrt2},-\tfrac{1}{\sqrt2}\right)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+It must satisfy $x+y = 0$ and $x^2+y^2 = 1$. Option (a) is orthogonal but not of unit length.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**29.** $(1,2,k)$ is a linear combination of $(1,0,1)$ and $(0,1,1)$ when $k$ equals
+
+a. $3$
+b. $1$
+c. $2$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$a(1,0,1)+b(0,1,1) = (a,b,a+b)$; with $a = 1$, $b = 2$ the third component is $3$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**30.** The intersection of two subspaces of a vector space is
+
+a. never a subspace
+b. a subspace only if one contains the other
+c. always a subspace
+d. a subspace only in $\mathbb{R}^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+If $\mathbf{u},\mathbf{v}$ lie in both subspaces, so does $a\mathbf{u}+b\mathbf{v}$. (It is the *union* that is a subspace only when one contains the other.)
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**31.** If $U$ and $W$ are subspaces of $\mathbb{R}^5$ with $\dim U = 3$ and $\dim W = 4$, the least possible value of $\dim(U\cap W)$ is
+
+a. $1$
+b. $3$
+c. $0$
+d. $2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\dim(U+W) = 3+4-\dim(U\cap W)\le5$, so $\dim(U\cap W)\ge2$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**32.** The rank of the set $\{(1,1,0),(0,1,1),(1,2,1)\}$ is
+
+a. $1$
+b. $2$
+c. $3$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The third vector is the sum of the first two, and the first two are independent.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**33.** The norm of $\left(\tfrac12,\tfrac12,\tfrac12,\tfrac12\right)$ in $\mathbb{R}^4$ is
+
+a. $2$
+b. $\tfrac12$
+c. $1$
+d. $\sqrt2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sqrt{4\times\tfrac14} = 1$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**34.** Which of the following is a subspace of $P_2$, the polynomials of degree at most 2?
+
+a. $\{p: p(0) = 0\}$
+b. $\{p: p(0) = 1\}$
+c. $\{p: \deg p = 2\}$
+d. $\{p: p \text{ has positive coefficients}\}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$p(0) = q(0) = 0$ implies $(ap+bq)(0) = 0$. The others either miss the zero polynomial or fail closure.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**35.** The standard basis vectors $\mathbf{e}_1,\dots,\mathbf{e}_n$ of $\mathbb{R}^n$ are
+
+a. orthogonal but not normalised
+b. linearly dependent
+c. normalised but not orthogonal
+d. orthonormal
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\mathbf{e}_i\cdot\mathbf{e}_j = 0$ for $i\neq j$ and each has norm 1.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**36.** If $\|\mathbf{u}\| = 2$, $\|\mathbf{v}\| = 3$ and $\mathbf{u}\cdot\mathbf{v} = 3$, then $\|\mathbf{u}-\mathbf{v}\|$ is
+
+a. $1$
+b. $\sqrt{7}$
+c. $\sqrt{19}$
+d. $5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\|\mathbf{u}-\mathbf{v}\|^2 = 4+9-2(3) = 7$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**37.** The distance between $(1,2,3)$ and $(4,6,3)$ is
+
+a. $5$
+b. $7$
+c. $25$
+d. $\sqrt{7}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sqrt{9+16+0} = 5$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**38.** The dimension of the space of $3\times3$ skew-symmetric matrices is
+
+a. $6$
+b. $9$
+c. $3$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$n(n-1)/2 = 3$; the free entries are $a_{12}, a_{13}, a_{23}$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+## Answer key
+
+::: {.answer-key}
+`1.` (b) `2.` (c) `3.` (b) `4.` (d) `5.` (a) `6.` (b) `7.` (c) `8.` (d) `9.` (a) `10.` (b) `11.` (c) `12.` (a) `13.` (d) `14.` (b) `15.` (d) `16.` (a) `17.` (c) `18.` (b) `19.` (c) `20.` (b) `21.` (d) `22.` (c) `23.` (b) `24.` (d) `25.` (a) `26.` (c) `27.` (b) `28.` (d) `29.` (a) `30.` (c) `31.` (d) `32.` (b) `33.` (c) `34.` (a) `35.` (d) `36.` (b) `37.` (a) `38.` (c)
+:::

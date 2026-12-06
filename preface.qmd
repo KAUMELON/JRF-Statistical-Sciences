@@ -1,0 +1,42 @@
+# Preface {.unnumbered}
+
+The mathematics section of the JRF paper in Statistical Sciences is mostly set at the Plus Two (Class XI–XII) level, with a few topics such as vector spaces, convergence tests, Jacobians, Gamma and Beta functions and finite differences taken from first-year undergraduate mathematics. This book treats every topic at that level: each idea is stated precisely, explained in plain words and worked through in examples before it appears in a question.
+
+## How each chapter is organised {.unnumbered}
+
+1. **Theory** for each syllabus topic, with key results in numbered equations.
+2. **Worked examples**, numbered by chapter, placed right after the theory they use.
+3. **JRF Tip** boxes pointing out shortcuts and common traps, and **Note** boxes linking the mathematics to agricultural statistics.
+4. **Chapter summary** with the important formulae and a quick revision list for the last day before the exam.
+5. **Practice MCQs** in the exam format. Each question has a collapsible **Solution**; click it to see the working and the correct answer.
+6. **Answer key** at the end of the practice set for a quick self-check after a timed attempt.
+
+The last chapter of the Mathematics part is a mixed **mock test** covering the whole unit.
+
+## Syllabus: Mathematics {.unnumbered}
+
+: Syllabus topics and where they are covered {#tbl-syllabus}
+
+| Syllabus topic | Chapter |
+|:---|:---:|
+| Real and complex numbers; polynomials and roots; de Moivre's theorem and its applications | 1 |
+| Elements of set theory; De Morgan's laws | 2 |
+| Vector space, linear independence, orthogonality | 3 |
+| Matrices: addition and multiplication, rank, determinants, inverse, solution of linear equations, characteristic roots and vectors | 4 |
+| Convergence of infinite sequences and series; tests for convergence; absolute convergence | 5 |
+| Co-ordinate geometry in two dimensions: line, circle, parabola, ellipse, hyperbola | 6 |
+| Differential calculus: limits, differentiation, Taylor's and Maclaurin's theorems, mean-value theorem, maxima and minima, indeterminate forms, curvature, asymptotes, tracing of curves | 7 |
+| Functions of two or more variables, partial differentiation, homogeneous functions and Euler's theorem, composite functions, total derivatives, implicit functions, change of variables, Jacobians | 8 |
+| Integral calculus: simple methods, standard forms, definite integrals, double integrals, change of order, Gamma and Beta functions, area by double integrals | 9 |
+| Ordinary differential equations: first order, exact and Bernoulli equations, integrating factors, first order higher degree, Clairaut's equation, complementary functions and particular integrals | 10 |
+| Calculus of finite differences, interpolation, numerical differentiation and integration, difference equations, Newton–Raphson method | 11 |
+
+## A word on preparation {.unnumbered}
+
+Mathematics questions reward speed. Learn the formulae in each chapter summary until you can write them without looking, and practise the MCQs with a timer before opening the solutions. When an option can be checked by substituting a simple value ($x = 0$, $x = 1$, $n = 1$), do that first; it often settles the question in seconds.
+
+The MCQs are written in the style of standard textbook exercises and earlier entrance papers. Every answer has been checked by independent computation. If you find a discrepancy, please report it to `pratheesh.pg@kau.in`.
+
+*Dr. Pratheesh P. Gopinath*\
+Department of Agricultural Statistics\
+College of Agriculture, Vellayani, Kerala Agricultural University

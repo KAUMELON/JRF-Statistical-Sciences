@@ -1,0 +1,993 @@
+# Ordinary Differential Equations {#sec-ode}
+
+Growth of a crop, decay of a pesticide residue, spread of a pest and the logistic growth curve fitted to population data are all described by differential equations. In statistics, the Pearson system of distributions is defined by a first-order differential equation, and moment generating functions often satisfy simple ODEs. This chapter covers first-order equations (separable, homogeneous, linear, Bernoulli, exact), integrating factors, equations of first order and higher degree including Clairaut's equation, and linear equations with constant coefficients.
+
+## Basic ideas
+
+An **ordinary differential equation** (ODE) relates a function $y(x)$ to its derivatives. Its **order** is the order of the highest derivative present; its **degree** is the power of that highest derivative once the equation has been made free of radicals and fractions in the derivatives.
+
+::: {#exm-ode-1}
+Find the order and degree of (i) $\left(\dfrac{d^2y}{dx^2}\right)^3+\left(\dfrac{dy}{dx}\right)^4+y = 0$; (ii) $\dfrac{d^2y}{dx^2} = \sqrt{1+\left(\dfrac{dy}{dx}\right)^2}$.
+
+**Solution**
+
+\(i) Order 2, degree 3. (ii) Squaring removes the radical: $(y'')^2 = 1+(y')^2$, so order 2, degree 2.
+:::
+
+A **general solution** of an $n$th-order ODE contains $n$ arbitrary constants; a **particular solution** fixes them from given conditions; a **singular solution** satisfies the equation but cannot be obtained from the general solution by choosing constants.
+
+[**Formation**]{.underline}. A family of curves with $n$ arbitrary constants gives an ODE of order $n$ by differentiating $n$ times and eliminating the constants. For example, $y = Ae^x+Be^{-x}$ gives $y'' = Ae^x+Be^{-x} = y$, i.e. $y''-y = 0$.
+
+## Equations of first order and first degree
+
+### Variables separable
+
+If $\dfrac{dy}{dx} = f(x)g(y)$, then $\displaystyle\int\frac{dy}{g(y)} = \int f(x)\,dx+C$.
+
+::: {#exm-ode-2}
+Solve $\dfrac{dy}{dx} = xy$. Also solve $\dfrac{dN}{dt} = rN$, $N(0) = N_0$.
+
+**Solution**
+
+$\int dy/y = \int x\,dx$ gives $\log y = x^2/2+c$, i.e. $y = Ce^{x^2/2}$. Similarly $N = N_0e^{rt}$: exponential growth ($r>0$) or decay ($r<0$).
+:::
+
+### Homogeneous equations
+
+If $\dfrac{dy}{dx} = f\left(\dfrac yx\right)$ (equivalently $M\,dx+N\,dy = 0$ with $M$, $N$ homogeneous of the same degree), put $y = vx$, so $\dfrac{dy}{dx} = v+x\dfrac{dv}{dx}$; the variables then separate.
+
+::: {#exm-ode-3}
+Solve $\dfrac{dy}{dx} = \dfrac{x+y}{x}$.
+
+**Solution**
+
+With $y = vx$: $v+xv' = 1+v$, so $dv = dx/x$, $v = \log x+C$ and $y = x\log x+Cx$.
+:::
+
+### Linear equations
+
+The equation
+$$
+\frac{dy}{dx}+P(x)\,y = Q(x)
+$$ {#eq-linearode}
+
+has **integrating factor** $\text{IF} = e^{\int P\,dx}$, and the solution
+$$
+y\cdot\text{IF} = \int Q\cdot\text{IF}\,dx+C .
+$$ {#eq-linearsol}
+
+::: {#exm-ode-4}
+Solve $\dfrac{dy}{dx}+\dfrac yx = x^2$.
+
+**Solution**
+
+$P = 1/x$, $\text{IF} = e^{\log x} = x$. Then $xy = \int x^3dx = \dfrac{x^4}{4}+C$, so $y = \dfrac{x^3}{4}+\dfrac Cx$.
+:::
+
+### Bernoulli's equation
+
+$$
+\frac{dy}{dx}+P(x)\,y = Q(x)\,y^n\qquad(n\neq0,1).
+$$ {#eq-bernoulli}
+
+Divide by $y^n$ and put $z = y^{1-n}$, so $\dfrac{dz}{dx} = (1-n)y^{-n}\dfrac{dy}{dx}$. The equation becomes linear in $z$:
+$\dfrac{dz}{dx}+(1-n)Pz = (1-n)Q$.
+
+::: {#exm-ode-5}
+Solve $\dfrac{dy}{dx}+\dfrac yx = y^2$.
+
+**Solution**
+
+Here $n = 2$; put $z = y^{-1}$. Dividing by $y^2$: $y^{-2}y'+\dfrac{y^{-1}}{x} = 1$, i.e. $-z'+\dfrac zx = 1$, or $z'-\dfrac zx = -1$. $\text{IF} = 1/x$: $\dfrac zx = -\int\dfrac{dx}{x} = -\log x+C$. Hence $\dfrac{1}{xy} = C-\log x$.
+:::
+
+::: {.callout-important title="Note: link to statistics"}
+The **logistic growth equation** $\dfrac{dN}{dt} = rN\left(1-\dfrac NK\right) = rN-\dfrac rKN^2$ is a Bernoulli equation with $n = 2$. Solving it with $z = 1/N$ gives the logistic curve $N(t) = \dfrac{K}{1+Ae^{-rt}}$, widely fitted to crop growth and population data.
+:::
+
+### Exact equations
+
+The equation $M(x,y)\,dx+N(x,y)\,dy = 0$ is **exact** if it is the total differential $du = 0$ of some function $u(x,y)$. The test is
+$$
+\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x} .
+$$ {#eq-exact}
+
+**Solution**: $\displaystyle\int M\,dx\ (y\text{ constant}) + \int(\text{terms of } N \text{ not containing } x)\,dy = C$.
+
+::: {#exm-ode-6}
+Solve $(2xy+3)\,dx+(x^2+4y)\,dy = 0$.
+
+**Solution**
+
+$M_y = 2x = N_x$: exact. $\int M\,dx = x^2y+3x$; the term of $N$ free of $x$ is $4y$, giving $2y^2$. Solution: $x^2y+3x+2y^2 = C$.
+:::
+
+### Equations reducible to exact form: integrating factors
+
+If $M\,dx+N\,dy = 0$ is not exact, an **integrating factor** (IF) is a function that makes it exact after multiplication.
+
+: Rules for finding an integrating factor {#tbl-IF}
+
+| Condition | Integrating factor |
+|:---|:---|
+| $\dfrac{M_y-N_x}{N} = f(x)$, a function of $x$ alone | $e^{\int f(x)\,dx}$ |
+| $\dfrac{N_x-M_y}{M} = g(y)$, a function of $y$ alone | $e^{\int g(y)\,dy}$ |
+| $M$, $N$ homogeneous and $Mx+Ny\neq0$ | $\dfrac{1}{Mx+Ny}$ |
+| equation of the form $yf(xy)\,dx+xg(xy)\,dy = 0$, $Mx-Ny\neq0$ | $\dfrac{1}{Mx-Ny}$ |
+
+Some IFs are found by inspection from known exact differentials:
+$\dfrac{x\,dy-y\,dx}{x^2} = d\left(\dfrac yx\right)$, $\ \dfrac{y\,dx-x\,dy}{y^2} = d\left(\dfrac xy\right)$, $\ x\,dy+y\,dx = d(xy)$, $\ \dfrac{x\,dy-y\,dx}{x^2+y^2} = d\left(\tan^{-1}\dfrac yx\right)$.
+
+::: {#exm-ode-7}
+Solve $(x^2+y^2+x)\,dx+xy\,dy = 0$.
+
+**Solution**
+
+$M_y = 2y$, $N_x = y$; $\dfrac{M_y-N_x}{N} = \dfrac{y}{xy} = \dfrac1x$. IF $= e^{\log x} = x$. The equation becomes $(x^3+xy^2+x^2)\,dx+x^2y\,dy = 0$, now exact. Solution: $\dfrac{x^4}{4}+\dfrac{x^2y^2}{2}+\dfrac{x^3}{3} = C$.
+:::
+
+## Equations of first order and higher degree
+
+Write $p = dy/dx$. An equation of degree higher than one in $p$ is handled in one of three ways.
+
+1. **Solvable for $p$**: factorise into $(p-f_1)(p-f_2)\cdots = 0$, solve each factor and combine the solutions.
+2. **Solvable for $y$**: $y = f(x,p)$; differentiate with respect to $x$ to get an equation in $x$ and $p$.
+3. **Solvable for $x$**: $x = f(y,p)$; differentiate with respect to $y$ using $dx/dy = 1/p$.
+
+::: {#exm-ode-8}
+Solve $p^2-5p+6 = 0$.
+
+**Solution**
+
+$(p-2)(p-3) = 0$ gives $y = 2x+c$ or $y = 3x+c$. The general solution is $(y-2x-c)(y-3x-c) = 0$.
+:::
+
+### Clairaut's equation
+
+$$
+y = px+f(p) .
+$$ {#eq-clairaut}
+
+Differentiating: $p = p+x\dfrac{dp}{dx}+f'(p)\dfrac{dp}{dx}$, i.e. $\dfrac{dp}{dx}\left[x+f'(p)\right] = 0$.
+
+* $\dfrac{dp}{dx} = 0\Rightarrow p = c$: the **general solution** is $y = cx+f(c)$, obtained simply by replacing $p$ by $c$. It is a family of straight lines.
+* $x+f'(p) = 0$: eliminating $p$ between this and @eq-clairaut gives the **singular solution**, the envelope of those lines.
+
+::: {#exm-ode-9}
+Solve $y = px+p^2$ and find its singular solution.
+
+**Solution**
+
+General solution: $y = cx+c^2$. For the singular solution, $x+2p = 0\Rightarrow p = -x/2$, so $y = -\dfrac{x^2}{2}+\dfrac{x^2}{4} = -\dfrac{x^2}{4}$, i.e. $x^2+4y = 0$, a parabola touching every line of the family.
+:::
+
+## Linear equations with constant coefficients
+
+Write $D = d/dx$. The equation
+$$
+f(D)\,y = (a_0D^n+a_1D^{n-1}+\cdots+a_n)\,y = X(x)
+$$ {#eq-linconst}
+
+has general solution $y = \text{CF}+\text{PI}$, where the **complementary function** (CF) solves $f(D)y = 0$ and the **particular integral** (PI) is any one solution of the full equation.
+
+### Complementary function
+
+Solve the **auxiliary equation** $f(m) = 0$.
+
+: Complementary function from the roots of the auxiliary equation {#tbl-CF}
+
+| Roots | Contribution to CF |
+|:---|:---|
+| real, distinct $m_1, m_2$ | $c_1e^{m_1x}+c_2e^{m_2x}$ |
+| real, repeated $m, m$ | $(c_1+c_2x)e^{mx}$ |
+| complex $\alpha\pm i\beta$ | $e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$ |
+| repeated complex pair | $e^{\alpha x}\left[(c_1+c_2x)\cos\beta x+(c_3+c_4x)\sin\beta x\right]$ |
+
+::: {#exm-ode-10}
+Find the CF of (i) $y''-5y'+6y = 0$; (ii) $y''+4y = 0$; (iii) $y''-4y'+4y = 0$; (iv) $y''-2y'+5y = 0$.
+
+**Solution**
+
+\(i) $m = 2,3$: $c_1e^{2x}+c_2e^{3x}$. (ii) $m = \pm2i$: $c_1\cos2x+c_2\sin2x$. (iii) $m = 2,2$: $(c_1+c_2x)e^{2x}$. (iv) $m = 1\pm2i$: $e^x(c_1\cos2x+c_2\sin2x)$.
+:::
+
+### Particular integral
+
+$$
+\text{PI} = \frac{1}{f(D)}X .
+$$
+
+: Short methods for the particular integral {#tbl-PI}
+
+| $X$ | Rule |
+|:---|:---|
+| $e^{ax}$ | $\dfrac{e^{ax}}{f(a)}$ if $f(a)\ne0$; if $f(a) = 0$, $\dfrac{xe^{ax}}{f'(a)}$ (and so on) |
+| $\sin ax$ or $\cos ax$ | replace $D^2$ by $-a^2$ in $f(D)$, provided the result is non-zero |
+| $x^m$ | expand $[f(D)]^{-1}$ in ascending powers of $D$ up to $D^m$ |
+| $e^{ax}V(x)$ | $e^{ax}\dfrac{1}{f(D+a)}V$ |
+
+::: {#exm-ode-11}
+Find the PI of (i) $(D^2-5D+6)y = e^{4x}$; (ii) $(D^2+4)y = \sin x$; (iii) $(D^2-5D+6)y = e^{2x}$; (iv) $(D-1)y = x$.
+
+**Solution**
+
+\(i) $\dfrac{e^{4x}}{16-20+6} = \dfrac{e^{4x}}{2}$.\
+\(ii) $\dfrac{\sin x}{-1+4} = \dfrac{\sin x}{3}$.\
+\(iii) $f(2) = 0$; $f'(D) = 2D-5$, $f'(2) = -1$: PI $= -xe^{2x}$.\
+\(iv) $\dfrac{1}{D-1}x = -(1-D)^{-1}x = -(1+D+D^2+\cdots)x = -(x+1)$.
+:::
+
+::: {.callout-tip title="JRF Tip"}
+Always check the PI by substituting a simple value. For (iii) above, $y = -xe^{2x}$ gives $y' = -(1+2x)e^{2x}$, $y'' = -(4+4x)e^{2x}$ and $y''-5y'+6y = (-4-4x+5+10x-6x)e^{2x} = e^{2x}$. ✓
+:::
+
+## Chapter Summary
+
+### Important formulae {.unnumbered}
+
+Linear equation $y'+Py = Q$:
+$$\text{IF} = e^{\int P\,dx},\qquad y\cdot\text{IF} = \int Q\cdot\text{IF}\,dx+C$$
+
+Bernoulli $y'+Py = Qy^n$:
+$$z = y^{1-n}\ \text{makes it linear}$$
+
+Exactness:
+$$M_y = N_x$$
+
+Clairaut $y = px+f(p)$:
+$$\text{general } y = cx+f(c);\quad \text{singular: eliminate } p \text{ from } x+f'(p) = 0$$
+
+Particular integrals:
+$$\frac{1}{f(D)}e^{ax} = \frac{e^{ax}}{f(a)},\qquad \frac{1}{f(D^2)}\sin ax = \frac{\sin ax}{f(-a^2)}$$
+
+### Quick revision {.unnumbered}
+
+* Number of arbitrary constants → order of the ODE.
+* $dy/dx = f(y/x)$ → put $y = vx$.
+* Linear in $y$ → integrating factor $e^{\int P}$.
+* $y^n$ on the right → Bernoulli → $z = y^{1-n}$; logistic growth is Bernoulli.
+* $M_y = N_x$ → exact; otherwise look up an IF in @tbl-IF.
+* Clairaut → replace $p$ by $c$ for the general solution.
+* Distinct roots → exponentials; repeated → multiply by $x$; complex → $e^{\alpha x}$(cos, sin).
+* $f(a) = 0$ in the PI → multiply by $x$ and differentiate $f$.
+
+## Practice MCQs
+
+Attempt each question before opening its **Solution**. Questions 1 to 24 cover the core results of this chapter; the rest are additional practice in the style of standard textbook exercises and earlier entrance papers.
+
+**1.** The order and degree of $\left(\dfrac{d^2y}{dx^2}\right)^3+\left(\dfrac{dy}{dx}\right)^4+y = 0$ are
+
+a. 2 and 3
+b. 3 and 2
+c. 2 and 4
+d. 1 and 4
+
+:::: {.callout-note collapse="true" title="Solution"}
+Highest derivative $y''$ (order 2), raised to the power 3 (degree 3).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**2.** The degree of $\dfrac{d^2y}{dx^2} = \sqrt{1+\left(\dfrac{dy}{dx}\right)^2}$ is
+
+a. $1$
+b. $1/2$
+c. $2$
+d. $4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+After squaring, $(y'')^2 = 1+(y')^2$ (@exm-ode-1).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**3.** The differential equation of the family $y = Ae^x+Be^{-x}$ is
+
+a. $y''+y = 0$
+b. $y'-y = 0$
+c. $y''+y' = 0$
+d. $y''-y = 0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$y'' = Ae^x+Be^{-x} = y$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**4.** The general solution of $\dfrac{dy}{dx} = xy$ is
+
+a. $y = Ce^{x^2/2}$
+b. $y = Ce^{x}$
+c. $y = Cx^2$
+d. $y = x^2/2+C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Separate variables (@exm-ode-2).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**5.** The integrating factor of $\dfrac{dy}{dx}+\dfrac yx = x^2$ is
+
+a. $1/x$
+b. $x$
+c. $e^x$
+d. $\log x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$e^{\int dx/x} = x$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**6.** The integrating factor of $\dfrac{dy}{dx}+y\tan x = \sec x$ is
+
+a. $\cos x$
+b. $\tan x$
+c. $\sec x$
+d. $e^{\tan x}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$e^{\int\tan x\,dx} = e^{\log\sec x} = \sec x$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**7.** $M\,dx+N\,dy = 0$ is exact if
+
+a. $\dfrac{\partial M}{\partial x} = \dfrac{\partial N}{\partial y}$
+b. $\dfrac{\partial M}{\partial y} = -\dfrac{\partial N}{\partial x}$
+c. $M = N$
+d. $\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @eq-exact.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**8.** Bernoulli's equation $y'+Py = Qy^n$ becomes linear with the substitution
+
+a. $z = y^{1-n}$
+b. $z = y^n$
+c. $z = y^{n-1}$
+d. $y = vx$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Dividing by $y^n$ leaves $y^{-n}y'$ and $y^{1-n}$, which are linked through $z = y^{1-n}$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**9.** The general solution of Clairaut's equation $y = px+f(p)$ is
+
+a. $y = cx$
+b. $y = f(c)$
+c. $y = cx+f(c)$
+d. $y = px+c$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Replace $p$ by $c$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**10.** The singular solution of $y = px+p^2$ is
+
+a. $y^2 = 4x$
+b. $x^2+4y = 0$
+c. $x^2 = 4y$
+d. $y = 0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Eliminate $p$ from $x+2p = 0$ (@exm-ode-9).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**11.** The complementary function of $y''-5y'+6y = 0$ is
+
+a. $c_1e^{-2x}+c_2e^{-3x}$
+b. $(c_1+c_2x)e^{2x}$
+c. $c_1e^{x}+c_2e^{6x}$
+d. $c_1e^{2x}+c_2e^{3x}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$m^2-5m+6 = 0$, $m = 2,3$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**12.** The general solution of $y''+4y = 0$ is
+
+a. $c_1\cos2x+c_2\sin2x$
+b. $c_1e^{2x}+c_2e^{-2x}$
+c. $c_1\cos4x+c_2\sin4x$
+d. $(c_1+c_2x)e^{2x}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$m = \pm2i$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**13.** The complementary function of $y''-4y'+4y = 0$ is
+
+a. $c_1e^{2x}+c_2e^{-2x}$
+b. $(c_1+c_2x)e^{2x}$
+c. $c_1e^{4x}+c_2$
+d. $(c_1+c_2x)e^{-2x}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(m-2)^2 = 0$: repeated root.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**14.** A particular integral of $(D^2-5D+6)y = e^{4x}$ is
+
+a. $e^{4x}$
+b. $e^{4x}/42$
+c. $e^{4x}/2$
+d. $xe^{4x}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f(4) = 16-20+6 = 2$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**15.** A particular integral of $(D^2+4)y = \sin x$ is
+
+a. $\dfrac{\sin x}{3}$
+b. $\dfrac{\sin x}{5}$
+c. $-\dfrac{\sin x}{3}$
+d. $\dfrac{\cos x}{3}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Replace $D^2$ by $-1$: $1/(-1+4)$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**16.** A particular integral of $(D^2-5D+6)y = e^{2x}$ is
+
+a. $e^{2x}$
+b. $xe^{2x}$
+c. $\frac12xe^{2x}$
+d. $-xe^{2x}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f(2) = 0$, $f'(2) = -1$: $xe^{2x}/(-1)$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**17.** The equation $\dfrac{dy}{dx} = f\left(\dfrac yx\right)$ is solved by the substitution
+
+a. $y = x+v$
+b. $y = vx$
+c. $z = y^{1-n}$
+d. $x = e^t$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The standard method for homogeneous equations.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**18.** The solution of $\dfrac{dy}{dx} = \dfrac{x+y}{x}$ is
+
+a. $y = x\log x+Cx$
+b. $y = \log x+C$
+c. $y = x^2+C$
+d. $y = Cxe^x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @exm-ode-3.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**19.** The solution of $\dfrac{dN}{dt} = rN$ with $N(0) = N_0$ is
+
+a. $N = N_0+rt$
+b. $N = N_0e^{-rt}$
+c. $N = N_0e^{rt}$
+d. $N = N_0/(1+rt)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Exponential growth law.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**20.** The logistic growth equation $\dfrac{dN}{dt} = rN\left(1-\dfrac NK\right)$ is an example of
+
+a. a Clairaut equation
+b. an exact equation
+c. a second-order linear equation
+d. a Bernoulli equation
+
+:::: {.callout-note collapse="true" title="Solution"}
+$N' - rN = -(r/K)N^2$: Bernoulli with $n = 2$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**21.** For $M\,dx+N\,dy = 0$, if $\dfrac{1}{N}\left(\dfrac{\partial M}{\partial y}-\dfrac{\partial N}{\partial x}\right) = f(x)$, an integrating factor is
+
+a. $e^{\int f(x)\,dx}$
+b. $e^{-\int f(x)\,dx}$
+c. $\dfrac{1}{Mx+Ny}$
+d. $f(x)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+First rule of @tbl-IF.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**22.** The solution of $(2xy+3)\,dx+(x^2+4y)\,dy = 0$ is
+
+a. $x^2y+3x+4y^2 = C$
+b. $x^2y+3x+2y^2 = C$
+c. $2xy+3x+2y^2 = C$
+d. $x^2y^2+3x = C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @exm-ode-6.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**23.** The complementary function of $y''-2y'+5y = 0$ is
+
+a. $e^{2x}(c_1\cos x+c_2\sin x)$
+b. $c_1e^{x}+c_2e^{5x}$
+c. $e^{x}(c_1\cos2x+c_2\sin2x)$
+d. $e^{-x}(c_1\cos2x+c_2\sin2x)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$m = \dfrac{2\pm\sqrt{4-20}}{2} = 1\pm2i$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**24.** A particular integral of $(D-1)y = x$ is
+
+a. $x+1$
+b. $-(x+1)$
+c. $-x$
+d. $x-1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @exm-ode-11(iv). Check: $y = -x-1$, $y' = -1$, $y'-y = -1+x+1 = x$. ✓
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**25.** The order of $y'''+2y''+y = \sin x$ is
+
+a. $1$
+b. $2$
+c. $3$
+d. $4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The highest derivative is the third.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**26.** The degree of $\left[1+\left(\dfrac{dy}{dx}\right)^2\right]^{3/2} = \dfrac{d^2y}{dx^2}$ is
+
+a. $1$
+b. $2$
+c. $3$
+d. $3/2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Squaring gives $\left[1+(y')^2\right]^3 = (y'')^2$; the highest derivative appears squared. (This is the curvature equation.)
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**27.** The general solution of $\dfrac{dy}{dx} = e^{x-y}$ is
+
+a. $e^y = e^x+C$
+b. $e^{-y} = e^x+C$
+c. $y = x+C$
+d. $e^{x+y} = C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$e^y\,dy = e^x\,dx$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**28.** The solution of $x\,dy+y\,dx = 0$ is
+
+a. $x+y = C$
+b. $x/y = C$
+c. $x^2+y^2 = C$
+d. $xy = C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The left side is $d(xy)$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**29.** The solution of $\dfrac{dy}{dx} = \dfrac yx$ is
+
+a. $y = x+C$
+b. $y = Cx$
+c. $xy = C$
+d. $y = Ce^x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\frac{dy}{y} = \frac{dx}{x}$ gives $\log y = \log x+\log C$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**30.** The general solution of $\dfrac{dy}{dx}-y = e^x$ is
+
+a. $y = (x+C)e^x$
+b. $y = Ce^x$
+c. $y = xe^{-x}+C$
+d. $y = e^x+C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+IF $= e^{-x}$; $ye^{-x} = \int e^xe^{-x}dx = x+C$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**31.** The integrating factor of $\dfrac{dy}{dx}+2xy = x$ is
+
+a. $e^{2x}$
+b. $e^{x^2}$
+c. $x^2$
+d. $e^{-x^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$e^{\int2x\,dx}$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**32.** The solution of the exact equation $(x+y)\,dx+(x-y)\,dy = 0$ is
+
+a. $x^2+2xy-y^2 = C$
+b. $x^2+y^2 = C$
+c. $x^2-2xy+y^2 = C$
+d. $xy = C$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$M_y = 1 = N_x$. $\int M\,dx = \frac{x^2}{2}+xy$; the $x$-free part of $N$ gives $-\frac{y^2}{2}$. Doubling: $x^2+2xy-y^2 = C$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**33.** The solution of $y''-y = 0$ with $y(0) = 1$, $y'(0) = 1$ is
+
+a. $\cosh x$
+b. $\sinh x$
+c. $e^x$
+d. $e^{-x}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$y = c_1e^x+c_2e^{-x}$; $c_1+c_2 = 1$ and $c_1-c_2 = 1$ give $c_1 = 1$, $c_2 = 0$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**34.** The general solution of $y''+2y'+y = 0$ is
+
+a. $c_1e^{x}+c_2e^{-x}$
+b. $(c_1+c_2x)e^{x}$
+c. $c_1\cos x+c_2\sin x$
+d. $(c_1+c_2x)e^{-x}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(m+1)^2 = 0$: repeated root $-1$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**35.** The general solution of $y''+9y = 0$ is
+
+a. $c_1e^{3x}+c_2e^{-3x}$
+b. $c_1\cos3x+c_2\sin3x$
+c. $c_1\cos9x+c_2\sin9x$
+d. $(c_1+c_2x)e^{3x}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$m = \pm3i$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**36.** A particular integral of $(D^2+1)y = e^{2x}$ is
+
+a. $\frac{e^{2x}}{5}$
+b. $\frac{e^{2x}}{3}$
+c. $e^{2x}$
+d. $\frac{xe^{2x}}{4}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f(2) = 4+1 = 5$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**37.** A particular integral of $(D^2+1)y = \cos2x$ is
+
+a. $\frac{\cos2x}{5}$
+b. $-\frac{\cos2x}{3}$
+c. $\frac{\cos2x}{3}$
+d. $\frac{x\sin2x}{2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Replace $D^2$ by $-4$: $\frac{1}{-4+1}\cos2x$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**38.** A particular integral of $(D^2-4)y = x$ is
+
+a. $\frac x4$
+b. $-4x$
+c. $-\frac x4$
+d. $\frac{x^2}{8}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\frac{1}{-4\left(1-\frac{D^2}{4}\right)}x = -\frac14\left(1+\frac{D^2}{4}+\cdots\right)x = -\frac x4$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**39.** The differential equation of all circles centred at the origin is
+
+a. $x+yy' = 0$
+b. $y'' = 0$
+c. $x-yy' = 0$
+d. $y' = y/x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Differentiate $x^2+y^2 = r^2$: $2x+2yy' = 0$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**40.** The differential equation of all straight lines through the origin is
+
+a. $y' = 0$
+b. $y'' = 1$
+c. $y = xy'$
+d. $xy' + y = 0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+From $y = mx$, $y' = m$; eliminating $m$ gives $y = xy'$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**41.** The singular solution of the Clairaut equation $y = px+\dfrac ap$ is
+
+a. $x^2 = 4ay$
+b. $y = ax$
+c. $xy = a$
+d. $y^2 = 4ax$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$x-\frac{a}{p^2} = 0\Rightarrow p = \sqrt{a/x}$; then $y = \sqrt{ax}+\sqrt{ax} = 2\sqrt{ax}$, so $y^2 = 4ax$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**42.** The solution of Newton's law of cooling $\dfrac{dT}{dt} = -k(T-T_s)$ is
+
+a. $T = T_s+Ce^{kt}$
+b. $T = T_s+Ce^{-kt}$
+c. $T = Ce^{-kt}$
+d. $T = T_s-kt$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Separate: $\frac{dT}{T-T_s} = -k\,dt$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**43.** If $N = N_0e^{-kt}$ describes the decay of a pesticide residue, its half-life is
+
+a. $\dfrac{\ln2}{k}$
+b. $\dfrac{k}{\ln2}$
+c. $\dfrac{1}{2k}$
+d. $k\ln2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$e^{-kt} = \frac12\Rightarrow t = \frac{\ln2}{k}$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+## Answer key
+
+::: {.answer-key}
+`1.` (a) `2.` (c) `3.` (d) `4.` (a) `5.` (b) `6.` (c) `7.` (d) `8.` (a) `9.` (c) `10.` (b) `11.` (d) `12.` (a) `13.` (b) `14.` (c) `15.` (a) `16.` (d) `17.` (b) `18.` (a) `19.` (c) `20.` (d) `21.` (a) `22.` (b) `23.` (c) `24.` (b) `25.` (c) `26.` (b) `27.` (a) `28.` (d) `29.` (b) `30.` (a) `31.` (b) `32.` (a) `33.` (c) `34.` (d) `35.` (b) `36.` (a) `37.` (b) `38.` (c) `39.` (a) `40.` (c) `41.` (d) `42.` (b) `43.` (a)
+:::

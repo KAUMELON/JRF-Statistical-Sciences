@@ -1,0 +1,917 @@
+# Functions of Several Variables {#sec-partial}
+
+A likelihood with two parameters, the residual sum of squares $\sum(y-a-bx)^2$ in regression, and the transformation from $(X,Y)$ to new random variables $(U,V)$ are all functions of several variables. Partial derivatives give the normal equations; the Jacobian gives the density of transformed variables. This chapter covers partial differentiation, homogeneous functions and Euler's theorem, composite and implicit functions, total derivatives, change of variables and Jacobians, with a short section on extrema.
+
+## Partial derivatives
+
+For $z = f(x,y)$, the **partial derivative** with respect to $x$ is the ordinary derivative taken with $y$ held constant:
+$$
+\frac{\partial z}{\partial x} = f_x = \lim_{h\to0}\frac{f(x+h,y)-f(x,y)}{h},
+$$ {#eq-partial}
+
+and similarly for $f_y$. Second-order partials are
+$f_{xx} = \dfrac{\partial^2f}{\partial x^2}$, $f_{yy}$, and the **mixed** partials $f_{xy} = \dfrac{\partial^2f}{\partial y\,\partial x}$, $f_{yx}$. When these are continuous (as for all functions met in practice),
+$$
+f_{xy} = f_{yx}\quad\text{(Schwarz's or Clairaut's theorem).}
+$$ {#eq-mixed}
+
+Monge's notation is common in exam questions: $p = z_x$, $q = z_y$, $r = z_{xx}$, $s = z_{xy}$, $t = z_{yy}$.
+
+::: {#exm-par-1}
+For $z = x^3y^2+\sin(xy)$, find $z_x$, $z_y$ and verify $z_{xy} = z_{yx}$.
+
+**Solution**
+
+$z_x = 3x^2y^2+y\cos(xy)$ and $z_y = 2x^3y+x\cos(xy)$.
+$z_{xy} = \partial_y(z_x) = 6x^2y+\cos(xy)-xy\sin(xy)$, and $z_{yx} = \partial_x(z_y) = 6x^2y+\cos(xy)-xy\sin(xy)$. They agree.
+:::
+
+## Homogeneous functions and Euler's theorem
+
+$f(x,y)$ is **homogeneous of degree $n$** if $f(tx,ty) = t^nf(x,y)$ for all $t>0$; equivalently $f = x^n\phi(y/x)$. Examples: $x^3+3x^2y+y^3$ (degree 3), $\dfrac{x^2+y^2}{x+y}$ (degree 1), $\dfrac{x+y}{\sqrt x+\sqrt y}$ (degree $\tfrac12$), $\dfrac{x}{y}$ (degree 0).
+
+**Euler's theorem.** If $u$ is homogeneous of degree $n$,
+$$
+x\frac{\partial u}{\partial x}+y\frac{\partial u}{\partial y} = nu,
+$$ {#eq-euler1}
+
+$$
+x^2u_{xx}+2xyu_{xy}+y^2u_{yy} = n(n-1)u .
+$$ {#eq-euler2}
+
+[**Extension**]{.underline}. If $u$ itself is not homogeneous but $F(u)$ is homogeneous of degree $n$, then
+$$
+xu_x+yu_y = n\frac{F(u)}{F'(u)} .
+$$ {#eq-euler3}
+
+::: {.callout-important title="Note: link to statistics and economics"}
+A Cobb–Douglas production function $Q = AL^\alpha K^\beta$ is homogeneous of degree $\alpha+\beta$. Euler's theorem says $L\,Q_L+K\,Q_K = (\alpha+\beta)Q$: with constant returns to scale ($\alpha+\beta = 1$), paying each input its marginal product exactly exhausts the output.
+:::
+
+::: {#exm-par-2}
+If $u = \sin^{-1}\left(\dfrac{x^2+y^2}{x+y}\right)$, show that $xu_x+yu_y = \tan u$.
+
+**Solution**
+
+$F(u) = \sin u = \dfrac{x^2+y^2}{x+y}$ is homogeneous of degree 1. By @eq-euler3, $xu_x+yu_y = 1\cdot\dfrac{\sin u}{\cos u} = \tan u$.
+:::
+
+::: {#exm-par-3}
+If $u = \log\dfrac{x^2+y^2}{x+y}$, find $xu_x+yu_y$.
+
+**Solution**
+
+$F(u) = e^u$ is homogeneous of degree 1, so $xu_x+yu_y = e^u/e^u = 1$.
+:::
+
+## Composite functions and total derivatives
+
+[**Chain rule, one parameter**]{.underline}. If $z = f(x,y)$ with $x = x(t)$ and $y = y(t)$, the **total derivative** is
+$$
+\frac{dz}{dt} = \frac{\partial z}{\partial x}\frac{dx}{dt}+\frac{\partial z}{\partial y}\frac{dy}{dt} .
+$$ {#eq-totalderiv}
+
+[**Chain rule, two parameters**]{.underline}. If $x = x(u,v)$ and $y = y(u,v)$, then
+$$
+\frac{\partial z}{\partial u} = \frac{\partial z}{\partial x}\frac{\partial x}{\partial u}+\frac{\partial z}{\partial y}\frac{\partial y}{\partial u},
+$$ {#eq-chain2}
+
+and similarly for $\partial z/\partial v$.
+
+[**Total differential**]{.underline}.
+$$
+dz = \frac{\partial z}{\partial x}dx+\frac{\partial z}{\partial y}dy .
+$$ {#eq-totaldiff}
+
+It approximates the change in $z$ for small changes $dx, dy$, which is the basis of error propagation.
+
+::: {#exm-par-4}
+If $z = xy$ with $x = t^2$, $y = e^t$, find $dz/dt$.
+
+**Solution**
+
+By @eq-totalderiv, $\dfrac{dz}{dt} = y\cdot2t+x\cdot e^t = 2te^t+t^2e^t = (t^2+2t)e^t$. (Directly: $z = t^2e^t$ gives the same.)
+:::
+
+::: {#exm-par-5}
+The sides of a rectangular plot are measured as 10 m and 5 m, with possible errors of 0.1 m and 0.2 m. Find the approximate maximum error in the area.
+
+**Solution**
+
+$A = xy$, $dA = y\,dx+x\,dy = 5(0.1)+10(0.2) = 2.5\ \text{m}^2$.
+:::
+
+### Implicit functions
+
+If $f(x,y) = 0$ defines $y$ as a function of $x$, differentiating $f$ totally gives $f_x+f_y\dfrac{dy}{dx} = 0$, so
+$$
+\frac{dy}{dx} = -\frac{f_x}{f_y}\qquad(f_y\neq0).
+$$ {#eq-implicit}
+
+::: {#exm-par-6}
+Find $dy/dx$ for the folium $x^3+y^3 = 3axy$.
+
+**Solution**
+
+$f = x^3+y^3-3axy$; $f_x = 3x^2-3ay$, $f_y = 3y^2-3ax$. So $\dfrac{dy}{dx} = -\dfrac{x^2-ay}{y^2-ax} = \dfrac{ay-x^2}{y^2-ax}$.
+:::
+
+## Change of variables and Jacobians
+
+If $u = u(x,y)$ and $v = v(x,y)$, the **Jacobian** of $(u,v)$ with respect to $(x,y)$ is
+$$
+J = \frac{\partial(u,v)}{\partial(x,y)} = \begin{vmatrix}u_x & u_y\\ v_x & v_y\end{vmatrix} .
+$$ {#eq-jacobian}
+
+The definition extends to $n$ functions of $n$ variables as an $n\times n$ determinant.
+
+[**Properties**]{.underline}
+
+1. $\dfrac{\partial(u,v)}{\partial(x,y)}\cdot\dfrac{\partial(x,y)}{\partial(u,v)} = 1$, i.e. $JJ' = 1$.
+2. Chain rule: $\dfrac{\partial(u,v)}{\partial(r,s)} = \dfrac{\partial(u,v)}{\partial(x,y)}\cdot\dfrac{\partial(x,y)}{\partial(r,s)}$.
+3. $u$ and $v$ are **functionally dependent** (connected by a relation $F(u,v) = 0$) if and only if $J = 0$.
+
+[**Polar coordinates**]{.underline}. With $x = r\cos\theta$, $y = r\sin\theta$,
+$$
+\frac{\partial(x,y)}{\partial(r,\theta)} = \begin{vmatrix}\cos\theta & -r\sin\theta\\ \sin\theta & r\cos\theta\end{vmatrix} = r,
+$$ {#eq-polarjac}
+
+so that $dx\,dy = r\,dr\,d\theta$. For spherical polar coordinates the Jacobian is $r^2\sin\theta$.
+
+::: {.callout-important title="Note: link to statistics"}
+If $(X,Y)$ has density $f(x,y)$ and $U = u(X,Y)$, $V = v(X,Y)$ is one-to-one, then $g(u,v) = f(x,y)\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right|$. The polar Jacobian $r$ is what makes $\int_{-\infty}^\infty e^{-x^2/2}dx = \sqrt{2\pi}$ work.
+:::
+
+::: {#exm-par-7}
+Find $\dfrac{\partial(u,v)}{\partial(x,y)}$ for $u = x+y$, $v = x-y$, and hence $\dfrac{\partial(x,y)}{\partial(u,v)}$.
+
+**Solution**
+
+$J = \begin{vmatrix}1&1\\1&-1\end{vmatrix} = -2$, so $J' = -\tfrac12$. (Directly: $x = \frac{u+v}{2}$, $y = \frac{u-v}{2}$ gives $J' = \begin{vmatrix}\frac12&\frac12\\\frac12&-\frac12\end{vmatrix} = -\tfrac12$.)
+:::
+
+::: {#exm-par-8}
+Are $u = x+y$ and $v = x^2+2xy+y^2$ functionally dependent?
+
+**Solution**
+
+$J = \begin{vmatrix}1&1\\2x+2y&2x+2y\end{vmatrix} = 0$, so yes; indeed $v = u^2$.
+:::
+
+## Extreme values of functions of two variables
+
+At an interior extremum of $f(x,y)$, $f_x = f_y = 0$. With $r = f_{xx}$, $s = f_{xy}$, $t = f_{yy}$ at that point:
+
+: Second-derivative test in two variables {#tbl-extrema2}
+
+| Condition | Nature of stationary point |
+|:---|:---|
+| $rt-s^2>0$, $r<0$ | maximum |
+| $rt-s^2>0$, $r>0$ | minimum |
+| $rt-s^2<0$ | saddle point (no extremum) |
+| $rt-s^2 = 0$ | doubtful; investigate further |
+
+[**Lagrange's method of multipliers**]{.underline}. To find the extrema of $f(x,y)$ subject to $g(x,y) = 0$, form $L = f+\lambda g$ and solve $L_x = L_y = 0$ together with $g = 0$.
+
+::: {#exm-par-9}
+\(i) Find the extremum of $f = x^2+y^2-4x-6y+13$. (ii) Maximise $xy$ subject to $x+y = 10$.
+
+**Solution**
+
+\(i) $f_x = 2x-4 = 0$, $f_y = 2y-6 = 0$ give $(2,3)$; $r = t = 2$, $s = 0$, $rt-s^2 = 4>0$, $r>0$: minimum $f(2,3) = 4+9-8-18+13 = 0$.\
+\(ii) $L = xy+\lambda(x+y-10)$: $y+\lambda = 0$, $x+\lambda = 0$, so $x = y = 5$ and the maximum is $25$.
+:::
+
+::: {#exm-par-10}
+Derive the normal equations for fitting $y = a+bx$ by least squares.
+
+**Solution**
+
+Minimise $S = \sum(y_i-a-bx_i)^2$. Setting $\partial S/\partial a = -2\sum(y_i-a-bx_i) = 0$ and $\partial S/\partial b = -2\sum x_i(y_i-a-bx_i) = 0$ gives
+$\sum y = na+b\sum x$ and $\sum xy = a\sum x+b\sum x^2$.
+:::
+
+::: {.callout-tip title="JRF Tip"}
+Euler's theorem questions almost always use an *inverse function* of a homogeneous expression ($\sin^{-1}$, $\tan^{-1}$, $\log$). Identify $F(u)$, find its degree $n$, and write $n F(u)/F'(u)$ at once: $\sin^{-1}\to n\tan u$, $\tan^{-1}\to \tfrac n2\sin2u$, $\log\to n$.
+:::
+
+## Chapter Summary
+
+### Important formulae {.unnumbered}
+
+Euler's theorem (degree $n$):
+$$xu_x+yu_y = nu,\qquad x^2u_{xx}+2xyu_{xy}+y^2u_{yy} = n(n-1)u$$
+
+Total derivative:
+$$\frac{dz}{dt} = z_x\frac{dx}{dt}+z_y\frac{dy}{dt}$$
+
+Implicit differentiation:
+$$\frac{dy}{dx} = -\frac{f_x}{f_y}$$
+
+Jacobian:
+$$\frac{\partial(u,v)}{\partial(x,y)} = u_xv_y-u_yv_x,\qquad JJ' = 1$$
+
+Polar Jacobian:
+$$dx\,dy = r\,dr\,d\theta$$
+
+Extrema:
+$$rt-s^2>0\ (\text{max if } r<0,\ \text{min if } r>0);\quad rt-s^2<0\ \text{saddle}$$
+
+### Quick revision {.unnumbered}
+
+* Partial derivative → differentiate with the other variable held constant.
+* Continuous mixed partials → $f_{xy} = f_{yx}$.
+* Homogeneous of degree $n$ → $xu_x+yu_y = nu$; degree 0 → the sum is 0.
+* $J = 0$ → functional dependence.
+* $\partial(x,y)/\partial(r,\theta) = r$.
+* Least squares → set partial derivatives of the SSE to zero → normal equations.
+
+## Practice MCQs
+
+Attempt each question before opening its **Solution**. Questions 1 to 22 cover the core results of this chapter; the rest are additional practice in the style of standard textbook exercises and earlier entrance papers.
+
+**1.** If $u = x^2y+xy^2$, then $\partial u/\partial x$ is
+
+a. $x^2+2xy$
+b. $2xy+y^2$
+c. $2x+y^2$
+d. $2xy+2y$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Treat $y$ as constant: $2xy+y^2$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**2.** If $z = e^{xy}$, then $\dfrac{\partial^2z}{\partial x\,\partial y}$ is
+
+a. $xye^{xy}$
+b. $e^{xy}$
+c. $(1+xy)e^{xy}$
+d. $(x+y)e^{xy}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$z_x = ye^{xy}$; differentiating with respect to $y$: $e^{xy}+xye^{xy}$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**3.** If $u$ is a homogeneous function of degree $n$ in $x$ and $y$, then $xu_x+yu_y$ equals
+
+a. $nu$
+b. $n(n-1)u$
+c. $u/n$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Euler's theorem, @eq-euler1.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**4.** If $u = x^3+y^3+3x^2y$, then $xu_x+yu_y$ equals
+
+a. $u$
+b. $2u$
+c. $6u$
+d. $3u$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Every term has degree 3.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**5.** The degree of homogeneity of $\dfrac{x^2+y^2}{x+y}$ is
+
+a. $2$
+b. $1$
+c. $0$
+d. $3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Numerator degree 2, denominator degree 1: $2-1 = 1$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**6.** If $u = \sin^{-1}\left(\dfrac{x^2+y^2}{x+y}\right)$, then $xu_x+yu_y$ equals
+
+a. $\sin u$
+b. $\cot u$
+c. $\tan u$
+d. $u$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$F(u) = \sin u$, $n = 1$: $\sin u/\cos u = \tan u$ (@exm-par-2).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**7.** If $u = \log\dfrac{x^2+y^2}{x+y}$, then $xu_x+yu_y$ equals
+
+a. $1$
+b. $0$
+c. $u$
+d. $e^u$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$F(u) = e^u$, $n = 1$: $e^u/e^u = 1$ (@exm-par-3).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**8.** For $u$ homogeneous of degree $n$, $x^2u_{xx}+2xyu_{xy}+y^2u_{yy}$ equals
+
+a. $nu$
+b. $n^2u$
+c. $(n-1)u$
+d. $n(n-1)u$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Second-order Euler theorem, @eq-euler2.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**9.** If $f(x,y) = 0$ defines $y$ implicitly as a function of $x$, then $dy/dx$ is
+
+a. $f_y/f_x$
+b. $-f_x/f_y$
+c. $f_x/f_y$
+d. $-f_y/f_x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @eq-implicit.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**10.** For $x^3+y^3 = 3axy$, $dy/dx$ equals
+
+a. $\dfrac{ay-x^2}{y^2-ax}$
+b. $\dfrac{x^2-ay}{y^2-ax}$
+c. $\dfrac{ax-y^2}{x^2-ay}$
+d. $\dfrac{x^2}{y^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @exm-par-6.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**11.** With $x = r\cos\theta$, $y = r\sin\theta$, the Jacobian $\dfrac{\partial(x,y)}{\partial(r,\theta)}$ is
+
+a. $1$
+b. $r^2$
+c. $1/r$
+d. $r$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$r\cos^2\theta+r\sin^2\theta = r$ (@eq-polarjac).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**12.** If $J = \dfrac{\partial(u,v)}{\partial(x,y)}$ and $J' = \dfrac{\partial(x,y)}{\partial(u,v)}$, then $JJ'$ equals
+
+a. $0$
+b. $J^2$
+c. $1$
+d. $-1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The Jacobians of inverse transformations are reciprocals.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**13.** For $u = x+y$, $v = x-y$, the Jacobian $\dfrac{\partial(u,v)}{\partial(x,y)}$ is
+
+a. $2$
+b. $-2$
+c. $0$
+d. $-1/2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(1)(-1)-(1)(1) = -2$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**14.** If $z = xy$, $x = t^2$ and $y = e^t$, then $dz/dt$ is
+
+a. $2te^t$
+b. $t^2e^t$
+c. $(t^2+2t)e^t$
+d. $(t+2)e^t$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @exm-par-4.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**15.** The total differential of $z = x^2y$ is
+
+a. $2x\,dx+dy$
+b. $2xy\,dx+x^2\,dy$
+c. $2xy\,dx\,dy$
+d. $x^2\,dx+2xy\,dy$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$z_x = 2xy$, $z_y = x^2$; @eq-totaldiff.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**16.** At a stationary point of $f(x,y)$, with $r = f_{xx}$, $s = f_{xy}$, $t = f_{yy}$, $f$ has a minimum if
+
+a. $rt-s^2<0$
+b. $rt-s^2>0$ and $r<0$
+c. $rt-s^2 = 0$
+d. $rt-s^2>0$ and $r>0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @tbl-extrema2.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**17.** The function $f = x^2+y^2-4x-6y+13$ has a minimum at
+
+a. $(2,3)$
+b. $(-2,-3)$
+c. $(4,6)$
+d. $(3,2)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f = (x-2)^2+(y-3)^2$, minimum 0 at $(2,3)$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**18.** Two functions $u(x,y)$ and $v(x,y)$ are functionally dependent if and only if
+
+a. $\partial(u,v)/\partial(x,y) = 1$
+b. $u_x = v_y$
+c. $\partial(u,v)/\partial(x,y) = 0$
+d. $u_xv_x = u_yv_y$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Property 3 of Jacobians.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**19.** The maximum of $xy$ subject to $x+y = 10$ is
+
+a. $20$
+b. $25$
+c. $50$
+d. $100$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$x = y = 5$ (@exm-par-9).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**20.** If $f(x,y) = x^2+3xy+y^2$, then $f_{xy}$ is
+
+a. $2$
+b. $0$
+c. $3x$
+d. $3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f_x = 2x+3y$; $\partial/\partial y$ gives 3.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**21.** The origin is, for $f(x,y) = x^2-y^2$,
+
+a. a saddle point
+b. a maximum
+c. a minimum
+d. not a stationary point
+
+:::: {.callout-note collapse="true" title="Solution"}
+$r = 2$, $t = -2$, $s = 0$: $rt-s^2 = -4<0$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**22.** The sides of a rectangle are 10 m and 5 m with errors 0.1 m and 0.2 m. The approximate error in the area is
+
+a. $0.3\ \text{m}^2$
+b. $1.5\ \text{m}^2$
+c. $2.0\ \text{m}^2$
+d. $2.5\ \text{m}^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$dA = 5(0.1)+10(0.2) = 2.5$ (@exm-par-5).
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**23.** If $u = x^2+y^2+z^2$, then $xu_x+yu_y+zu_z$ equals
+
+a. $u$
+b. $2u$
+c. $3u$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$u$ is homogeneous of degree 2; Euler's theorem holds for any number of variables.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**24.** If $u = x/y$, then $\partial u/\partial y$ is
+
+a. $1/y$
+b. $-1/y^2$
+c. $-x/y^2$
+d. $x/y^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Treat $x$ as constant: $x\cdot(-y^{-2})$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**25.** If $z = \log(x^2+y^2)$, then $z_{xx}+z_{yy}$ equals
+
+a. $0$
+b. $\dfrac{4}{x^2+y^2}$
+c. $1$
+d. $\dfrac{2}{x^2+y^2}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$z_{xx} = \frac{2(y^2-x^2)}{(x^2+y^2)^2}$ and $z_{yy} = \frac{2(x^2-y^2)}{(x^2+y^2)^2}$; they cancel, so $z$ satisfies Laplace's equation.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**26.** If $u = e^x\sin y$, then $u_{xx}+u_{yy}$ equals
+
+a. $2e^x\sin y$
+b. $e^x\cos y$
+c. $0$
+d. $-2e^x\sin y$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$u_{xx} = e^x\sin y$ and $u_{yy} = -e^x\sin y$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**27.** If $z = x^y$, then $\partial z/\partial y$ is
+
+a. $yx^{y-1}$
+b. $x^y\log x$
+c. $x^y\log y$
+d. $x^{y-1}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For fixed $x$, $x^y = e^{y\log x}$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**28.** If $u = \dfrac{x^{1/3}+y^{1/3}}{x^{1/2}+y^{1/2}}$, then $xu_x+yu_y$ equals
+
+a. $\tfrac16u$
+b. $-\tfrac16u$
+c. $\tfrac56u$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Degree $= \frac13-\frac12 = -\frac16$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**29.** If $u$ is homogeneous of degree 5, then $x^2u_{xx}+2xyu_{xy}+y^2u_{yy}$ equals
+
+a. $5u$
+b. $25u$
+c. $20u$
+d. $10u$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$n(n-1)u = 5\times4\,u$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**30.** With $x = r\cos\theta$, $y = r\sin\theta$, the value of $\partial r/\partial x$ is
+
+a. $\cos\theta$
+b. $\sin\theta$
+c. $r\cos\theta$
+d. $\sec\theta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$r = \sqrt{x^2+y^2}$, so $r_x = x/r = \cos\theta$. (Note it is not $1/(\partial x/\partial r) = \sec\theta$.)
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**31.** For $u = x^2$, $v = y^2$, the Jacobian $\dfrac{\partial(u,v)}{\partial(x,y)}$ is
+
+a. $2x+2y$
+b. $4xy$
+c. $x^2y^2$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\begin{vmatrix}2x&0\\0&2y\end{vmatrix} = 4xy$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**32.** For $u = xy$, $v = x/y$, the Jacobian $\dfrac{\partial(u,v)}{\partial(x,y)}$ is
+
+a. $2x/y$
+b. $-2x/y$
+c. $0$
+d. $-2y/x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\begin{vmatrix}y&x\\1/y&-x/y^2\end{vmatrix} = -\frac xy-\frac xy$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**33.** For the circle $x^2+y^2 = 25$, $dy/dx$ is
+
+a. $x/y$
+b. $-y/x$
+c. $-x/y$
+d. $y/x$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$-f_x/f_y = -2x/2y$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**34.** If $x^y = y^x$, then $dy/dx$ equals
+
+a. $\dfrac{y^2-xy\log y}{x^2-xy\log x}$
+b. $\dfrac{y\log x}{x\log y}$
+c. $\dfrac{x^2-xy\log x}{y^2-xy\log y}$
+d. $\dfrac yx$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $f = y\log x-x\log y$: $f_x = \frac yx-\log y$, $f_y = \log x-\frac xy$. Then $-\frac{f_x}{f_y}$, multiplied above and below by $xy$, gives option (a).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**35.** The stationary point of $f(x,y) = x^2+xy+y^2-3x$ is
+
+a. $(1,-2)$
+b. $(0,0)$
+c. $(2,1)$
+d. $(2,-1)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$f_x = 2x+y-3 = 0$, $f_y = x+2y = 0$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**36.** The minimum value of $f(x,y) = x^2+xy+y^2-3x$ is
+
+a. $0$
+b. $-3$
+c. $3$
+d. $-2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+At $(2,-1)$: $rt-s^2 = 4-1>0$, $r>0$, and $f = 4-2+1-6 = -3$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**37.** If $u = f(x-y,\,y-z,\,z-x)$, then $u_x+u_y+u_z$ equals
+
+a. $u$
+b. $1$
+c. $3u$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $p = x-y$, $q = y-z$, $r = z-x$: $u_x = f_p-f_r$, $u_y = -f_p+f_q$, $u_z = -f_q+f_r$; the sum is zero.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**38.** If $z = x^2+y^2$ with $x = \cos t$, $y = \sin t$, then $dz/dt$ is
+
+a. $0$
+b. $1$
+c. $2\sin2t$
+d. $-2\sin2t$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$z = 1$ for all $t$. By the chain rule: $2x(-\sin t)+2y\cos t = 0$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**39.** The maximum of $xyz$ for positive $x, y, z$ with $x+y+z = 12$ is
+
+a. $48$
+b. $64$
+c. $72$
+d. $36$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Lagrange's method (or AM ≥ GM) gives $x = y = z = 4$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**40.** For spherical polar coordinates $x = r\sin\theta\cos\phi$, $y = r\sin\theta\sin\phi$, $z = r\cos\theta$, the Jacobian $\dfrac{\partial(x,y,z)}{\partial(r,\theta,\phi)}$ is
+
+a. $r$
+b. $r^2\cos\theta$
+c. $r^2$
+d. $r^2\sin\theta$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Standard result; hence $dx\,dy\,dz = r^2\sin\theta\,dr\,d\theta\,d\phi$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+## Answer key
+
+::: {.answer-key}
+`1.` (b) `2.` (c) `3.` (a) `4.` (d) `5.` (b) `6.` (c) `7.` (a) `8.` (d) `9.` (b) `10.` (a) `11.` (d) `12.` (c) `13.` (b) `14.` (c) `15.` (b) `16.` (d) `17.` (a) `18.` (c) `19.` (b) `20.` (d) `21.` (a) `22.` (d) `23.` (b) `24.` (c) `25.` (a) `26.` (c) `27.` (b) `28.` (b) `29.` (c) `30.` (a) `31.` (b) `32.` (b) `33.` (c) `34.` (a) `35.` (d) `36.` (b) `37.` (d) `38.` (a) `39.` (b) `40.` (d)
+:::

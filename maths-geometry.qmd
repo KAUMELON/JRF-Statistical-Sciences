@@ -1,0 +1,974 @@
+# Co-ordinate Geometry in Two Dimensions {#sec-geometry}
+
+A scatter diagram is a picture in the coordinate plane, a regression line is a straight line in it, and the contours of a bivariate normal density are ellipses. This chapter reviews points, straight lines, circles and the three conic sections: parabola, ellipse and hyperbola.
+
+## Points in the plane
+
+For $P(x_1,y_1)$ and $Q(x_2,y_2)$:
+
+$$
+PQ = \sqrt{(x_2-x_1)^2+(y_2-y_1)^2} .
+$$ {#eq-distance}
+
+The point dividing $PQ$ **internally** in the ratio $m:n$ is
+$$
+\left(\frac{mx_2+nx_1}{m+n},\ \frac{my_2+ny_1}{m+n}\right),
+$$ {#eq-section}
+
+with the mid-point when $m = n$. For external division replace $n$ by $-n$.
+
+The **area of a triangle** with vertices $(x_1,y_1)$, $(x_2,y_2)$, $(x_3,y_3)$ is
+$$
+\Delta = \frac12\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\right| ,
+$$ {#eq-triarea}
+
+and the three points are collinear if this is zero. The **centroid** is $\left(\frac{x_1+x_2+x_3}{3},\frac{y_1+y_2+y_3}{3}\right)$.
+
+::: {#exm-geo-1}
+Find the point dividing the join of $(1,2)$ and $(7,8)$ internally in the ratio $1:2$, and the area of the triangle with vertices $(0,0)$, $(4,0)$, $(0,3)$.
+
+**Solution**
+
+By @eq-section, $\left(\frac{7+2}{3},\frac{8+4}{3}\right) = (3,4)$. By @eq-triarea, $\Delta = \frac12|0+4(3-0)+0| = 6$.
+:::
+
+## The straight line
+
+The **slope** of the line through $(x_1,y_1)$ and $(x_2,y_2)$ is $m = \tan\theta = \frac{y_2-y_1}{x_2-x_1}$, where $\theta$ is the angle the line makes with the positive $x$-axis.
+
+: Forms of the equation of a straight line {#tbl-lineforms}
+
+| Form | Equation |
+|:---|:---|
+| Slope–intercept | $y = mx+c$ |
+| Point–slope | $y-y_1 = m(x-x_1)$ |
+| Two-point | $\dfrac{y-y_1}{y_2-y_1} = \dfrac{x-x_1}{x_2-x_1}$ |
+| Intercept | $\dfrac xa+\dfrac yb = 1$ |
+| Normal | $x\cos\alpha+y\sin\alpha = p$ |
+| General | $ax+by+c = 0$, slope $-a/b$ |
+
+[**Angle between two lines**]{.underline} with slopes $m_1$, $m_2$:
+$$
+\tan\theta = \left|\frac{m_1-m_2}{1+m_1m_2}\right| .
+$$ {#eq-anglelines}
+
+The lines are **parallel** if $m_1 = m_2$ and **perpendicular** if $m_1m_2 = -1$.
+
+[**Distances**]{.underline}. The perpendicular distance of $(x_1,y_1)$ from $ax+by+c = 0$, and the distance between the parallel lines $ax+by+c_1 = 0$ and $ax+by+c_2 = 0$, are
+$$
+d = \frac{|ax_1+by_1+c|}{\sqrt{a^2+b^2}},\qquad d = \frac{|c_1-c_2|}{\sqrt{a^2+b^2}} .
+$$ {#eq-pointline}
+
+::: {#exm-geo-2}
+Find the line through $(2,3)$ perpendicular to $3x-4y+5 = 0$.
+
+**Solution**
+
+The given slope is $3/4$, so the required slope is $-4/3$. Then $y-3 = -\frac43(x-2)$, i.e. $4x+3y-17 = 0$.
+:::
+
+::: {#exm-geo-3}
+Find the distance of $(3,4)$ from $3x+4y-5 = 0$, and the acute angle between $y = 2x+1$ and $y = 3x-2$.
+
+**Solution**
+
+$d = |9+16-5|/5 = 4$. For the angle, $\tan\theta = \left|\frac{3-2}{1+6}\right| = \frac17$, so $\theta = \tan^{-1}(1/7)$.
+:::
+
+::: {.callout-important title="Note: link to statistics"}
+The two regression lines $y-\bar y = b_{yx}(x-\bar x)$ and $x-\bar x = b_{xy}(y-\bar y)$ both pass through $(\bar x,\bar y)$. By @eq-anglelines the angle between them satisfies $\tan\theta = \dfrac{1-r^2}{|r|}\cdot\dfrac{\sigma_x\sigma_y}{\sigma_x^2+\sigma_y^2}$: they coincide when $r = \pm1$ and are perpendicular when $r = 0$.
+:::
+
+## The circle
+
+A circle with centre $(h,k)$ and radius $r$:
+$$
+(x-h)^2+(y-k)^2 = r^2 .
+$$ {#eq-circle}
+
+The **general equation** $x^2+y^2+2gx+2fy+c = 0$ represents a circle with
+$$
+\text{centre } (-g,-f),\qquad \text{radius } \sqrt{g^2+f^2-c},
+$$ {#eq-circlegen}
+
+provided $g^2+f^2-c>0$. Note the two features of a circle's equation: the coefficients of $x^2$ and $y^2$ are equal, and there is no $xy$ term.
+
+A line $y = mx+c$ touches $x^2+y^2 = a^2$ if $c^2 = a^2(1+m^2)$. The tangent at $(x_1,y_1)$ to $x^2+y^2 = a^2$ is $xx_1+yy_1 = a^2$.
+
+::: {#exm-geo-4}
+Find the centre and radius of $x^2+y^2-4x+6y-12 = 0$.
+
+**Solution**
+
+$g = -2$, $f = 3$, $c = -12$. Centre $(2,-3)$; radius $\sqrt{4+9+12} = 5$.
+:::
+
+::: {#exm-geo-5}
+Find the circle with centre $(3,4)$ passing through the origin.
+
+**Solution**
+
+$r^2 = 9+16 = 25$, so $(x-3)^2+(y-4)^2 = 25$, i.e. $x^2+y^2-6x-8y = 0$.
+:::
+
+## Conic sections
+
+A **conic** is the locus of a point whose distance from a fixed point (the **focus**) bears a constant ratio $e$ (the **eccentricity**) to its distance from a fixed line (the **directrix**):
+
+* $e = 1$: **parabola**; $\ 0<e<1$: **ellipse**; $\ e>1$: **hyperbola**. (A circle is the limiting case $e = 0$.)
+
+### Parabola
+
+: Standard parabolas ($a>0$) {#tbl-parabola}
+
+| Equation | Focus | Directrix | Axis | Opens |
+|:---:|:---:|:---:|:---:|:---:|
+| $y^2 = 4ax$ | $(a,0)$ | $x = -a$ | $y = 0$ | right |
+| $y^2 = -4ax$ | $(-a,0)$ | $x = a$ | $y = 0$ | left |
+| $x^2 = 4ay$ | $(0,a)$ | $y = -a$ | $x = 0$ | up |
+| $x^2 = -4ay$ | $(0,-a)$ | $y = a$ | $x = 0$ | down |
+
+For each, the vertex is the origin and the **latus rectum** (focal chord perpendicular to the axis) has length $4a$. Parametric form of $y^2 = 4ax$: $(at^2, 2at)$.
+
+::: {#exm-geo-6}
+For $y^2 = 12x$ find the focus, directrix and latus rectum.
+
+**Solution**
+
+$4a = 12\Rightarrow a = 3$. Focus $(3,0)$, directrix $x = -3$, latus rectum $12$.
+:::
+
+### Ellipse
+
+For $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2} = 1$ with $a>b>0$:
+$$
+b^2 = a^2(1-e^2),\qquad e = \sqrt{1-\frac{b^2}{a^2}} .
+$$ {#eq-ellipse}
+
+: Ellipse $x^2/a^2+y^2/b^2=1$, $a>b$ {#tbl-ellipse}
+
+| Feature | Value |
+|:---|:---|
+| Centre | $(0,0)$ |
+| Vertices | $(\pm a,0)$ |
+| Major / minor axis | $2a$ / $2b$ |
+| Foci | $(\pm ae,0)$ |
+| Directrices | $x = \pm a/e$ |
+| Latus rectum | $2b^2/a$ |
+| Sum of focal distances | $2a$ for every point |
+
+If $b>a$, the major axis is along the $y$-axis and the roles of $a$ and $b$ swap. Parametric form: $(a\cos\theta, b\sin\theta)$.
+
+::: {#exm-geo-7}
+Find $e$, the foci and the latus rectum of $\dfrac{x^2}{25}+\dfrac{y^2}{16} = 1$.
+
+**Solution**
+
+$a = 5$, $b = 4$; $e = \sqrt{1-16/25} = 3/5$. Foci $(\pm ae,0) = (\pm3,0)$. Latus rectum $2b^2/a = 32/5$.
+:::
+
+### Hyperbola
+
+For $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2} = 1$:
+$$
+b^2 = a^2(e^2-1),\qquad e = \sqrt{1+\frac{b^2}{a^2}} .
+$$ {#eq-hyperbola}
+
+: Hyperbola $x^2/a^2-y^2/b^2=1$ {#tbl-hyperbola}
+
+| Feature | Value |
+|:---|:---|
+| Vertices | $(\pm a,0)$ |
+| Transverse / conjugate axis | $2a$ / $2b$ |
+| Foci | $(\pm ae,0)$ |
+| Directrices | $x = \pm a/e$ |
+| Latus rectum | $2b^2/a$ |
+| Asymptotes | $y = \pm\dfrac ba x$ |
+| Difference of focal distances | $2a$ |
+
+A **rectangular hyperbola** has $a = b$, perpendicular asymptotes and $e = \sqrt2$; $xy = c^2$ is a rectangular hyperbola with the coordinate axes as asymptotes.
+
+::: {#exm-geo-8}
+For $\dfrac{x^2}{16}-\dfrac{y^2}{9} = 1$, find $e$, the foci and the asymptotes.
+
+**Solution**
+
+$a = 4$, $b = 3$; $e = \sqrt{1+9/16} = 5/4$; foci $(\pm5,0)$; asymptotes $y = \pm\frac34x$.
+:::
+
+### Identifying the general second-degree curve
+
+The equation $ax^2+2hxy+by^2+2gx+2fy+c = 0$, when it does not break into a pair of lines (i.e. when $\Delta = abc+2fgh-af^2-bg^2-ch^2\neq0$), represents
+
+: Classification of conics {#tbl-conicclass}
+
+| Condition | Curve |
+|:---:|:---|
+| $h^2<ab$ | ellipse (circle if $a = b$, $h = 0$) |
+| $h^2 = ab$ | parabola |
+| $h^2>ab$ | hyperbola (rectangular if also $a+b = 0$) |
+
+When $\Delta = 0$, it represents a pair of straight lines.
+
+::: {#exm-geo-9}
+Identify $x^2-4xy+4y^2+x+y = 0$.
+
+**Solution**
+
+$a = 1$, $h = -2$, $b = 4$: $h^2 = 4 = ab$. Here $g = f = \tfrac12$, $c = 0$, and $\Delta = 0+2\cdot\tfrac12\cdot\tfrac12\cdot(-2)-\tfrac14-4\cdot\tfrac14-0 = -1-\tfrac14-1 = -\tfrac94\neq0$, so the curve is a parabola.
+:::
+
+::: {.callout-tip title="JRF Tip"}
+Remember the two eccentricity formulas as a pair: ellipse $e^2 = 1-b^2/a^2$, hyperbola $e^2 = 1+b^2/a^2$. Latus rectum is $2b^2/a$ for both, and $4a$ for the parabola.
+:::
+
+## Chapter Summary
+
+### Important formulae {.unnumbered}
+
+Distance from a point to a line:
+$$d = \frac{|ax_1+by_1+c|}{\sqrt{a^2+b^2}}$$
+
+Angle between two lines:
+$$\tan\theta = \left|\frac{m_1-m_2}{1+m_1m_2}\right|$$
+
+Circle $x^2+y^2+2gx+2fy+c=0$:
+$$\text{centre } (-g,-f),\quad r = \sqrt{g^2+f^2-c}$$
+
+Parabola $y^2 = 4ax$:
+$$\text{focus } (a,0),\ \text{directrix } x=-a,\ \text{latus rectum } 4a$$
+
+Ellipse and hyperbola:
+$$e^2 = 1\mp\frac{b^2}{a^2},\quad \text{foci } (\pm ae,0),\quad \text{latus rectum } \frac{2b^2}{a}$$
+
+### Quick revision {.unnumbered}
+
+* $m_1 = m_2$ → parallel; $m_1m_2 = -1$ → perpendicular.
+* Equal coefficients of $x^2,y^2$ and no $xy$ term → circle.
+* $e = 1$ → parabola; $e<1$ → ellipse; $e>1$ → hyperbola; $e=\sqrt2$ → rectangular hyperbola.
+* $h^2<ab$ → ellipse; $=ab$ → parabola; $>ab$ → hyperbola.
+* Regression lines → intersect at $(\bar x,\bar y)$; perpendicular when $r = 0$.
+
+## Practice MCQs
+
+Attempt each question before opening its **Solution**. Questions 1 to 22 cover the core results of this chapter; the rest are additional practice in the style of standard textbook exercises and earlier entrance papers.
+
+**1.** The distance between $(2,3)$ and $(5,7)$ is
+
+a. $7$
+b. $5$
+c. $\sqrt{7}$
+d. $25$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\sqrt{9+16} = 5$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**2.** The slope of the line $3x-4y+7 = 0$ is
+
+a. $-3/4$
+b. $4/3$
+c. $3/4$
+d. $-4/3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Slope $= -a/b = -3/(-4) = 3/4$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**3.** The lines $2x+3y = 5$ and $3x-2y = 7$ are
+
+a. parallel
+b. coincident
+c. inclined at $45^\circ$
+d. perpendicular
+
+:::: {.callout-note collapse="true" title="Solution"}
+Slopes $-2/3$ and $3/2$; product $-1$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**4.** The perpendicular distance of $(3,4)$ from $3x+4y-5 = 0$ is
+
+a. $4$
+b. $5$
+c. $20$
+d. $3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$|9+16-5|/\sqrt{9+16} = 20/5 = 4$ (@eq-pointline).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**5.** The distance between the parallel lines $3x+4y-5 = 0$ and $3x+4y+10 = 0$ is
+
+a. $1$
+b. $5$
+c. $3$
+d. $15$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$|-5-10|/5 = 3$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**6.** The centre and radius of $x^2+y^2-4x+6y-12 = 0$ are
+
+a. $(-2,3)$ and $5$
+b. $(2,-3)$ and $5$
+c. $(2,-3)$ and $\sqrt{12}$
+d. $(4,-6)$ and $5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$g = -2$, $f = 3$, $c = -12$; centre $(2,-3)$, $r = \sqrt{4+9+12} = 5$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**7.** The focus of the parabola $y^2 = 12x$ is
+
+a. $(3,0)$
+b. $(0,3)$
+c. $(12,0)$
+d. $(-3,0)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$4a = 12$, $a = 3$; focus $(a,0)$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**8.** The length of the latus rectum of $y^2 = 12x$ is
+
+a. $3$
+b. $6$
+c. $24$
+d. $12$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Latus rectum $= 4a = 12$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**9.** The eccentricity of the ellipse $\dfrac{x^2}{25}+\dfrac{y^2}{16} = 1$ is
+
+a. $4/5$
+b. $5/4$
+c. $3/5$
+d. $3/4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$e = \sqrt{1-16/25} = 3/5$ (@eq-ellipse).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**10.** The eccentricity of the hyperbola $\dfrac{x^2}{16}-\dfrac{y^2}{9} = 1$ is
+
+a. $5/4$
+b. $3/4$
+c. $5/3$
+d. $\sqrt7/4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$e = \sqrt{1+9/16} = 5/4$ (@eq-hyperbola).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**11.** The eccentricity of a rectangular hyperbola is
+
+a. $1$
+b. $2$
+c. $1/\sqrt2$
+d. $\sqrt2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$a = b$ gives $e^2 = 2$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**12.** A conic with eccentricity $e = 1$ is
+
+a. a circle
+b. a parabola
+c. an ellipse
+d. a hyperbola
+
+:::: {.callout-note collapse="true" title="Solution"}
+By the focus–directrix definition.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**13.** The asymptotes of $\dfrac{x^2}{16}-\dfrac{y^2}{9} = 1$ are
+
+a. $y = \pm\frac43x$
+b. $y = \pm\frac{9}{16}x$
+c. $y = \pm\frac34x$
+d. $x = \pm4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$y = \pm(b/a)x = \pm\frac34x$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**14.** The area of the triangle with vertices $(0,0)$, $(4,0)$, $(0,3)$ is
+
+a. $12$
+b. $6$
+c. $7$
+d. $5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+A right triangle with legs 4 and 3: $\frac12\times4\times3 = 6$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**15.** The line with $x$-intercept 2 and $y$-intercept 3 is
+
+a. $3x+2y = 6$
+b. $2x+3y = 6$
+c. $3x-2y = 6$
+d. $2x+3y = 1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\frac x2+\frac y3 = 1\Rightarrow3x+2y = 6$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**16.** The acute angle between $y = 2x+1$ and $y = 3x-2$ is
+
+a. $45^\circ$
+b. $\tan^{-1}(1/5)$
+c. $\tan^{-1}5$
+d. $\tan^{-1}(1/7)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\tan\theta = |(3-2)/(1+6)| = 1/7$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**17.** The equation $x^2-4xy+4y^2+x+y = 0$ represents
+
+a. a parabola
+b. an ellipse
+c. a hyperbola
+d. a circle
+
+:::: {.callout-note collapse="true" title="Solution"}
+$h^2 = ab = 4$ and $\Delta\neq0$ (@exm-geo-9).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**18.** The circle with centre $(3,4)$ passing through the origin is
+
+a. $x^2+y^2+6x+8y = 0$
+b. $x^2+y^2 = 25$
+c. $x^2+y^2-6x-8y = 0$
+d. $x^2+y^2-3x-4y = 0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(x-3)^2+(y-4)^2 = 25$ expands to $x^2+y^2-6x-8y = 0$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**19.** The length of the latus rectum of the ellipse $\dfrac{x^2}{9}+\dfrac{y^2}{4} = 1$ is
+
+a. $4/3$
+b. $9/2$
+c. $8/9$
+d. $8/3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$2b^2/a = 2\times4/3 = 8/3$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**20.** The centroid of the triangle with vertices $(1,2)$, $(3,4)$, $(5,0)$ is
+
+a. $(3,3)$
+b. $(3,2)$
+c. $(9,6)$
+d. $(2,3)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\left(\frac{1+3+5}{3},\frac{2+4+0}{3}\right) = (3,2)$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**21.** The point dividing the join of $(1,2)$ and $(7,8)$ internally in the ratio $1:2$ is
+
+a. $(5,6)$
+b. $(4,5)$
+c. $(3,4)$
+d. $(2,3)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\left(\frac{1\cdot7+2\cdot1}{3},\frac{1\cdot8+2\cdot2}{3}\right) = (3,4)$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**22.** The two lines of regression are perpendicular to each other when
+
+a. $r = 0$
+b. $r = 1$
+c. $r = -1$
+d. $\sigma_x = \sigma_y$
+
+:::: {.callout-note collapse="true" title="Solution"}
+With $r = 0$ the lines are $y = \bar y$ and $x = \bar x$, which are perpendicular.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**23.** The mid-point of the join of $(2,-3)$ and $(4,7)$ is
+
+a. $(3,2)$
+b. $(6,4)$
+c. $(1,5)$
+d. $(3,5)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\left(\frac{2+4}{2},\frac{-3+7}{2}\right) = (3,2)$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**24.** The slope of the line through $(1,2)$ and $(3,8)$ is
+
+a. $2$
+b. $\tfrac13$
+c. $3$
+d. $6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(8-2)/(3-1) = 3$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**25.** The line through the origin and $(2,3)$ is
+
+a. $2x-3y = 0$
+b. $3x+2y = 0$
+c. $x-y = 0$
+d. $3x-2y = 0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Slope $3/2$: $y = \frac32x$, i.e. $3x-2y = 0$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**26.** The line through $(1,1)$ parallel to $2x-3y+5 = 0$ is
+
+a. $2x-3y+1 = 0$
+b. $3x+2y-5 = 0$
+c. $2x-3y-1 = 0$
+d. $2x+3y-5 = 0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+A parallel line is $2x-3y+k = 0$; through $(1,1)$: $2-3+k = 0$, so $k = 1$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**27.** The points $(1,1)$, $(2,3)$ and $(3,5)$ are
+
+a. vertices of a right triangle
+b. collinear
+c. vertices of an equilateral triangle
+d. concyclic with the origin
+
+:::: {.callout-note collapse="true" title="Solution"}
+Both consecutive slopes equal 2 (equivalently the area by @eq-triarea is zero).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**28.** The angle made with the positive $x$-axis by $x-\sqrt3\,y+4 = 0$ is
+
+a. $60^\circ$
+b. $45^\circ$
+c. $30^\circ$
+d. $120^\circ$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Slope $= 1/\sqrt3 = \tan30^\circ$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**29.** The intercepts made by $3x+4y = 12$ on the $x$- and $y$-axes are
+
+a. $3$ and $4$
+b. $12$ and $12$
+c. $4$ and $4$
+d. $4$ and $3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Intercept form: $\frac x4+\frac y3 = 1$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**30.** The circle with centre $(1,-2)$ and radius 3 is
+
+a. $x^2+y^2+2x-4y-4 = 0$
+b. $x^2+y^2-2x+4y-4 = 0$
+c. $x^2+y^2-2x+4y+4 = 0$
+d. $x^2+y^2-2x+4y-9 = 0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(x-1)^2+(y+2)^2 = 9$ expands to $x^2+y^2-2x+4y+5-9 = 0$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**31.** The tangent to $x^2+y^2 = 25$ at $(3,4)$ is
+
+a. $3x+4y = 25$
+b. $4x+3y = 25$
+c. $3x-4y = 25$
+d. $3x+4y = 5$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The tangent at $(x_1,y_1)$ to $x^2+y^2 = a^2$ is $xx_1+yy_1 = a^2$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**32.** The length of the tangent from $(5,5)$ to the circle $x^2+y^2 = 9$ is
+
+a. $\sqrt{50}$
+b. $4$
+c. $\sqrt{41}$
+d. $7$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Length $= \sqrt{x_1^2+y_1^2-a^2} = \sqrt{25+25-9}$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**33.** The directrix of the parabola $x^2 = 8y$ is
+
+a. $y = 2$
+b. $x = -2$
+c. $y = -8$
+d. $y = -2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$4a = 8$, $a = 2$; for $x^2 = 4ay$ the directrix is $y = -a$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**34.** The vertex of the parabola $y^2 = 4(x-2)$ is
+
+a. $(0,0)$
+b. $(2,0)$
+c. $(-2,0)$
+d. $(3,0)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+It is $Y^2 = 4X$ with $X = x-2$, $Y = y$; the vertex is at $X = Y = 0$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**35.** The parabola with vertex at the origin and focus $(0,-3)$ is
+
+a. $x^2 = 12y$
+b. $y^2 = -12x$
+c. $x^2 = -12y$
+d. $x^2 = -3y$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The focus on the negative $y$-axis gives $x^2 = -4ay$ with $a = 3$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**36.** The length of the minor axis of $\dfrac{x^2}{16}+\dfrac{y^2}{9} = 1$ is
+
+a. $6$
+b. $3$
+c. $8$
+d. $9$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$b = 3$, so the minor axis is $2b = 6$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**37.** The eccentricity of $x^2-y^2 = 16$ is
+
+a. $1$
+b. $2$
+c. $\tfrac{1}{\sqrt2}$
+d. $\sqrt2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$a = b = 4$: a rectangular hyperbola, $e = \sqrt{1+1}$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**38.** The foci of $\dfrac{x^2}{9}-\dfrac{y^2}{16} = 1$ are
+
+a. $(\pm5,0)$
+b. $(0,\pm5)$
+c. $(\pm\sqrt7,0)$
+d. $(\pm3,0)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$e = \sqrt{1+16/9} = 5/3$; $ae = 3\cdot\frac53 = 5$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**39.** The distance between the foci of $\dfrac{x^2}{25}+\dfrac{y^2}{9} = 1$ is
+
+a. $10$
+b. $6$
+c. $8$
+d. $4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$e = \sqrt{1-9/25} = 4/5$, $ae = 4$, so the foci are $(\pm4,0)$ and $8$ apart.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**40.** The equation $4x^2+9y^2 = 36$ represents
+
+a. a circle
+b. an ellipse
+c. a hyperbola
+d. a parabola
+
+:::: {.callout-note collapse="true" title="Solution"}
+Dividing by 36: $\frac{x^2}{9}+\frac{y^2}{4} = 1$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**41.** The curve $xy = 16$ is
+
+a. a parabola
+b. an ellipse
+c. a rectangular hyperbola
+d. a pair of straight lines
+
+:::: {.callout-note collapse="true" title="Solution"}
+$xy = c^2$ is a rectangular hyperbola with the coordinate axes as asymptotes ($h^2 = \tfrac14>ab = 0$, $a+b = 0$).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**42.** The point $(2,3)$ with respect to the circle $x^2+y^2 = 9$ lies
+
+a. inside the circle
+b. on the circle
+c. at the centre
+d. outside the circle
+
+:::: {.callout-note collapse="true" title="Solution"}
+$2^2+3^2-9 = 4>0$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+## Answer key
+
+::: {.answer-key}
+`1.` (b) `2.` (c) `3.` (d) `4.` (a) `5.` (c) `6.` (b) `7.` (a) `8.` (d) `9.` (c) `10.` (a) `11.` (d) `12.` (b) `13.` (c) `14.` (b) `15.` (a) `16.` (d) `17.` (a) `18.` (c) `19.` (d) `20.` (b) `21.` (c) `22.` (a) `23.` (a) `24.` (c) `25.` (d) `26.` (a) `27.` (b) `28.` (c) `29.` (d) `30.` (b) `31.` (a) `32.` (c) `33.` (d) `34.` (b) `35.` (c) `36.` (a) `37.` (d) `38.` (a) `39.` (c) `40.` (b) `41.` (c) `42.` (d)
+:::

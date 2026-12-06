@@ -1,0 +1,1014 @@
+# Matrices and Determinants {#sec-matrices}
+
+Matrices are the working language of linear models. The normal equations of regression, $\mathbf{X}'\mathbf{X}\boldsymbol\beta = \mathbf{X}'\mathbf{y}$, the variance–covariance matrix, principal component analysis and the ANOVA sums of squares all need matrix algebra. This chapter covers operations, determinants, inverse, rank, systems of linear equations and characteristic roots and vectors.
+
+## Matrices and their types
+
+An $m\times n$ **matrix** $A = [a_{ij}]$ is a rectangular array of $m$ rows and $n$ columns.
+
+: Special matrices {#tbl-mattypes}
+
+| Matrix | Condition |
+|:---|:---|
+| Square | $m = n$ |
+| Diagonal | $a_{ij} = 0$ for $i\neq j$ |
+| Scalar | diagonal with all $a_{ii}$ equal |
+| Identity $I_n$ | diagonal with all $a_{ii} = 1$ |
+| Upper / lower triangular | $a_{ij}=0$ for $i>j$ / for $i<j$ |
+| Symmetric | $A' = A$ |
+| Skew-symmetric | $A' = -A$ (so $a_{ii} = 0$) |
+| Orthogonal | $AA' = A'A = I$ |
+| Idempotent | $A^2 = A$ |
+| Nilpotent | $A^k = O$ for some $k$ |
+| Singular | $\lvert A\rvert = 0$ |
+
+Every square matrix can be written uniquely as the sum of a symmetric and a skew-symmetric matrix:
+$A = \tfrac12(A+A') + \tfrac12(A-A')$.
+
+## Matrix operations
+
+* **Addition** is defined for matrices of the same order, element by element; it is commutative and associative.
+* **Scalar multiplication**: $kA = [ka_{ij}]$.
+* **Multiplication**: if $A$ is $m\times n$ and $B$ is $n\times p$, then $AB$ is $m\times p$ with
+$$
+(AB)_{ij} = \sum_{k=1}^n a_{ik}b_{kj} .
+$$ {#eq-matmult}
+
+Matrix multiplication is associative and distributive, but **not commutative**: in general $AB\neq BA$, and $AB = O$ does not imply $A=O$ or $B=O$.
+
+[**Transpose**]{.underline}: $(A')' = A$, $(A+B)' = A'+B'$, $(kA)' = kA'$, and the reversal law
+$$
+(AB)' = B'A' .
+$$ {#eq-transpose}
+
+The **trace** of a square matrix is the sum of its diagonal elements; $\operatorname{tr}(A+B) = \operatorname{tr}A+\operatorname{tr}B$ and $\operatorname{tr}(AB) = \operatorname{tr}(BA)$.
+
+::: {#exm-mat-1}
+For $A = \begin{bmatrix}1&2\\3&4\end{bmatrix}$ and $B = \begin{bmatrix}0&1\\1&0\end{bmatrix}$, find $AB$ and $BA$.
+
+**Solution**
+
+$AB = \begin{bmatrix}2&1\\4&3\end{bmatrix}$ (columns of $A$ swapped) and $BA = \begin{bmatrix}3&4\\1&2\end{bmatrix}$ (rows of $A$ swapped). Clearly $AB\neq BA$.
+:::
+
+## Determinants
+
+For a $2\times2$ matrix, $\begin{vmatrix}a&b\\c&d\end{vmatrix} = ad-bc$. For larger matrices we expand along any row (or column) using **cofactors**. The **minor** $M_{ij}$ is the determinant left after deleting row $i$ and column $j$, and the **cofactor** is $C_{ij} = (-1)^{i+j}M_{ij}$. Then
+$$
+|A| = \sum_{j=1}^n a_{ij}C_{ij}\quad\text{(any fixed row } i).
+$$ {#eq-cofactor}
+
+### Properties of determinants
+
+1. $|A'| = |A|$.
+2. Interchanging two rows (columns) changes the sign.
+3. Two identical or proportional rows (columns) make $|A| = 0$.
+4. Multiplying one row by $k$ multiplies $|A|$ by $k$; hence for an $n\times n$ matrix $|kA| = k^n|A|$.
+5. Adding a multiple of one row to another leaves $|A|$ unchanged.
+6. $|AB| = |A||B|$.
+7. The determinant of a triangular or diagonal matrix is the product of its diagonal elements.
+8. The determinant of a skew-symmetric matrix of odd order is zero.
+
+::: {#exm-mat-2}
+Evaluate $\begin{vmatrix}2&1&3\\0&4&1\\1&2&5\end{vmatrix}$.
+
+**Solution**
+
+Expanding along the first row: $2(20-2)-1(0-1)+3(0-4) = 36+1-12 = 25$.
+:::
+
+::: {#exm-mat-3}
+Without expanding, show that $\begin{vmatrix}1&a&b+c\\1&b&c+a\\1&c&a+b\end{vmatrix} = 0$.
+
+**Solution**
+
+Add column 2 to column 3 ($C_3\to C_3+C_2$). Column 3 becomes $(a+b+c)(1,1,1)'$, which is proportional to column 1. Hence the determinant is zero.
+:::
+
+## Adjoint and inverse
+
+The **adjoint** of $A$ is the transpose of the matrix of cofactors: $\operatorname{adj}A = [C_{ij}]'$. It satisfies $A(\operatorname{adj}A) = (\operatorname{adj}A)A = |A|\,I$. Hence, if $|A|\neq0$,
+$$
+A^{-1} = \frac{1}{|A|}\operatorname{adj}A .
+$$ {#eq-inverse}
+
+A square matrix has an inverse **if and only if it is non-singular** ($|A|\ne0$). For a $2\times 2$ matrix:
+$$
+\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}.
+$$ {#eq-inverse2}
+
+[**Properties**]{.underline}: $(AB)^{-1} = B^{-1}A^{-1}$, $(A')^{-1} = (A^{-1})'$, $|A^{-1}| = 1/|A|$, and for an $n\times n$ matrix
+$$
+|\operatorname{adj}A| = |A|^{n-1},\qquad \operatorname{adj}(\operatorname{adj}A) = |A|^{n-2}A .
+$$ {#eq-adjdet}
+
+::: {#exm-mat-4}
+Find the inverse of $A = \begin{bmatrix}1&2&3\\0&1&4\\5&6&0\end{bmatrix}$.
+
+**Solution**
+
+$|A| = 1(0-24)-2(0-20)+3(0-5) = 1$. The cofactors are
+$C_{11} = -24,\ C_{12} = 20,\ C_{13} = -5;\ C_{21} = 18,\ C_{22} = -15,\ C_{23} = 4;\ C_{31} = 5,\ C_{32} = -4,\ C_{33} = 1$.
+Transposing,
+$$A^{-1} = \begin{bmatrix}-24&18&5\\20&-15&-4\\-5&4&1\end{bmatrix}.$$
+Check one entry: row 1 of $A$ times column 1 of $A^{-1}$ is $-24+40-15 = 1$. ✓
+:::
+
+## Rank of a matrix
+
+The **rank** $\rho(A)$ is the order of the largest non-zero minor of $A$. Equivalently, it is the maximum number of linearly independent rows (or columns), or the number of non-zero rows in the **row-echelon form** obtained by elementary row operations.
+
+* $\rho(A)\le\min(m,n)$; $\rho(A) = 0$ only for the null matrix.
+* For an $n\times n$ matrix, $\rho(A) = n \iff |A|\neq0$.
+* $\rho(A') = \rho(A)$, and $\rho(AB)\le\min\{\rho(A),\rho(B)\}$.
+* Elementary operations do not change the rank.
+* For an idempotent matrix, $\rho(A) = \operatorname{tr}(A)$. (This is why the degrees of freedom of a quadratic form $\mathbf{y}'A\mathbf{y}$ equal the trace of $A$.)
+
+::: {#exm-mat-5}
+Find the rank of $A = \begin{bmatrix}1&2&3\\2&4&6\\1&1&1\end{bmatrix}$.
+
+**Solution**
+
+$R_2\to R_2-2R_1$ gives a zero row; $R_3\to R_3-R_1$ gives $(0,-1,-2)$. The echelon form has two non-zero rows, so $\rho(A) = 2$. (Also $|A| = 0$ while the minor $\begin{vmatrix}1&2\\1&1\end{vmatrix} = -1\neq0$.)
+:::
+
+## Systems of linear equations
+
+A system of $m$ equations in $n$ unknowns is $A\mathbf{x} = \mathbf{b}$. Let $[A\,|\,\mathbf{b}]$ be the augmented matrix.
+
+: Consistency of $A\mathbf{x}=\mathbf{b}$ (Rouché–Capelli theorem) {#tbl-consistency}
+
+| Condition | Conclusion |
+|:---|:---|
+| $\rho(A)\neq\rho([A\,|\,\mathbf{b}])$ | inconsistent: no solution |
+| $\rho(A) = \rho([A\,|\,\mathbf{b}]) = n$ | unique solution |
+| $\rho(A) = \rho([A\,|\,\mathbf{b}]) = r<n$ | infinitely many solutions, with $n-r$ free parameters |
+
+For a **homogeneous** system $A\mathbf{x} = \mathbf{0}$ there is always the trivial solution; a **non-trivial** solution exists if and only if $\rho(A)<n$, i.e. (for square $A$) $|A| = 0$.
+
+[**Methods for a square system with $|A|\neq0$**]{.underline}
+
+* **Matrix method**: $\mathbf{x} = A^{-1}\mathbf{b}$.
+* **Cramer's rule**: $x_i = D_i/D$, where $D = |A|$ and $D_i$ is $D$ with column $i$ replaced by $\mathbf{b}$.
+
+::: {#exm-mat-6}
+Solve by Cramer's rule: $x+y+z = 6$, $x-y+z = 2$, $2x+y-z = 1$.
+
+**Solution**
+
+$D = \begin{vmatrix}1&1&1\\1&-1&1\\2&1&-1\end{vmatrix} = 6$, $D_x = 6$, $D_y = 12$, $D_z = 18$. So $x = 1$, $y = 2$, $z = 3$.
+:::
+
+::: {#exm-mat-7}
+For what value of $k$ is the system $x+y+z = 3$, $x+2y+3z = 4$, $2x+3y+4z = k$ consistent? How many solutions does it then have?
+
+**Solution**
+
+The third left-hand side is the sum of the first two, so $\rho(A) = 2$. The system is consistent only if $k = 3+4 = 7$; then $\rho = 2<3$ and there are infinitely many solutions (one free parameter).
+:::
+
+## Characteristic roots and vectors
+
+A scalar $\lambda$ is a **characteristic root** (eigenvalue) of a square matrix $A$ and $\mathbf{x}\neq\mathbf{0}$ a corresponding **characteristic vector** (eigenvector) if
+$$
+A\mathbf{x} = \lambda\mathbf{x}\quad\Longleftrightarrow\quad (A-\lambda I)\mathbf{x} = \mathbf{0}.
+$$ {#eq-eigen}
+
+A non-zero solution exists only if $|A-\lambda I| = 0$, the **characteristic equation**. For a $2\times2$ matrix it is
+$$
+\lambda^2 - (\operatorname{tr}A)\lambda + |A| = 0 .
+$$ {#eq-char2}
+
+### Properties of characteristic roots
+
+: Properties of eigenvalues {#tbl-eigenprops}
+
+| Matrix | Eigenvalues |
+|:---|:---|
+| $A$ | $\lambda_1,\dots,\lambda_n$ with $\sum\lambda_i = \operatorname{tr}A$, $\prod\lambda_i = \lvert A\rvert$ |
+| $A'$ | same as $A$ |
+| $kA$ | $k\lambda_i$ |
+| $A^m$ | $\lambda_i^m$ |
+| $A^{-1}$ | $1/\lambda_i$ |
+| $A+cI$ | $\lambda_i + c$ |
+| triangular / diagonal | the diagonal elements |
+| real symmetric | all real; eigenvectors for distinct roots orthogonal |
+| orthogonal | modulus 1 |
+| idempotent | 0 or 1 |
+| singular | at least one root is 0 |
+
+**Cayley–Hamilton theorem.** Every square matrix satisfies its own characteristic equation. It gives powers and the inverse of $A$ without direct computation.
+
+::: {#exm-mat-8}
+Find the characteristic roots and vectors of $A = \begin{bmatrix}4&1\\2&3\end{bmatrix}$.
+
+**Solution**
+
+By @eq-char2, $\lambda^2-7\lambda+10 = 0$, so $\lambda = 5, 2$.
+For $\lambda = 5$: $(A-5I)\mathbf{x} = \mathbf{0}$ gives $-x_1+x_2 = 0$, so $\mathbf{x} = (1,1)'$.
+For $\lambda = 2$: $2x_1+x_2 = 0$, so $\mathbf{x} = (1,-2)'$.
+Check: $\operatorname{tr}A = 7 = 5+2$ and $|A| = 10 = 5\times 2$.
+:::
+
+::: {#exm-mat-9}
+Use the Cayley–Hamilton theorem to find $A^{-1}$ for $A = \begin{bmatrix}1&2\\2&1\end{bmatrix}$.
+
+**Solution**
+
+The characteristic equation is $\lambda^2-2\lambda-3 = 0$, so $A^2-2A-3I = O$. Multiplying by $A^{-1}$: $A-2I-3A^{-1} = O$, hence
+$A^{-1} = \tfrac13(A-2I) = \tfrac13\begin{bmatrix}-1&2\\2&-1\end{bmatrix}$.
+:::
+
+::: {.callout-tip title="JRF Tip"}
+For eigenvalue MCQs, do not solve the characteristic equation unless you must. Check the trace (sum) and determinant (product) against each option first; usually only one option passes both tests.
+:::
+
+## Chapter Summary
+
+### Important formulae {.unnumbered}
+
+Reversal laws:
+$$(AB)' = B'A',\qquad (AB)^{-1} = B^{-1}A^{-1}$$
+
+Inverse:
+$$A^{-1} = \frac{\operatorname{adj}A}{|A|}$$
+
+Determinant identities ($n\times n$):
+$$|kA| = k^n|A|,\quad |AB| = |A||B|,\quad |\operatorname{adj}A| = |A|^{n-1}$$
+
+Cramer's rule:
+$$x_i = D_i/D$$
+
+Characteristic equation ($2\times2$):
+$$\lambda^2-(\operatorname{tr}A)\lambda+|A| = 0$$
+
+Eigenvalue sums and products:
+$$\sum\lambda_i = \operatorname{tr}A,\qquad \prod\lambda_i = |A|$$
+
+### Quick revision {.unnumbered}
+
+* $AB$ defined → columns of $A$ = rows of $B$; in general $AB\ne BA$.
+* $|A| = 0$ → singular → no inverse → rank $<n$ → zero is an eigenvalue.
+* Proportional rows → determinant zero.
+* $\rho(A) = \rho([A|\mathbf{b}]) = n$ → unique solution; $<n$ → infinitely many; unequal → none.
+* Homogeneous system → non-trivial solution iff $|A| = 0$.
+* Triangular matrix → eigenvalues on the diagonal.
+* Real symmetric → real eigenvalues; idempotent → eigenvalues 0/1 and rank = trace.
+
+## Practice MCQs
+
+Attempt each question before opening its **Solution**. Questions 1 to 22 cover the core results of this chapter; the rest are additional practice in the style of standard textbook exercises and earlier entrance papers.
+
+**1.** If $A$ is of order $2\times3$ and $B$ of order $3\times4$, the order of $AB$ is
+
+a. $3\times3$
+b. $2\times4$
+c. $4\times2$
+d. $AB$ is not defined
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(2\times3)(3\times4)$ gives $2\times4$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**2.** $(AB)'$ equals
+
+a. $A'B'$
+b. $AB'$
+c. $B'A'$
+d. $BA$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Reversal law, @eq-transpose.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**3.** The value of $\begin{vmatrix}2&1&3\\0&4&1\\1&2&5\end{vmatrix}$ is
+
+a. $25$
+b. $35$
+c. $-25$
+d. $13$
+
+:::: {.callout-note collapse="true" title="Solution"}
+See @exm-mat-2.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**4.** If $A$ is a $3\times3$ matrix with $|A| = 4$, then $|2A|$ is
+
+a. $8$
+b. $16$
+c. $64$
+d. $32$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$|kA| = k^n|A| = 2^3\times4 = 32$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**5.** If $A$ is a $3\times 3$ matrix with $|A| = 5$, then $|\operatorname{adj}A|$ is
+
+a. $5$
+b. $25$
+c. $125$
+d. $15$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$|\operatorname{adj}A| = |A|^{n-1} = 5^2 = 25$ (@eq-adjdet).
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**6.** The inverse of $\begin{bmatrix}2&1\\5&3\end{bmatrix}$ is
+
+a. $\begin{bmatrix}3&-1\\-5&2\end{bmatrix}$
+b. $\begin{bmatrix}3&1\\5&2\end{bmatrix}$
+c. $\begin{bmatrix}-3&1\\5&-2\end{bmatrix}$
+d. $\begin{bmatrix}2&-5\\-1&3\end{bmatrix}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$|A| = 6-5 = 1$; by @eq-inverse2 swap the diagonal and negate the off-diagonal.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**7.** The rank of $\begin{bmatrix}1&2&3\\2&4&6\\3&6&9\end{bmatrix}$ is
+
+a. $3$
+b. $2$
+c. $0$
+d. $1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Rows 2 and 3 are 2 and 3 times row 1, so only one independent row.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**8.** The determinant of a skew-symmetric matrix of odd order is
+
+a. $1$
+b. $0$
+c. $-1$
+d. a perfect square
+
+:::: {.callout-note collapse="true" title="Solution"}
+$|A| = |A'| = |-A| = (-1)^n|A| = -|A|$ for odd $n$, so $|A| = 0$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**9.** A system $A\mathbf{x} = \mathbf{b}$ of $n$ equations in $n$ unknowns has a unique solution if
+
+a. $|A| = 0$
+b. $\mathbf{b} = \mathbf{0}$
+c. $|A|\neq0$
+d. $A$ is symmetric
+
+:::: {.callout-note collapse="true" title="Solution"}
+Non-singular $A$ gives $\mathbf{x} = A^{-1}\mathbf{b}$, unique.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**10.** The homogeneous system $A\mathbf{x} = \mathbf{0}$ ($A$ square) has a non-trivial solution if and only if
+
+a. $|A|\neq0$
+b. $|A| = 0$
+c. $A$ is symmetric
+d. $A = I$
+
+:::: {.callout-note collapse="true" title="Solution"}
+A non-trivial solution needs $\rho(A)<n$, i.e. $|A| = 0$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**11.** The characteristic roots of $\begin{bmatrix}4&1\\2&3\end{bmatrix}$ are
+
+a. $5,2$
+b. $4,3$
+c. $6,1$
+d. $-5,-2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Trace 7, determinant 10; only $5,2$ has sum 7 and product 10.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**12.** The sum of the characteristic roots of $\begin{bmatrix}3&1&2\\0&5&1\\1&2&4\end{bmatrix}$ is
+
+a. $10$
+b. $11$
+c. $14$
+d. $12$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Sum of roots $=$ trace $= 3+5+4 = 12$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**13.** If $\lambda$ is a characteristic root of a non-singular matrix $A$, then a characteristic root of $A^{-1}$ is
+
+a. $\lambda$
+b. $1/\lambda$
+c. $-\lambda$
+d. $\lambda^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$A\mathbf{x} = \lambda\mathbf{x}\Rightarrow \mathbf{x} = \lambda A^{-1}\mathbf{x}\Rightarrow A^{-1}\mathbf{x} = \lambda^{-1}\mathbf{x}$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**14.** The product of the characteristic roots of $\begin{bmatrix}2&0&0\\1&3&0\\4&5&6\end{bmatrix}$ is
+
+a. $11$
+b. $30$
+c. $36$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Lower triangular: roots $2,3,6$, product $36 = |A|$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**15.** The characteristic roots of a real symmetric matrix are always
+
+a. real
+b. purely imaginary
+c. positive
+d. distinct
+
+:::: {.callout-note collapse="true" title="Solution"}
+A standard property of real symmetric matrices (@tbl-eigenprops). They need not be positive or distinct.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**16.** The statement "every square matrix satisfies its own characteristic equation" is
+
+a. Cramer's rule
+b. Sylvester's law
+c. Rouché's theorem
+d. the Cayley–Hamilton theorem
+
+:::: {.callout-note collapse="true" title="Solution"}
+Cayley–Hamilton theorem.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**17.** The system $x+y+z = 3$, $x+2y+3z = 4$, $2x+3y+4z = k$ is consistent when $k$ equals
+
+a. $5$
+b. $6$
+c. $7$
+d. any real number
+
+:::: {.callout-note collapse="true" title="Solution"}
+Row 3 of $A$ is row 1 + row 2, so we need $k = 3+4 = 7$ (@exm-mat-7).
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**18.** If $A$ is an orthogonal matrix, then $A^{-1}$ equals
+
+a. $A$
+b. $A'$
+c. $-A$
+d. $\operatorname{adj}A$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$AA' = I$ means $A' = A^{-1}$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**19.** The characteristic roots of an idempotent matrix are
+
+a. $0$ or $1$
+b. $\pm1$
+c. all equal to $1$
+d. any real numbers
+
+:::: {.callout-note collapse="true" title="Solution"}
+$A^2 = A$ gives $\lambda^2\mathbf{x} = \lambda\mathbf{x}$, so $\lambda^2 = \lambda$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**20.** If $A = \begin{bmatrix}1&2\\3&4\end{bmatrix}$, then $A^2$ is
+
+a. $\begin{bmatrix}1&4\\9&16\end{bmatrix}$
+b. $\begin{bmatrix}7&10\\15&22\end{bmatrix}$
+c. $\begin{bmatrix}7&15\\10&22\end{bmatrix}$
+d. $\begin{bmatrix}5&11\\11&25\end{bmatrix}$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Row 1: $(1+6,\ 2+8) = (7,10)$; row 2: $(3+12,\ 6+16) = (15,22)$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**21.** The matrix $\begin{bmatrix}x&2\\3&x\end{bmatrix}$ is singular when
+
+a. $x = \pm6$
+b. $x = \pm\sqrt5$
+c. $x = 0$
+d. $x = \pm\sqrt6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$x^2-6 = 0\Rightarrow x = \pm\sqrt6$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**22.** For an idempotent matrix $A$, the rank of $A$ equals
+
+a. $|A|$
+b. $\operatorname{tr}(A)$
+c. the order of $A$
+d. $1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+For idempotent matrices rank equals trace, since the eigenvalues are 0 or 1 and the number of unit roots is the rank.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**23.** If $A = \begin{bmatrix}2&3\\1&4\end{bmatrix}$, then $|A^2|$ is
+
+a. $10$
+b. $25$
+c. $5$
+d. $16$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$|A| = 8-3 = 5$ and $|A^2| = |A|^2 = 25$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**24.** If $A$ is a $3\times3$ matrix with $|A| = 2$, then $|\operatorname{adj}(\operatorname{adj}A)|$ is
+
+a. $4$
+b. $8$
+c. $16$
+d. $2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$|\operatorname{adj}A| = |A|^{n-1} = 4$; applying again, $|\operatorname{adj}(\operatorname{adj}A)| = 4^{2} = 16$. In general it is $|A|^{(n-1)^2}$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**25.** A square matrix with $A^2 = I$ is called
+
+a. idempotent
+b. nilpotent
+c. orthogonal
+d. involutory
+
+:::: {.callout-note collapse="true" title="Solution"}
+By definition. (Idempotent means $A^2 = A$; nilpotent means $A^k = O$.)
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**26.** The value of $\begin{vmatrix}1&2&3\\4&5&6\\7&8&9\end{vmatrix}$ is
+
+a. $0$
+b. $-3$
+c. $45$
+d. $15$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$R_3-R_2 = R_2-R_1 = (3,3,3)$, so the rows are dependent ($R_1-2R_2+R_3 = \mathbf{0}$).
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**27.** The inverse of $\operatorname{diag}(2,4,5)$ is
+
+a. $\operatorname{diag}(-2,-4,-5)$
+b. $\operatorname{diag}(5,4,2)$
+c. $\operatorname{diag}\left(\tfrac12,\tfrac14,\tfrac15\right)$
+d. $\tfrac{1}{40}\operatorname{diag}(2,4,5)$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The inverse of a non-singular diagonal matrix inverts each diagonal element.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**28.** The matrix $\begin{bmatrix}1&2\\3&k\end{bmatrix}$ is singular when $k$ equals
+
+a. $3$
+b. $-6$
+c. $2$
+d. $6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$k-6 = 0$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**29.** The Vandermonde determinant $\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}$ equals
+
+a. $(a-b)(b-c)(c-a)$
+b. $abc$
+c. $(a+b)(b+c)(c+a)$
+d. $a^2+b^2+c^2$
+
+:::: {.callout-note collapse="true" title="Solution"}
+It vanishes when any two of $a, b, c$ are equal, so it contains the factors $(a-b)(b-c)(c-a)$; comparing the coefficient of $bc^2$ fixes the constant as $1$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**30.** The rank of $\begin{bmatrix}1&2\\2&4\\3&6\end{bmatrix}$ is
+
+a. $2$
+b. $3$
+c. $1$
+d. $0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Every row is a multiple of $(1,2)$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**31.** The characteristic roots of $\begin{bmatrix}1&2\\0&3\end{bmatrix}$ are
+
+a. $1, 2$
+b. $1, 3$
+c. $2, 3$
+d. $0, 4$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The matrix is upper triangular, so its roots are the diagonal elements.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**32.** If the characteristic roots of $A$ are $2$ and $3$, those of $A+2I$ are
+
+a. $4, 5$
+b. $4, 6$
+c. $2, 3$
+d. $0, 1$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(A+2I)\mathbf{x} = (\lambda+2)\mathbf{x}$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**33.** If the characteristic roots of a $3\times3$ matrix $A$ are $1, 2, 3$, then $|A|$ is
+
+a. $6$
+b. $3$
+c. $0$
+d. $1/6$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The determinant is the product of the roots.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**34.** A characteristic vector of $\begin{bmatrix}2&1\\1&2\end{bmatrix}$ corresponding to the root $3$ is
+
+a. $(1,-1)'$
+b. $(1,0)'$
+c. $(1,1)'$
+d. $(2,1)'$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(A-3I)\mathbf{x} = \mathbf{0}$ gives $-x_1+x_2 = 0$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**35.** The system $x+y = 2$, $2x+2y = 5$ has
+
+a. a unique solution
+b. infinitely many solutions
+c. exactly two solutions
+d. no solution
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\rho(A) = 1$ but $\rho([A|\mathbf{b}]) = 2$; the lines are parallel and distinct.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**36.** If $AB = O$ and $A$ is non-singular, then
+
+a. $B = O$
+b. $B = I$
+c. $B$ is non-singular
+d. nothing can be said about $B$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Pre-multiply by $A^{-1}$: $B = A^{-1}O = O$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**37.** $(A^{-1})'$ equals
+
+a. $A'$
+b. $-A^{-1}$
+c. $(A')^{-1}$
+d. $A$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Transpose $AA^{-1} = I$: $(A^{-1})'A' = I$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**38.** If $A$ is skew-symmetric, then $A^2$ is
+
+a. skew-symmetric
+b. symmetric
+c. the null matrix
+d. the identity matrix
+
+:::: {.callout-note collapse="true" title="Solution"}
+$(A^2)' = (A')^2 = (-A)^2 = A^2$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**39.** The determinant of an orthogonal matrix is
+
+a. $0$
+b. always $1$
+c. $\pm1$
+d. any non-zero real number
+
+:::: {.callout-note collapse="true" title="Solution"}
+$|AA'| = |A|^2 = |I| = 1$.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**40.** Cramer's rule can be used to solve $A\mathbf{x} = \mathbf{b}$ only when
+
+a. $|A| = 0$
+b. $\mathbf{b} = \mathbf{0}$
+c. $A$ is symmetric
+d. $A$ is square and $|A|\neq0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+The rule divides by $D = |A|$.
+
+::: {.answer}
+**✓ Correct answer: d**
+:::
+::::
+
+* * *
+
+**41.** If $A = \begin{bmatrix}0&1\\0&0\end{bmatrix}$, then $A^2$ is
+
+a. $I$
+b. $A$
+c. the null matrix
+d. $-I$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Direct multiplication gives all zeros; $A$ is nilpotent of index 2.
+
+::: {.answer}
+**✓ Correct answer: c**
+:::
+::::
+
+* * *
+
+**42.** The characteristic equation of $\begin{bmatrix}1&2\\3&4\end{bmatrix}$ is
+
+a. $\lambda^2-5\lambda-2 = 0$
+b. $\lambda^2+5\lambda-2 = 0$
+c. $\lambda^2-5\lambda+2 = 0$
+d. $\lambda^2-4\lambda-2 = 0$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$\lambda^2-(\operatorname{tr}A)\lambda+|A| = \lambda^2-5\lambda+(4-6)$.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+**43.** The solution of $2x+y = 5$, $x-y = 1$ is
+
+a. $x = 1, y = 3$
+b. $x = 2, y = 1$
+c. $x = 3, y = 2$
+d. $x = 2, y = 3$
+
+:::: {.callout-note collapse="true" title="Solution"}
+Adding the equations: $3x = 6$, so $x = 2$ and $y = 1$.
+
+::: {.answer}
+**✓ Correct answer: b**
+:::
+::::
+
+* * *
+
+**44.** For any real matrix $A$, the rank of $A'A$ is
+
+a. equal to the rank of $A$
+b. always full
+c. twice the rank of $A$
+d. always less than the rank of $A$
+
+:::: {.callout-note collapse="true" title="Solution"}
+$A'A\mathbf{x} = \mathbf{0}\Rightarrow\mathbf{x}'A'A\mathbf{x} = \|A\mathbf{x}\|^2 = 0\Rightarrow A\mathbf{x} = \mathbf{0}$, so $A'A$ and $A$ have the same null space and hence the same rank. This is why $\mathbf{X}'\mathbf{X}$ in regression is invertible exactly when $\mathbf{X}$ has full column rank.
+
+::: {.answer}
+**✓ Correct answer: a**
+:::
+::::
+
+* * *
+
+## Answer key
+
+::: {.answer-key}
+`1.` (b) `2.` (c) `3.` (a) `4.` (d) `5.` (b) `6.` (a) `7.` (d) `8.` (b) `9.` (c) `10.` (b) `11.` (a) `12.` (d) `13.` (b) `14.` (c) `15.` (a) `16.` (d) `17.` (c) `18.` (b) `19.` (a) `20.` (b) `21.` (d) `22.` (b) `23.` (b) `24.` (c) `25.` (d) `26.` (a) `27.` (c) `28.` (d) `29.` (a) `30.` (c) `31.` (b) `32.` (a) `33.` (a) `34.` (c) `35.` (d) `36.` (a) `37.` (c) `38.` (b) `39.` (c) `40.` (d) `41.` (c) `42.` (a) `43.` (b) `44.` (a)
+:::
