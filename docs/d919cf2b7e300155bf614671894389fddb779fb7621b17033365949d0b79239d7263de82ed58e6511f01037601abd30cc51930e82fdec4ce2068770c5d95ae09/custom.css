@@ -1,2 +1,58 @@
 /* Make the collapsible "Solution" title clearly tappable on mobile */
 .callout.callout-style-default .callout-title { font-weight: 700; }
+
+/* ---------- Mobile reading ---------- */
+
+/* Formulas inside tables stay on one line; the table itself scrolls sideways. */
+main table td:has(mjx-container),
+main table td:has(mjx-container) mjx-container,
+main table td:has(mjx-container) mjx-container * {
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  /* Compact top bar: show only the current chapter, on one line. */
+  .quarto-secondary-nav .container-fluid {
+    flex-wrap: nowrap;
+  }
+  .quarto-secondary-nav .quarto-page-breadcrumbs {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .quarto-page-breadcrumbs .breadcrumb {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  .quarto-page-breadcrumbs .breadcrumb-item:not(:last-child) {
+    display: none;
+  }
+  .quarto-page-breadcrumbs .breadcrumb-item:last-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-left: 0;
+  }
+  .quarto-page-breadcrumbs .breadcrumb-item:last-child::before {
+    display: none;
+  }
+
+  /* Slightly smaller chapter titles so they do not fill the first screen. */
+  #title-block-header h1.title,
+  .quarto-title-block h1.title,
+  h1.title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  /* Comfortable tap target for the Solution toggles. */
+  .callout.callout-style-default .callout-header {
+    min-height: 44px;
+  }
+
+  /* Answer key: a little more air between entries. */
+  .answer-key {
+    line-height: 2;
+    word-spacing: 0.15em;
+  }
+}

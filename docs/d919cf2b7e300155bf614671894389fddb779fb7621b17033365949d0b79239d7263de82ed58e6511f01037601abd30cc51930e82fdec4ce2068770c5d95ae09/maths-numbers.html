@@ -91,16 +91,21 @@ main table.compact-data-table td {
 <script>
 // kable HTML cells retain $...$ delimiters; Pandoc's normal prose uses \(...\).
 // Support both without changing the table data, markup, or print rendering.
+// MathJax 4: break long formulas at operators so pages never scroll sideways on phones.
 window.MathJax = {
   tex: {
     inlineMath: { "[+]": [["$", "$"]] },
     processEscapes: true
+  },
+  output: {
+    displayOverflow: "linebreak",
+    linebreaks: { inline: true, width: "100%" }
   }
 };
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -439,7 +444,7 @@ Table&nbsp;1.1: The number system
 <h3 data-number="1.1.2" class="anchored" data-anchor-id="absolute-value-and-intervals"><span class="header-section-number">1.1.2</span> Absolute value and intervals</h3>
 <p><span id="eq-abs"><span class="math display">\[
 |x| = \begin{cases} x, &amp; x\ge 0\\ -x, &amp; x&lt;0\end{cases}
-\tag{1.1}\]</span></span></p>
+\qquad(1.1)\]</span></span></p>
 <p>Key properties: <span class="math inline">\(|xy| = |x||y|\)</span>, <span class="math inline">\(|x+y|\le |x|+|y|\)</span> (triangle inequality), <span class="math inline">\(\big||x|-|y|\big|\le |x-y|\)</span>, and <span class="math inline">\(|x-a|&lt;r \iff a-r&lt;x&lt;a+r\)</span>.</p>
 <div id="exm-num-3" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1.3</strong></span> Solve <span class="math inline">\(|2x-3| \le 5\)</span>.</p>
@@ -455,7 +460,7 @@ Table&nbsp;1.1: The number system
 <p>The equation <span class="math inline">\(x^2+1=0\)</span> has no real root. We introduce <span class="math inline">\(i\)</span> with <span class="math inline">\(i^2=-1\)</span> and define a <strong>complex number</strong> as <span class="math inline">\(z = a+ib\)</span> with <span class="math inline">\(a,b\in\mathbb{R}\)</span>. Here <span class="math inline">\(a = \operatorname{Re}(z)\)</span> is the real part and <span class="math inline">\(b = \operatorname{Im}(z)\)</span> the imaginary part. Two complex numbers are equal when both their real parts and their imaginary parts are equal.</p>
 <p><u><strong>Powers of <span class="math inline">\(i\)</span></strong></u> repeat with period 4: <span id="eq-ipowers"><span class="math display">\[
 i^{4k}=1,\quad i^{4k+1}=i,\quad i^{4k+2}=-1,\quad i^{4k+3}=-i .
-\tag{1.2}\]</span></span></p>
+\qquad(1.2)\]</span></span></p>
 <p><u><strong>Operations</strong></u>. For <span class="math inline">\(z_1 = a+ib\)</span>, <span class="math inline">\(z_2 = c+id\)</span>:</p>
 <ul>
 <li><span class="math inline">\(z_1\pm z_2 = (a\pm c) + i(b\pm d)\)</span></li>
@@ -468,7 +473,7 @@ i^{4k}=1,\quad i^{4k+1}=i,\quad i^{4k+2}=-1,\quad i^{4k+3}=-i .
 <p>The <strong>conjugate</strong> of <span class="math inline">\(z=a+ib\)</span> is <span class="math inline">\(\bar z = a-ib\)</span>; the <strong>modulus</strong> is <span class="math inline">\(|z| = \sqrt{a^2+b^2}\)</span>.</p>
 <p><span id="eq-modprops"><span class="math display">\[
 z\bar z = |z|^2,\qquad \overline{z_1 z_2}=\bar z_1\bar z_2,\qquad |z_1z_2| = |z_1||z_2|,\qquad \left|\frac{z_1}{z_2}\right| = \frac{|z_1|}{|z_2|}
-\tag{1.3}\]</span></span></p>
+\qquad(1.3)\]</span></span></p>
 <p>and the triangle inequality <span class="math inline">\(|z_1+z_2|\le|z_1|+|z_2|\)</span> holds.</p>
 <p>Plotting <span class="math inline">\(z=a+ib\)</span> as the point <span class="math inline">\((a,b)\)</span> in the <strong>Argand plane</strong>, <span class="math inline">\(|z|=r\)</span> is its distance from the origin and the <strong>argument</strong> <span class="math inline">\(\theta = \arg z\)</span> is the angle the line from the origin makes with the positive real axis. The <strong>principal argument</strong> lies in <span class="math inline">\((-\pi,\pi]\)</span>. With <span class="math inline">\(\alpha = \tan^{-1}|b/a|\)</span>:</p>
 <div id="tbl-arg" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -512,7 +517,7 @@ Table&nbsp;1.2: Principal argument by quadrant
 <h3 data-number="1.2.3" class="anchored" data-anchor-id="polar-and-exponential-forms"><span class="header-section-number">1.2.3</span> Polar and exponential forms</h3>
 <p>Since <span class="math inline">\(a = r\cos\theta\)</span> and <span class="math inline">\(b = r\sin\theta\)</span>, <span id="eq-polar"><span class="math display">\[
 z = r(\cos\theta + i\sin\theta) = re^{i\theta},
-\tag{1.4}\]</span></span></p>
+\qquad(1.4)\]</span></span></p>
 <p>using <strong>Euler’s formula</strong> <span class="math inline">\(e^{i\theta} = \cos\theta + i\sin\theta\)</span>. Multiplication multiplies moduli and adds arguments: <span class="math inline">\(r_1e^{i\theta_1}\cdot r_2e^{i\theta_2} = r_1r_2\,e^{i(\theta_1+\theta_2)}\)</span>.</p>
 <div id="exm-num-4" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1.4</strong></span> Write <span class="math inline">\(z = -1+i\sqrt3\)</span> in polar form.</p>
@@ -529,7 +534,7 @@ z = r(\cos\theta + i\sin\theta) = re^{i\theta},
 <h3 data-number="1.2.4" class="anchored" data-anchor-id="square-root-of-a-complex-number"><span class="header-section-number">1.2.4</span> Square root of a complex number</h3>
 <p>To find <span class="math inline">\(\sqrt{a+ib}\)</span>, put <span class="math inline">\(\sqrt{a+ib} = x+iy\)</span>, square and equate parts: <span class="math inline">\(x^2-y^2 = a\)</span>, <span class="math inline">\(2xy = b\)</span>. Using <span class="math inline">\(x^2+y^2 = |a+ib|\)</span>, <span id="eq-sqrtz"><span class="math display">\[
 x^2 = \frac{|z|+a}{2},\qquad y^2 = \frac{|z|-a}{2},
-\tag{1.5}\]</span></span></p>
+\qquad(1.5)\]</span></span></p>
 <p>with the signs of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> chosen so that <span class="math inline">\(xy\)</span> has the sign of <span class="math inline">\(b\)</span>.</p>
 <div id="exm-num-6" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1.6</strong></span> Find the square roots of <span class="math inline">\(-15-8i\)</span>.</p>
@@ -541,10 +546,10 @@ x^2 = \frac{|z|+a}{2},\qquad y^2 = \frac{|z|-a}{2},
 <h3 data-number="1.2.5" class="anchored" data-anchor-id="cube-roots-of-unity"><span class="header-section-number">1.2.5</span> Cube roots of unity</h3>
 <p>The roots of <span class="math inline">\(z^3=1\)</span> are <span class="math inline">\(1,\ \omega,\ \omega^2\)</span> where <span id="eq-omega"><span class="math display">\[
 \omega = \frac{-1+i\sqrt3}{2} = e^{2\pi i/3},\qquad \omega^2 = \frac{-1-i\sqrt3}{2} = \bar\omega .
-\tag{1.6}\]</span></span></p>
+\qquad(1.6)\]</span></span></p>
 <p><span id="eq-omegaprops"><span class="math display">\[
 1+\omega+\omega^2 = 0,\qquad \omega^3 = 1 .
-\tag{1.7}\]</span></span></p>
+\qquad(1.7)\]</span></span></p>
 <p>Consequences used constantly in MCQs: <span class="math inline">\(1+\omega = -\omega^2\)</span>, <span class="math inline">\(1+\omega^2 = -\omega\)</span>, <span class="math inline">\(\omega+\omega^2 = -1\)</span>, and <span class="math inline">\(1+\omega^n+\omega^{2n}\)</span> equals <span class="math inline">\(3\)</span> if <span class="math inline">\(3\mid n\)</span> and <span class="math inline">\(0\)</span> otherwise.</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="JRF Tip">
 <div class="callout-header d-flex align-content-center">
@@ -635,11 +640,11 @@ Table&nbsp;1.3: Nature of roots of a quadratic with real coefficients
 <h3 data-number="1.3.3" class="anchored" data-anchor-id="relations-between-roots-and-coefficients"><span class="header-section-number">1.3.3</span> Relations between roots and coefficients</h3>
 <p>If <span class="math inline">\(\alpha_1,\dots,\alpha_n\)</span> are the roots of <span class="math inline">\(a_0x^n + a_1x^{n-1}+\dots+a_n=0\)</span>, then <span id="eq-vieta"><span class="math display">\[
 \sum \alpha_i = -\frac{a_1}{a_0},\quad \sum_{i&lt;j}\alpha_i\alpha_j = \frac{a_2}{a_0},\quad \sum_{i&lt;j&lt;k}\alpha_i\alpha_j\alpha_k = -\frac{a_3}{a_0},\ \dots,\quad \prod\alpha_i = (-1)^n\frac{a_n}{a_0}.
-\tag{1.8}\]</span></span></p>
+\qquad(1.8)\]</span></span></p>
 <p>For a quadratic: <span class="math inline">\(\alpha+\beta = -b/a\)</span>, <span class="math inline">\(\alpha\beta = c/a\)</span>. For a cubic <span class="math inline">\(ax^3+bx^2+cx+d=0\)</span>: <span class="math inline">\(\sum\alpha = -b/a\)</span>, <span class="math inline">\(\sum\alpha\beta = c/a\)</span>, <span class="math inline">\(\alpha\beta\gamma = -d/a\)</span>.</p>
 <p>Symmetric functions are then found from identities such as <span id="eq-sumsq"><span class="math display">\[
 \alpha^2+\beta^2 = (\alpha+\beta)^2-2\alpha\beta,\qquad \sum\alpha^2 = \Big(\sum\alpha\Big)^2 - 2\sum\alpha\beta .
-\tag{1.9}\]</span></span></p>
+\qquad(1.9)\]</span></span></p>
 <div id="exm-num-9" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1.9</strong></span> If <span class="math inline">\(\alpha,\beta,\gamma\)</span> are the roots of <span class="math inline">\(x^3-6x^2+11x-6=0\)</span>, find <span class="math inline">\(\sum\alpha^2\)</span> and <span class="math inline">\(\sum \dfrac1\alpha\)</span>.</p>
 <p><strong>Solution</strong></p>
@@ -690,10 +695,10 @@ Historical Insights
 <h3 data-number="1.4.1" class="anchored" data-anchor-id="statement"><span class="header-section-number">1.4.1</span> Statement</h3>
 <p>For any integer <span class="math inline">\(n\)</span> (and, for one value of the power, any rational <span class="math inline">\(n\)</span>), <span id="eq-demoivre"><span class="math display">\[
 (\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta .
-\tag{1.10}\]</span></span></p>
+\qquad(1.10)\]</span></span></p>
 <p>In exponential form this is just <span class="math inline">\((e^{i\theta})^n = e^{in\theta}\)</span>. Useful companions: <span id="eq-demoivre2"><span class="math display">\[
 (\cos\theta - i\sin\theta)^n = \cos n\theta - i\sin n\theta,\qquad \frac{1}{\cos\theta+i\sin\theta} = \cos\theta - i\sin\theta .
-\tag{1.11}\]</span></span></p>
+\qquad(1.11)\]</span></span></p>
 <p><u><strong>Proof for positive integers (induction)</strong></u>. True for <span class="math inline">\(n=1\)</span>. If it holds for <span class="math inline">\(n=k\)</span>, then <span class="math inline">\((\cos\theta+i\sin\theta)^{k+1} = (\cos k\theta + i \sin k\theta)(\cos\theta+i\sin\theta) = \cos(k+1)\theta + i\sin(k+1)\theta\)</span> by the addition formulas.</p>
 </section>
 <section id="application-1-powers" class="level3" data-number="1.4.2">
@@ -712,8 +717,8 @@ Historical Insights
 <section id="application-2-nth-roots" class="level3" data-number="1.4.3">
 <h3 data-number="1.4.3" class="anchored" data-anchor-id="application-2-nth-roots"><span class="header-section-number">1.4.3</span> Application 2: <span class="math inline">\(n\)</span>th roots</h3>
 <p>Every non-zero <span class="math inline">\(z = re^{i\theta}\)</span> has exactly <span class="math inline">\(n\)</span> distinct <span class="math inline">\(n\)</span>th roots <span id="eq-nthroots"><span class="math display">\[
-z^{1/n} = r^{1/n}\left[\cos\frac{\theta+2k\pi}{n} + i\sin\frac{\theta+2k\pi}{n}\right],\qquad k = 0,1,\dots,n-1 .
-\tag{1.12}\]</span></span></p>
+z^{1/n} = r^{1/n}\Big[\cos\frac{\theta+2k\pi}{n} + i\sin\frac{\theta+2k\pi}{n}\Big],\qquad k = 0,1,\dots,n-1 .
+\qquad(1.12)\]</span></span></p>
 <p>They lie on a circle of radius <span class="math inline">\(r^{1/n}\)</span> and divide it into <span class="math inline">\(n\)</span> equal arcs.</p>
 <p><u><strong>The <span class="math inline">\(n\)</span>th roots of unity</strong></u> are <span class="math inline">\(1, \alpha, \alpha^2,\dots,\alpha^{n-1}\)</span> with <span class="math inline">\(\alpha = e^{2\pi i/n}\)</span>. They are the roots of <span class="math inline">\(x^n-1=0\)</span>, so by <a href="#eq-vieta" class="quarto-xref">Equation&nbsp;<span>1.8</span></a>:</p>
 <ul>
@@ -735,7 +740,7 @@ z^{1/n} = r^{1/n}\left[\cos\frac{\theta+2k\pi}{n} + i\sin\frac{\theta+2k\pi}{n}\
 <h3 data-number="1.4.4" class="anchored" data-anchor-id="application-3-multiple-angle-formulas"><span class="header-section-number">1.4.4</span> Application 3: multiple-angle formulas</h3>
 <p>Expand <span class="math inline">\((\cos\theta+i\sin\theta)^n\)</span> by the binomial theorem and equate real and imaginary parts with <span class="math inline">\(\cos n\theta + i\sin n\theta\)</span>. For <span class="math inline">\(n=3\)</span>, writing <span class="math inline">\(c=\cos\theta\)</span>, <span class="math inline">\(s = \sin\theta\)</span>: <span class="math inline">\((c+is)^3 = c^3 + 3ic^2s - 3cs^2 - is^3\)</span>, hence <span id="eq-triple"><span class="math display">\[
 \cos3\theta = 4\cos^3\theta-3\cos\theta,\qquad \sin3\theta = 3\sin\theta-4\sin^3\theta .
-\tag{1.13}\]</span></span></p>
+\qquad(1.13)\]</span></span></p>
 <p>Conversely, with <span class="math inline">\(z = e^{i\theta}\)</span>, <span class="math inline">\(\ 2\cos\theta = z + z^{-1}\)</span> and <span class="math inline">\(2i\sin\theta = z - z^{-1}\)</span>, which expresses powers of <span class="math inline">\(\cos\theta\)</span> in terms of multiple angles, e.g.&nbsp;<span class="math inline">\(\cos^3\theta = \tfrac14(\cos3\theta+3\cos\theta)\)</span>.</p>
 </section>
 </section>
@@ -1935,7 +1940,6 @@ Solution
 <div class="answer-key">
 <p><code>1.</code> (c) <code>2.</code> (b) <code>3.</code> (c) <code>4.</code> (d) <code>5.</code> (c) <code>6.</code> (b) <code>7.</code> (d) <code>8.</code> (b) <code>9.</code> (d) <code>10.</code> (b) <code>11.</code> (c) <code>12.</code> (d) <code>13.</code> (a) <code>14.</code> (c) <code>15.</code> (b) <code>16.</code> (d) <code>17.</code> (b) <code>18.</code> (c) <code>19.</code> (a) <code>20.</code> (d) <code>21.</code> (c) <code>22.</code> (a) <code>23.</code> (a) <code>24.</code> (c) <code>25.</code> (b) <code>26.</code> (d) <code>27.</code> (a) <code>28.</code> (b) <code>29.</code> (d) <code>30.</code> (a) <code>31.</code> (c) <code>32.</code> (d) <code>33.</code> (a) <code>34.</code> (c) <code>35.</code> (b) <code>36.</code> (d) <code>37.</code> (a) <code>38.</code> (c) <code>39.</code> (d) <code>40.</code> (a) <code>41.</code> (b) <code>42.</code> (d) <code>43.</code> (a)</p>
 </div>
-
 
 
 </section>

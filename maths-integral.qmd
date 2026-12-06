@@ -35,7 +35,7 @@ Evaluate (i) $\int\dfrac{2x}{1+x^2}dx$; (ii) $\int\dfrac{dx}{x\log x}$.
 ### Integration by parts
 
 $$
-\int u\,v\,dx = u\int v\,dx-\int\left(u'\int v\,dx\right)dx .
+\int u\,v\,dx = u\int v\,dx-\int\Big(u'\int v\,dx\Big)dx .
 $$ {#eq-byparts}
 
 Choose $u$ as the function that comes first in **ILATE**: Inverse trigonometric, Logarithmic, Algebraic, Trigonometric, Exponential. A useful special result is
@@ -103,7 +103,8 @@ $$ {#eq-gamma}
 Its key properties are
 $$
 \begin{aligned}
-&\Gamma(n+1) = n\,\Gamma(n),\qquad \Gamma(n+1) = n!\ \ (n = 0,1,2,\dots),\\
+&\Gamma(n+1) = n\,\Gamma(n),\\
+&\Gamma(n+1) = n!\quad (n = 0,1,2,\dots),\\
 &\Gamma(1) = 1,\qquad \Gamma\left(\tfrac12\right) = \sqrt\pi .
 \end{aligned}
 $$ {#eq-gammaprops}

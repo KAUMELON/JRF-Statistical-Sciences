@@ -18,10 +18,15 @@ main table.compact-data-table td {
 <script>
 // kable HTML cells retain $...$ delimiters; Pandoc's normal prose uses \(...\).
 // Support both without changing the table data, markup, or print rendering.
+// MathJax 4: break long formulas at operators so pages never scroll sideways on phones.
 window.MathJax = {
   tex: {
     inlineMath: { "[+]": [["$", "$"]] },
     processEscapes: true
+  },
+  output: {
+    displayOverflow: "linebreak",
+    linebreaks: { inline: true, width: "100%" }
   }
 };
 </script>

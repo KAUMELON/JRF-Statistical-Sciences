@@ -91,16 +91,21 @@ main table.compact-data-table td {
 <script>
 // kable HTML cells retain $...$ delimiters; Pandoc's normal prose uses \(...\).
 // Support both without changing the table data, markup, or print rendering.
+// MathJax 4: break long formulas at operators so pages never scroll sideways on phones.
 window.MathJax = {
   tex: {
     inlineMath: { "[+]": [["$", "$"]] },
     processEscapes: true
+  },
+  output: {
+    displayOverflow: "linebreak",
+    linebreaks: { inline: true, width: "100%" }
   }
 };
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -341,10 +346,10 @@ window.Quarto = {
 <h2 data-number="8.1" class="anchored" data-anchor-id="partial-derivatives"><span class="header-section-number">8.1</span> Partial derivatives</h2>
 <p>For <span class="math inline">\(z = f(x,y)\)</span>, the <strong>partial derivative</strong> with respect to <span class="math inline">\(x\)</span> is the ordinary derivative taken with <span class="math inline">\(y\)</span> held constant: <span id="eq-partial"><span class="math display">\[
 \frac{\partial z}{\partial x} = f_x = \lim_{h\to0}\frac{f(x+h,y)-f(x,y)}{h},
-\tag{8.1}\]</span></span></p>
+\qquad(8.1)\]</span></span></p>
 <p>and similarly for <span class="math inline">\(f_y\)</span>. Second-order partials are <span class="math inline">\(f_{xx} = \dfrac{\partial^2f}{\partial x^2}\)</span>, <span class="math inline">\(f_{yy}\)</span>, and the <strong>mixed</strong> partials <span class="math inline">\(f_{xy} = \dfrac{\partial^2f}{\partial y\,\partial x}\)</span>, <span class="math inline">\(f_{yx}\)</span>. When these are continuous (as for all functions met in practice), <span id="eq-mixed"><span class="math display">\[
 f_{xy} = f_{yx}\quad\text{(Schwarz's or Clairaut's theorem).}
-\tag{8.2}\]</span></span></p>
+\qquad(8.2)\]</span></span></p>
 <p>Monge’s notation is common in exam questions: <span class="math inline">\(p = z_x\)</span>, <span class="math inline">\(q = z_y\)</span>, <span class="math inline">\(r = z_{xx}\)</span>, <span class="math inline">\(s = z_{xy}\)</span>, <span class="math inline">\(t = z_{yy}\)</span>.</p>
 <div id="exm-par-1" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8.1</strong></span> For <span class="math inline">\(z = x^3y^2+\sin(xy)\)</span>, find <span class="math inline">\(z_x\)</span>, <span class="math inline">\(z_y\)</span> and verify <span class="math inline">\(z_{xy} = z_{yx}\)</span>.</p>
@@ -357,13 +362,13 @@ f_{xy} = f_{yx}\quad\text{(Schwarz's or Clairaut's theorem).}
 <p><span class="math inline">\(f(x,y)\)</span> is <strong>homogeneous of degree <span class="math inline">\(n\)</span></strong> if <span class="math inline">\(f(tx,ty) = t^nf(x,y)\)</span> for all <span class="math inline">\(t&gt;0\)</span>; equivalently <span class="math inline">\(f = x^n\phi(y/x)\)</span>. Examples: <span class="math inline">\(x^3+3x^2y+y^3\)</span> (degree 3), <span class="math inline">\(\dfrac{x^2+y^2}{x+y}\)</span> (degree 1), <span class="math inline">\(\dfrac{x+y}{\sqrt x+\sqrt y}\)</span> (degree <span class="math inline">\(\tfrac12\)</span>), <span class="math inline">\(\dfrac{x}{y}\)</span> (degree 0).</p>
 <p><strong>Euler’s theorem.</strong> If <span class="math inline">\(u\)</span> is homogeneous of degree <span class="math inline">\(n\)</span>, <span id="eq-euler1"><span class="math display">\[
 x\frac{\partial u}{\partial x}+y\frac{\partial u}{\partial y} = nu,
-\tag{8.3}\]</span></span></p>
+\qquad(8.3)\]</span></span></p>
 <p><span id="eq-euler2"><span class="math display">\[
 x^2u_{xx}+2xyu_{xy}+y^2u_{yy} = n(n-1)u .
-\tag{8.4}\]</span></span></p>
+\qquad(8.4)\]</span></span></p>
 <p><u><strong>Extension</strong></u>. If <span class="math inline">\(u\)</span> itself is not homogeneous but <span class="math inline">\(F(u)\)</span> is homogeneous of degree <span class="math inline">\(n\)</span>, then <span id="eq-euler3"><span class="math display">\[
 xu_x+yu_y = n\frac{F(u)}{F'(u)} .
-\tag{8.5}\]</span></span></p>
+\qquad(8.5)\]</span></span></p>
 <div class="callout callout-style-default callout-important callout-titled" title="Note: link to statistics and economics">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -392,14 +397,14 @@ Note: link to statistics and economics
 <h2 data-number="8.3" class="anchored" data-anchor-id="composite-functions-and-total-derivatives"><span class="header-section-number">8.3</span> Composite functions and total derivatives</h2>
 <p><u><strong>Chain rule, one parameter</strong></u>. If <span class="math inline">\(z = f(x,y)\)</span> with <span class="math inline">\(x = x(t)\)</span> and <span class="math inline">\(y = y(t)\)</span>, the <strong>total derivative</strong> is <span id="eq-totalderiv"><span class="math display">\[
 \frac{dz}{dt} = \frac{\partial z}{\partial x}\frac{dx}{dt}+\frac{\partial z}{\partial y}\frac{dy}{dt} .
-\tag{8.6}\]</span></span></p>
+\qquad(8.6)\]</span></span></p>
 <p><u><strong>Chain rule, two parameters</strong></u>. If <span class="math inline">\(x = x(u,v)\)</span> and <span class="math inline">\(y = y(u,v)\)</span>, then <span id="eq-chain2"><span class="math display">\[
 \frac{\partial z}{\partial u} = \frac{\partial z}{\partial x}\frac{\partial x}{\partial u}+\frac{\partial z}{\partial y}\frac{\partial y}{\partial u},
-\tag{8.7}\]</span></span></p>
+\qquad(8.7)\]</span></span></p>
 <p>and similarly for <span class="math inline">\(\partial z/\partial v\)</span>.</p>
 <p><u><strong>Total differential</strong></u>. <span id="eq-totaldiff"><span class="math display">\[
 dz = \frac{\partial z}{\partial x}dx+\frac{\partial z}{\partial y}dy .
-\tag{8.8}\]</span></span></p>
+\qquad(8.8)\]</span></span></p>
 <p>It approximates the change in <span class="math inline">\(z\)</span> for small changes <span class="math inline">\(dx, dy\)</span>, which is the basis of error propagation.</p>
 <div id="exm-par-4" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8.4</strong></span> If <span class="math inline">\(z = xy\)</span> with <span class="math inline">\(x = t^2\)</span>, <span class="math inline">\(y = e^t\)</span>, find <span class="math inline">\(dz/dt\)</span>.</p>
@@ -415,7 +420,7 @@ dz = \frac{\partial z}{\partial x}dx+\frac{\partial z}{\partial y}dy .
 <h3 data-number="8.3.1" class="anchored" data-anchor-id="implicit-functions"><span class="header-section-number">8.3.1</span> Implicit functions</h3>
 <p>If <span class="math inline">\(f(x,y) = 0\)</span> defines <span class="math inline">\(y\)</span> as a function of <span class="math inline">\(x\)</span>, differentiating <span class="math inline">\(f\)</span> totally gives <span class="math inline">\(f_x+f_y\dfrac{dy}{dx} = 0\)</span>, so <span id="eq-implicit"><span class="math display">\[
 \frac{dy}{dx} = -\frac{f_x}{f_y}\qquad(f_y\neq0).
-\tag{8.9}\]</span></span></p>
+\qquad(8.9)\]</span></span></p>
 <div id="exm-par-6" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8.6</strong></span> Find <span class="math inline">\(dy/dx\)</span> for the folium <span class="math inline">\(x^3+y^3 = 3axy\)</span>.</p>
 <p><strong>Solution</strong></p>
@@ -427,7 +432,7 @@ dz = \frac{\partial z}{\partial x}dx+\frac{\partial z}{\partial y}dy .
 <h2 data-number="8.4" class="anchored" data-anchor-id="change-of-variables-and-jacobians"><span class="header-section-number">8.4</span> Change of variables and Jacobians</h2>
 <p>If <span class="math inline">\(u = u(x,y)\)</span> and <span class="math inline">\(v = v(x,y)\)</span>, the <strong>Jacobian</strong> of <span class="math inline">\((u,v)\)</span> with respect to <span class="math inline">\((x,y)\)</span> is <span id="eq-jacobian"><span class="math display">\[
 J = \frac{\partial(u,v)}{\partial(x,y)} = \begin{vmatrix}u_x &amp; u_y\\ v_x &amp; v_y\end{vmatrix} .
-\tag{8.10}\]</span></span></p>
+\qquad(8.10)\]</span></span></p>
 <p>The definition extends to <span class="math inline">\(n\)</span> functions of <span class="math inline">\(n\)</span> variables as an <span class="math inline">\(n\times n\)</span> determinant.</p>
 <p><u><strong>Properties</strong></u></p>
 <ol type="1">
@@ -437,7 +442,7 @@ J = \frac{\partial(u,v)}{\partial(x,y)} = \begin{vmatrix}u_x &amp; u_y\\ v_x &am
 </ol>
 <p><u><strong>Polar coordinates</strong></u>. With <span class="math inline">\(x = r\cos\theta\)</span>, <span class="math inline">\(y = r\sin\theta\)</span>, <span id="eq-polarjac"><span class="math display">\[
 \frac{\partial(x,y)}{\partial(r,\theta)} = \begin{vmatrix}\cos\theta &amp; -r\sin\theta\\ \sin\theta &amp; r\cos\theta\end{vmatrix} = r,
-\tag{8.11}\]</span></span></p>
+\qquad(8.11)\]</span></span></p>
 <p>so that <span class="math inline">\(dx\,dy = r\,dr\,d\theta\)</span>. For spherical polar coordinates the Jacobian is <span class="math inline">\(r^2\sin\theta\)</span>.</p>
 <div class="callout callout-style-default callout-important callout-titled" title="Note: link to statistics">
 <div class="callout-header d-flex align-content-center">
@@ -1639,7 +1644,6 @@ Solution
 <div class="answer-key">
 <p><code>1.</code> (b) <code>2.</code> (c) <code>3.</code> (a) <code>4.</code> (d) <code>5.</code> (b) <code>6.</code> (c) <code>7.</code> (a) <code>8.</code> (d) <code>9.</code> (b) <code>10.</code> (a) <code>11.</code> (d) <code>12.</code> (c) <code>13.</code> (b) <code>14.</code> (c) <code>15.</code> (b) <code>16.</code> (d) <code>17.</code> (a) <code>18.</code> (c) <code>19.</code> (b) <code>20.</code> (d) <code>21.</code> (a) <code>22.</code> (d) <code>23.</code> (b) <code>24.</code> (c) <code>25.</code> (a) <code>26.</code> (c) <code>27.</code> (b) <code>28.</code> (b) <code>29.</code> (c) <code>30.</code> (a) <code>31.</code> (b) <code>32.</code> (b) <code>33.</code> (c) <code>34.</code> (a) <code>35.</code> (d) <code>36.</code> (b) <code>37.</code> (d) <code>38.</code> (a) <code>39.</code> (b) <code>40.</code> (d)</p>
 </div>
-
 
 
 </section>

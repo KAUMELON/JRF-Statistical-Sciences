@@ -91,16 +91,21 @@ main table.compact-data-table td {
 <script>
 // kable HTML cells retain $...$ delimiters; Pandoc's normal prose uses \(...\).
 // Support both without changing the table data, markup, or print rendering.
+// MathJax 4: break long formulas at operators so pages never scroll sideways on phones.
 window.MathJax = {
   tex: {
     inlineMath: { "[+]": [["$", "$"]] },
     processEscapes: true
+  },
+  output: {
+    displayOverflow: "linebreak",
+    linebreaks: { inline: true, width: "100%" }
   }
 };
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -345,7 +350,7 @@ window.Quarto = {
 <p>A vector in <span class="math inline">\(\mathbb{R}^n\)</span> is an ordered <span class="math inline">\(n\)</span>-tuple <span class="math inline">\(\mathbf{u} = (u_1,\dots,u_n)\)</span>. Addition and scalar multiplication are component-wise: <span class="math inline">\(\mathbf{u}+\mathbf{v} = (u_1+v_1,\dots,u_n+v_n)\)</span>, <span class="math inline">\(\ c\mathbf{u} = (cu_1,\dots,cu_n)\)</span>.</p>
 <p><u><strong>Dot (inner) product, norm and angle</strong></u>. <span id="eq-dot"><span class="math display">\[
 \mathbf{u}\cdot\mathbf{v} = \sum_{i=1}^n u_iv_i,\qquad \|\mathbf{u}\| = \sqrt{\mathbf{u}\cdot\mathbf{u}},\qquad \cos\theta = \frac{\mathbf{u}\cdot\mathbf{v}}{\|\mathbf{u}\|\,\|\mathbf{v}\|} .
-\tag{3.1}\]</span></span></p>
+\qquad(3.1)\]</span></span></p>
 <p>The <strong>Cauchy–Schwarz inequality</strong> <span class="math inline">\(|\mathbf{u}\cdot\mathbf{v}|\le\|\mathbf{u}\|\,\|\mathbf{v}\|\)</span> guarantees <span class="math inline">\(|\cos\theta|\le1\)</span>. Applied to deviations from the mean, it is exactly the statement <span class="math inline">\(-1\le r\le 1\)</span> for the correlation coefficient. The <strong>triangle inequality</strong> is <span class="math inline">\(\|\mathbf{u}+\mathbf{v}\|\le\|\mathbf{u}\|+\|\mathbf{v}\|\)</span>.</p>
 <div id="exm-vec-1" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.1</strong></span> Find the angle between <span class="math inline">\(\mathbf{u} = (1,2,2)\)</span> and <span class="math inline">\(\mathbf{v} = (2,-1,2)\)</span>.</p>
@@ -373,7 +378,7 @@ window.Quarto = {
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="subspaces"><span class="header-section-number">3.2.1</span> Subspaces</h3>
 <p>A non-empty subset <span class="math inline">\(W\subseteq V\)</span> is a <strong>subspace</strong> if it is itself a vector space under the same operations. The quick test is <span id="eq-subspace"><span class="math display">\[
 \mathbf{u},\mathbf{v}\in W,\ a,b\in\mathbb{R}\ \Longrightarrow\ a\mathbf{u}+b\mathbf{v}\in W .
-\tag{3.2}\]</span></span></p>
+\qquad(3.2)\]</span></span></p>
 <p>Every subspace must contain <span class="math inline">\(\mathbf{0}\)</span>; this is the fastest way to rule a set out.</p>
 <div id="exm-vec-2" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.2</strong></span> Which of the following are subspaces of <span class="math inline">\(\mathbb{R}^3\)</span>? (i) <span class="math inline">\(W_1 = \{(x,y,z): x+y+z = 0\}\)</span>; (ii) <span class="math inline">\(W_2 = \{(x,y,z): x+y+z = 1\}\)</span>; (iii) <span class="math inline">\(W_3 = \{(x,y,z): z = x^2\}\)</span>.</p>
@@ -387,7 +392,7 @@ window.Quarto = {
 <p>A <strong>linear combination</strong> of <span class="math inline">\(\mathbf{v}_1,\dots,\mathbf{v}_k\)</span> is <span class="math inline">\(c_1\mathbf{v}_1+\dots+c_k\mathbf{v}_k\)</span>. The <strong>span</strong> of the vectors is the set of all their linear combinations; it is always a subspace.</p>
 <p>The vectors are <strong>linearly independent</strong> if <span id="eq-linind"><span class="math display">\[
 c_1\mathbf{v}_1+c_2\mathbf{v}_2+\dots+c_k\mathbf{v}_k = \mathbf{0}\ \Longrightarrow\ c_1 = c_2 = \dots = c_k = 0,
-\tag{3.3}\]</span></span></p>
+\qquad(3.3)\]</span></span></p>
 <p>and <strong>linearly dependent</strong> otherwise, i.e.&nbsp;when one of them can be written as a combination of the others.</p>
 <p>Useful facts:</p>
 <ul>
@@ -491,17 +496,17 @@ JRF Tip
 <p>Vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> are <strong>orthogonal</strong> if <span class="math inline">\(\mathbf{u}\cdot\mathbf{v} = 0\)</span>. A set of non-zero, pairwise orthogonal vectors is automatically linearly independent. If, in addition, each vector has norm 1, the set is <strong>orthonormal</strong>.</p>
 <p>For orthogonal vectors the <strong>Pythagorean theorem</strong> holds: <span id="eq-pythag"><span class="math display">\[
 \|\mathbf{u}+\mathbf{v}\|^2 = \|\mathbf{u}\|^2+\|\mathbf{v}\|^2 .
-\tag{3.4}\]</span></span></p>
+\qquad(3.4)\]</span></span></p>
 <p>This is the geometry behind the partition of the total sum of squares into orthogonal components in ANOVA.</p>
 <p><u><strong>Orthogonal projection</strong></u>. The projection of <span class="math inline">\(\mathbf{v}\)</span> on <span class="math inline">\(\mathbf{u}\)</span> is <span id="eq-proj"><span class="math display">\[
 \operatorname{proj}_{\mathbf{u}}\mathbf{v} = \frac{\mathbf{u}\cdot\mathbf{v}}{\mathbf{u}\cdot\mathbf{u}}\,\mathbf{u} .
-\tag{3.5}\]</span></span></p>
+\qquad(3.5)\]</span></span></p>
 <p>Projecting a data vector <span class="math inline">\(\mathbf{y}\)</span> on <span class="math inline">\(\mathbf{1} = (1,\dots,1)\)</span> gives <span class="math inline">\(\bar y\,\mathbf{1}\)</span>, and <span class="math inline">\(\mathbf{y}-\bar y\mathbf{1}\)</span> (the deviations) is orthogonal to <span class="math inline">\(\mathbf{1}\)</span>, which is why deviations from the mean sum to zero.</p>
 <section id="gramschmidt-orthogonalisation" class="level3" data-number="3.5.1">
 <h3 data-number="3.5.1" class="anchored" data-anchor-id="gramschmidt-orthogonalisation"><span class="header-section-number">3.5.1</span> Gram–Schmidt orthogonalisation</h3>
 <p>Given independent <span class="math inline">\(\mathbf{v}_1,\dots,\mathbf{v}_k\)</span>, an orthogonal set spanning the same space is <span id="eq-gramschmidt"><span class="math display">\[
 \mathbf{u}_1 = \mathbf{v}_1,\qquad \mathbf{u}_j = \mathbf{v}_j - \sum_{i&lt;j}\operatorname{proj}_{\mathbf{u}_i}\mathbf{v}_j ,
-\tag{3.6}\]</span></span></p>
+\qquad(3.6)\]</span></span></p>
 <p>and dividing each <span class="math inline">\(\mathbf{u}_j\)</span> by its norm makes the set orthonormal.</p>
 <div id="exm-vec-6" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.6</strong></span> Orthonormalise <span class="math inline">\(\mathbf{v}_1 = (1,1,0)\)</span>, <span class="math inline">\(\mathbf{v}_2 = (1,0,1)\)</span>.</p>
@@ -1573,7 +1578,6 @@ Solution
 <div class="answer-key">
 <p><code>1.</code> (b) <code>2.</code> (c) <code>3.</code> (b) <code>4.</code> (d) <code>5.</code> (a) <code>6.</code> (b) <code>7.</code> (c) <code>8.</code> (d) <code>9.</code> (a) <code>10.</code> (b) <code>11.</code> (c) <code>12.</code> (a) <code>13.</code> (d) <code>14.</code> (b) <code>15.</code> (d) <code>16.</code> (a) <code>17.</code> (c) <code>18.</code> (b) <code>19.</code> (c) <code>20.</code> (b) <code>21.</code> (d) <code>22.</code> (c) <code>23.</code> (b) <code>24.</code> (d) <code>25.</code> (a) <code>26.</code> (c) <code>27.</code> (b) <code>28.</code> (d) <code>29.</code> (a) <code>30.</code> (c) <code>31.</code> (d) <code>32.</code> (b) <code>33.</code> (c) <code>34.</code> (a) <code>35.</code> (d) <code>36.</code> (b) <code>37.</code> (a) <code>38.</code> (c)</p>
 </div>
-
 
 
 </section>

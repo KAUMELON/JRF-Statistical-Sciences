@@ -92,43 +92,19 @@ main table.compact-data-table td {
 <script>
 // kable HTML cells retain $...$ delimiters; Pandoc's normal prose uses \(...\).
 // Support both without changing the table data, markup, or print rendering.
+// MathJax 4: break long formulas at operators so pages never scroll sideways on phones.
 window.MathJax = {
   tex: {
     inlineMath: { "[+]": [["$", "$"]] },
     processEscapes: true
+  },
+  output: {
+    displayOverflow: "linebreak",
+    linebreaks: { inline: true, width: "100%" }
   }
 };
 </script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="custom.css">
 <meta property="og:title" content="JRF ENTRANCE IN STATISTICAL SCIENCES">
@@ -361,7 +337,6 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="copyright-information">Copyright Information</h3>
 <p>© 2026 <strong>Statoberry LLP</strong>. The online edition is licensed under the <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution–NonCommercial–NoDerivatives 4.0 International licence</a>, as stated in the footer. Rights not granted by this licence are reserved.</p>
 <p>For commercial use or other uses outside this licence, prior written permission from <strong>Statoberry LLP</strong> is required.</p>
-
 
 
 </section>

@@ -299,7 +299,7 @@ In exponential form this is $\dfrac{e^{6i\theta}\,e^{-6i\theta}}{e^{5i\theta}} =
 
 Every non-zero $z = re^{i\theta}$ has exactly $n$ distinct $n$th roots
 $$
-z^{1/n} = r^{1/n}\left[\cos\frac{\theta+2k\pi}{n} + i\sin\frac{\theta+2k\pi}{n}\right],\qquad k = 0,1,\dots,n-1 .
+z^{1/n} = r^{1/n}\Big[\cos\frac{\theta+2k\pi}{n} + i\sin\frac{\theta+2k\pi}{n}\Big],\qquad k = 0,1,\dots,n-1 .
 $$ {#eq-nthroots}
 
 They lie on a circle of radius $r^{1/n}$ and divide it into $n$ equal arcs.

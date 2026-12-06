@@ -90,16 +90,21 @@ main table.compact-data-table td {
 <script>
 // kable HTML cells retain $...$ delimiters; Pandoc's normal prose uses \(...\).
 // Support both without changing the table data, markup, or print rendering.
+// MathJax 4: break long formulas at operators so pages never scroll sideways on phones.
 window.MathJax = {
   tex: {
     inlineMath: { "[+]": [["$", "$"]] },
     processEscapes: true
+  },
+  output: {
+    displayOverflow: "linebreak",
+    linebreaks: { inline: true, width: "100%" }
   }
 };
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1142,7 +1147,6 @@ Solution
 <p><code>1.</code> (b) <code>2.</code> (c) <code>3.</code> (d) <code>4.</code> (a) <code>5.</code> (b) <code>6.</code> (c) <code>7.</code> (d) <code>8.</code> (a) <code>9.</code> (c) <code>10.</code> (b) <code>11.</code> (a) <code>12.</code> (d) <code>13.</code> (b) <code>14.</code> (a) <code>15.</code> (c) <code>16.</code> (d) <code>17.</code> (a) <code>18.</code> (c) <code>19.</code> (b) <code>20.</code> (d) <code>21.</code> (a) <code>22.</code> (b) <code>23.</code> (b) <code>24.</code> (d) <code>25.</code> (c) <code>26.</code> (d) <code>27.</code> (a) <code>28.</code> (d) <code>29.</code> (b) <code>30.</code> (c)</p>
 </div>
 <p><u><strong>Score guide</strong></u>: 25 or more, well prepared; 18 to 24, revise the chapters of the questions you missed; below 18, work through the chapter MCQs again before re-attempting.</p>
-
 
 
 </section>

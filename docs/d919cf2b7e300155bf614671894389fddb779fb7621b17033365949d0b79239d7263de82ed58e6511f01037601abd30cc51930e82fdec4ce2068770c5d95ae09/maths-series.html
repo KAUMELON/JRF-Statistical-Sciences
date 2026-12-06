@@ -91,16 +91,21 @@ main table.compact-data-table td {
 <script>
 // kable HTML cells retain $...$ delimiters; Pandoc's normal prose uses \(...\).
 // Support both without changing the table data, markup, or print rendering.
+// MathJax 4: break long formulas at operators so pages never scroll sideways on phones.
 window.MathJax = {
   tex: {
     inlineMath: { "[+]": [["$", "$"]] },
     processEscapes: true
+  },
+  output: {
+    displayOverflow: "linebreak",
+    linebreaks: { inline: true, width: "100%" }
   }
 };
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -433,11 +438,11 @@ Table&nbsp;5.1: Standard limits of sequences
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="two-benchmark-series"><span class="header-section-number">5.2.1</span> Two benchmark series</h3>
 <p><strong>Geometric series.</strong> <span id="eq-geometric"><span class="math display">\[
 \sum_{n=0}^\infty ar^n = a+ar+ar^2+\dots = \frac{a}{1-r}\quad\text{if } |r|&lt;1,
-\tag{5.1}\]</span></span></p>
+\qquad(5.1)\]</span></span></p>
 <p>and it diverges if <span class="math inline">\(|r|\ge1\)</span>.</p>
 <p><strong><span class="math inline">\(p\)</span>-series.</strong> <span id="eq-pseries"><span class="math display">\[
 \sum_{n=1}^\infty\frac{1}{n^p}\ \text{ converges if } p&gt;1 \text{ and diverges if } p\le1 .
-\tag{5.2}\]</span></span></p>
+\qquad(5.2)\]</span></span></p>
 <p>With <span class="math inline">\(p = 1\)</span> this is the <strong>harmonic series</strong> <span class="math inline">\(1+\tfrac12+\tfrac13+\dots\)</span>, which diverges.</p>
 <div id="exm-ser-3" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5.3</strong></span> Sum (i) <span class="math inline">\(3+1+\tfrac13+\tfrac19+\dots\)</span> and (ii) <span class="math inline">\(\displaystyle\sum_{n=1}^\infty\frac{1}{n(n+1)}\)</span>.</p>
@@ -514,10 +519,10 @@ JRF Tip
 <h2 data-number="5.5" class="anchored" data-anchor-id="standard-power-series"><span class="header-section-number">5.5</span> Standard power series</h2>
 <p><span id="eq-powerseries"><span class="math display">\[
 e^x = \sum_{n=0}^\infty\frac{x^n}{n!},\qquad \log(1+x) = x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots\ (-1&lt;x\le1),
-\tag{5.3}\]</span></span></p>
+\qquad(5.3)\]</span></span></p>
 <p><span id="eq-binomialseries"><span class="math display">\[
 (1-x)^{-1} = \sum_{n=0}^\infty x^n,\qquad (1-x)^{-2} = \sum_{n=1}^\infty nx^{n-1}\quad(|x|&lt;1).
-\tag{5.4}\]</span></span></p>
+\qquad(5.4)\]</span></span></p>
 <p>The first is used for the Poisson distribution (<span class="math inline">\(\sum e^{-\lambda}\lambda^x/x! = 1\)</span>) and the last for the mean of the geometric distribution.</p>
 </section>
 <section id="chapter-summary" class="level2" data-number="5.6">
@@ -1631,7 +1636,6 @@ Solution
 <div class="answer-key">
 <p><code>1.</code> (a) <code>2.</code> (c) <code>3.</code> (d) <code>4.</code> (b) <code>5.</code> (a) <code>6.</code> (d) <code>7.</code> (b) <code>8.</code> (c) <code>9.</code> (b) <code>10.</code> (d) <code>11.</code> (c) <code>12.</code> (a) <code>13.</code> (b) <code>14.</code> (c) <code>15.</code> (b) <code>16.</code> (d) <code>17.</code> (a) <code>18.</code> (b) <code>19.</code> (c) <code>20.</code> (b) <code>21.</code> (a) <code>22.</code> (c) <code>23.</code> (a) <code>24.</code> (b) <code>25.</code> (d) <code>26.</code> (a) <code>27.</code> (c) <code>28.</code> (b) <code>29.</code> (d) <code>30.</code> (c) <code>31.</code> (a) <code>32.</code> (b) <code>33.</code> (d) <code>34.</code> (b) <code>35.</code> (a) <code>36.</code> (b) <code>37.</code> (c) <code>38.</code> (a) <code>39.</code> (d) <code>40.</code> (b)</p>
 </div>
-
 
 
 </section>

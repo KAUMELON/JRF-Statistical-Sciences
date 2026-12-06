@@ -71,7 +71,9 @@ format:
     highlight-style: arrow
     number-sections: true
     monobackgroundcolor: "#F7F7F7"
-    math: mathjax
+    html-math-method:
+      method: mathjax
+      url: "https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
     theme:
       light:
         - theme.css

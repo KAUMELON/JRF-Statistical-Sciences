@@ -39,7 +39,7 @@ List $P(A)$ for $A = \{a,b,c\}$.
 
 **Solution**
 
-$P(A) = \{\varnothing, \{a\},\{b\},\{c\},\{a,b\},\{a,c\},\{b,c\},\{a,b,c\}\}$, which has $2^3 = 8$ elements, 7 of them proper subsets of $A$.
+$P(A) = \{\varnothing, \{a\},\{b\},\{c\},$ $\{a,b\},\{a,c\},\{b,c\},\{a,b,c\}\}$, which has $2^3 = 8$ elements, 7 of them proper subsets of $A$.
 :::
 
 ## Operations on sets
